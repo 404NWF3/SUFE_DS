@@ -1,0 +1,341 @@
+% !TEX program = xelatex
+% UTF-8，使用 XeLaTeX 连续编译两次。
+\documentclass[11pt,letterpaper]{article}
+\usepackage[UTF8,fontset=none,scheme=plain,heading=false]{ctex}
+\setCJKmainfont{FandolSong-Regular.otf}[Script=Default,BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[Script=Default,BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
+\usepackage{amsmath,amssymb,mathtools,extarrows}
+\usepackage[hmargin=0.9in,top=0.78in,bottom=0.86in]{geometry}
+\usepackage{caption,enumitem,booktabs,tabularx,array,graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{unicode=true,bookmarksopen=true,bookmarksopenlevel=0,pdfdisplaydoctitle=true}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em plus 0.1em minus 0.08em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\allowdisplaybreaks
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\setlist{itemsep=0.14em,topsep=0.18em,parsep=0pt}
+\setlist[enumerate,1]{label=\arabic*),leftmargin=2.8em}
+\setlist[itemize,1]{leftmargin=2.6em}
+\captionsetup{labelsep=colon,font=normalsize,skip=4pt}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-0.95em plus -.2em minus -.2em}{.32em}{\normalfont\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-.70em plus -.2em minus -.15em}{.18em}{\normalfont\large\bfseries}}
+\makeatother
+
+\newcommand{\minor}[1]{\textbf{#1}}
+\newcommand{\eqn}[1]{%
+  \par\nobreak\vspace{2pt}%
+  \noindent\makebox[\linewidth][c]{\adjustbox{max width=.998\linewidth}{$\displaystyle #1$}}\par\vspace{2pt}}
+\newcommand{\entry}[3]{\par\begingroup
+  \hangindent=#1\hangafter=1\noindent\makebox[#1][r]{#2\hspace{.55em}}#3\par\endgroup}
+\newcommand{\bdot}{\textbullet}
+\newcommand{\smark}{\textendash}
+
+% 来源：期末模拟卷B（进阶避坑卷）.md
+% 按原卷保留客观题答案与大题评分标准。参考图用 TikZ 排印。
+\hypersetup{pdftitle={货币银行学 · 期末模拟卷B（进阶避坑卷）-参考答案与评分标准},pdfauthor={wyy 资源}}
+\newcommand{\examtitle}[3]{%
+  \begin{center}
+    {\LARGE\bfseries 货币银行学期末模拟卷 #1\par}
+    \smallskip
+    {\large\bfseries #2\par}
+  \end{center}
+  {\small #3\par}}
+\newcommand{\examsec}[2]{%
+  \par\addvspace{.85em}%
+  {\Large\bfseries #1\hfill{\normalfont\small #2}\par}\nobreak\smallskip}
+\newcommand{\majorq}[4]{%
+  \clearpage
+  \pdfbookmark[0]{综合题 #1　#3}{long#1}%
+  \textbf{三、综合大题}\enspace 共 4 题，每题 15 分\hfill 第 #2 章\par
+  \smallskip
+  {\Large\bfseries 第 #1 题\enspace #3\hfill{\normalfont #4}\par}\nobreak\smallskip}
+\newcommand{\detail}[1]{\entry{2.6em}{\bdot}{#1}}
+\newcommand{\subdetail}[1]{\entry{4.5em}{\smark}{#1}}
+\newcommand{\keyrow}[1]{%
+  \par\noindent\begingroup
+  \setlength{\tabcolsep}{1pt}\renewcommand{\arraystretch}{1.2}%
+  \begin{tabularx}{\linewidth}{>{\centering\arraybackslash}m{19mm}*{10}{>{\centering\arraybackslash}X}}
+  \toprule
+  \textbf{题号} & 1&2&3&4&5&6&7&8&9&10\\\midrule
+  \textbf{答案}& #1\\\bottomrule\end{tabularx}\endgroup\par}
+\newcommand{\keyitem}[3]{\par\noindent\begin{minipage}{\linewidth}
+  \hangindent=3.85em\hangafter=1\makebox[3.85em][l]{\makebox[1.72em][r]{\textbf{#1.}}\hspace{.67em}#2}#3\par
+  \end{minipage}\par}
+\newcommand{\graded}[2]{\par\addvspace{9pt}\noindent{\large\bfseries (#1)\enspace #2\par}\nobreak}
+\newcommand{\scope}[1]{\par\vspace{3pt}\noindent{\small\textbf{口径提示}\quad #1\par}}
+\newcommand{\shorttext}[1]{\par\noindent{\small #1\par}}
+\newcommand{\scoring}[1]{\par\addvspace{5pt}\textbf{#1}\par}
+% 初始曲线用实线，移动后的曲线用虚线和点划线，向坐标轴的投影用点线。
+\tikzset{
+  axis/.style={line width=.56pt,-{Stealth[length=4.5pt,width=4pt]}},
+  guide/.style={densely dotted,line width=.55pt},
+  old/.style={line width=.92pt},
+  oldb/.style={line width=.92pt},
+  shifted/.style={line width=1pt,dash pattern=on 4.5pt off 2pt},
+  offset/.style={line width=.98pt,dash pattern=on 3.5pt off 1.5pt on .8pt off 1.5pt},
+  change/.style={line width=.85pt,-{Stealth[length=4.7pt,width=5pt]}},
+  pathstep/.style={line width=1.5pt,-{Stealth[length=6.4pt,width=6pt]},shorten <=1.65pt,shorten >=1.6pt},
+  tag/.style={inner sep=1.35pt,fill=white}}
+\newcommand{\figstart}[1]{\par\addvspace{.7em}\noindent\begin{minipage}{\linewidth}
+  {\textbf{参考图}\enspace #1\par}\vspace{5pt}\noindent\ignorespaces}
+\newcommand{\figend}[1]{\par\vspace{5pt}{\small #1\par}\end{minipage}\par}
+\newcommand{\chartpanel}[5]{%
+ \begin{minipage}[t]{#1\linewidth}\vspace{0pt}\centering
+ \adjustbox{max width=.99\linewidth}{\begin{tikzpicture}[x=#2mm,y=#3mm,font=\footnotesize,every node/.style={inner sep=1.4pt}]
+ #5
+ \end{tikzpicture}}\par
+ {\vspace{2pt}\small #4\par}
+ \end{minipage}}
+\newcommand{\axes}[2]{%
+ \draw[axis] (0,0)--(7.45,0)node[right]{$#1$};
+ \draw[axis] (0,0)--(0,5.35)node[left]{$#2$};}
+\newcommand{\ordinate}[3]{\draw[guide] (0,#1)node[left]{$#3$}--(#2,#1);}
+\newcommand{\abscissa}[3]{\draw[guide] (#1,0)node[below]{$#3$}--(#1,#2);}
+\newcommand{\ptmark}[4]{\fill[black] (#1,#2)circle(1.55pt)node[#3,tag]{$#4$};}
+\newcommand{\lras}[2]{\draw[black,dash pattern=on 1.4pt off 1pt,line width=.85pt] (#1,0)node[below]{$#2$}--(#1,4.96)node[above]{LRAS};}
+
+\begin{document}
+
+\pdfbookmark[0]{一、单项选择题答案}{keys}
+\examtitle{B}{参考答案与评分标准}{进阶避坑卷\hfill 满分 100 分\quad 客观题 40 分\quad 综合大题 60 分}
+\examsec{一、单项选择题}{每题 2 分，共 20 分}
+\keyrow{\textbf{B} & \textbf{C} & \textbf{D} & \textbf{C} & \textbf{B} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{B} & \textbf{B}}
+\scoring{逐题简析}
+\keyitem{1}{\textbf{B}}{归还贴现贷款使银行准备金与央行负债端准备金同时减少 150 美元，$R$ 与 $MB$ 均减少 150 美元（一一对应）。}
+\vfill
+\keyitem{2}{\textbf{C}}{释放准备金 $\Delta R = 80 \times (0.10 - 0.08) = 1.6$ 万亿元，新乘数 $= \frac{1}{0.08} = 12.5 \implies \Delta D = 1.6 \times 12.5 = 20$ 万亿元。（另解：原总准备金 $8$ 万亿，新总存款 $8/0.08 = 100$ 万亿，净增 $100 - 80 = 20$ 万亿。）}
+\vfill
+\keyitem{3}{\textbf{D}}{“最后贷款人”定向救助危机银行是\textbf{贴现政策}的核心优点，不属于公开市场操作的特征。}
+\vfill
+\keyitem{4}{\textbf{C}}{天花板 $i_d$ 下移但仍悬在 $i_{ff}^*$ 上方，未触及交点，银行仍不向美联储借款，$BR = 0$ 且 $i_{ff}^*$ 不变。}
+\vfill
+\keyitem{5}{\textbf{B}}{$\frac{V_{2003}}{V_{1978}} = \frac{3.44 \times 9.35}{149} \approx 0.216 < 1$，说明 $V$ 大幅下降。}
+\vfill
+\keyitem{6}{\textbf{A}}{古典数量论假定 $V$ 为常数（$k = 1/V$），故 $M^d = kPY$，利率不影响货币需求。}
+\vfill
+\keyitem{7}{\textbf{B}}{本国利率上升吸引资本流入推高本币汇率（本币升值），使出口变贵、进口变便宜，$NX$ 下降。}
+\vfill
+\keyitem{8}{\textbf{C}}{$h = 0$ 时 LM 垂直（$Y = \frac{\bar M}{kP}$），$G\uparrow$ 造成 100\% 完全挤出，任意 $P$ 下 $Y$ 不变，故 AD 曲线不动。}
+\vfill
+\keyitem{9}{\textbf{B}}{预期通胀下降使工资谈判温和、成本下降，\textbf{SRAS 右移}；AD 不动时交点沿 AD 右下移，产出上升、失业率下降（菲利普斯曲线视角：SRPC 左下移，$\pi > \pi^e \implies u < u_n$）。}
+\vfill
+\keyitem{10}{\textbf{B}}{卢卡斯批判的核心定义（例如临时减税与永久减税引发公众不同消费行为）。}
+\clearpage
+\pdfbookmark[0]{二、判断题答案}{tf}
+\examsec{二、判断题}{每题 2 分，共 20 分}
+\keyrow{$\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$}
+\scoring{原题与错题解析}
+\keyitem{1}{$\checkmark$}{2008—2010 年金融危机期间货币乘数显著下降，但美国 $M_1$ 仍增长超过 20\%，主要原因是美联储通过 QE 等手段使基础货币 $MB$ 爆炸式增长，抵消了乘数下降的影响。}
+\vfill
+\keyitem{2}{$\times$}{报纸报道“美联储刚刚调低了贴现率”，这必然意味着美联储将采取更为扩张的货币政策，联邦基金利率也必然随之下降。\par\vspace{1pt}\hangindent=3.85em\hangafter=0{\small\textbf{解析}\enspace 常态下 $i_{ff}^* < i_d$，小幅调低贴现率往往只是跟随目标利率维持利差，不改变 $i_{ff}^*$ 与货币供给。}}
+\vfill
+\keyitem{3}{$\times$}{调整贴现率 $i_d$ 是美联储能够影响银行借入准备金（$BR$）的唯一途径。\par\vspace{1pt}\hangindent=3.85em\hangafter=0{\small\textbf{解析}\enspace 央行还可通过公开市场操作（改 $NBR$）、调法定准备金率（移 $R^d$）及窗口审查限制影响 $BR$。}}
+\vfill
+\keyitem{4}{$\times$}{交易方程式 $MV = PY$ 本身是一个恒等式，无需任何额外假设就能直接推出“货币供给翻倍必然导致物价翻倍”。\par\vspace{1pt}\hangindent=3.85em\hangafter=0{\small\textbf{解析}\enspace 必须额外加上“$V$ 固定不变”和“$Y$ 维持充分就业不变”两个假设才能推出。}}
+\vfill
+\keyitem{5}{$\times$}{在凯恩斯交叉图中，若当前产出大于计划支出（$Y > Y^{ad}$），意味着出现了计划外存货减少，企业将扩大生产以恢复均衡。\par\vspace{1pt}\hangindent=3.85em\hangafter=0{\small\textbf{解析}\enspace $Y > Y^{ad}$ 意味着生产过多、出现\textbf{计划外存货积压}，企业应\textbf{减产}。}}
+\vfill
+\keyitem{6}{$\times$}{随着物价水平 $P$ 的升高，在名义货币供给不变时，IS-LM 模型所决定的均衡总产出水平 $Y$ 也会随之上升。\par\vspace{1pt}\hangindent=3.85em\hangafter=0{\small\textbf{解析}\enspace $P\uparrow \implies \bar M/P\downarrow \implies$ LM 左移 $\implies i\uparrow \implies Y$ \textbf{下降}。}}
+\vfill
+\keyitem{7}{$\checkmark$}{在凯恩斯流动性陷阱（LM 曲线处于水平段）情形下，货币扩张无法压低利率而完全无效，但财政扩张不存在利率挤出效应、政策效果最强。}
+\vfill
+\keyitem{8}{$\checkmark$}{推导总需求曲线（AD）向下倾斜时，货币学派主要依赖 $MV = PY$ 的直接数量论传导，而凯恩斯学派主要依赖物价变化通过实际货币余额与利率影响投资和净出口的间接传导。}
+\vfill
+\keyitem{9}{$\times$}{与财政政策相比，货币政策通常存在漫长的立法时滞，但几乎不存在影响时滞。\par\vspace{1pt}\hangindent=3.85em\hangafter=0{\small\textbf{解析}\enspace 正好相反——\textbf{财政政策}有漫长的立法时滞，\textbf{货币政策}几乎没有立法时滞，但存在显著的\textbf{影响时滞}（传导至实体投资耗时 6–12 个月）。}}
+\vfill
+\keyitem{10}{$\checkmark$}{当名义利率触及零利率下限（ZLB）无法继续下调时，央行仍可通过“预期管理”提高通胀预期 $\pi^e$，利用 $r \approx i - \pi^e$ 降低实际利率来刺激总需求。}
+\majorq{1}{15}{准备金市场进阶与双向位移画图}{15 分}
+\graded{1}{上调超额准备金利率 $i_{er}$ 分析（8 分）}
+\detail{\textbf{曲线移动（2 分）}：上调 $i_{er}$ 不影响供给曲线 $R^s$，而是使\textbf{准备金需求曲线 $R^d$ 的水平段（下限/地板）向上平移}（$i_{er}^1 \to i_{er}^2$）。}
+\detail{\textbf{两种情形及画图（6 分）}：}
+\subdetail{\textbf{情形 (a)（常态，初始交点在 $R^d$ 倾斜段，$i_{ff}^1 > i_{er}^1$）}：若上调后的 $i_{er}^2$ 仍低于原 $i_{ff}^1$，供求交点不变，\textbf{均衡联邦基金利率 $i_{ff}$ 不变}；若 $i_{er}^2$ 超过原 $i_{ff}^1$，地板向上顶起交点，\textbf{$i_{ff}$ 上升至 $i_{er}^2$}（3 分）；}
+\subdetail{\textbf{情形 (b)（充足准备金框架，初始交点在 $R^d$ 水平段，$i_{ff}^1 = i_{er}^1$）}：水平段上移直接带动交点等幅上移，\textbf{联邦基金利率 1:1 随之上升（$i_{ff}^2 = i_{er}^2$）}（3 分）。}
+\vfill
+\graded{2}{存款转换为现金分析（7 分）}
+\detail{\textbf{结论（1 分）}：常态下，\textbf{均衡联邦基金利率 $i_{ff}$ 上升}。}
+\detail{\textbf{双曲线移动幅度对比（4 分）}：公众提现 200 美元（$D$ 减少 200，$C$ 增加 200）：}
+\subdetail{商业银行准备金直接流失 200 美元（$NBR$ 减少 200），\textbf{供给曲线 $R^s$ 垂直段向左移动 200 美元}（2 分）；}
+\subdetail{支票存款减少 200 美元仅使法定准备金需求减少 $200 \times rr$（因 $rr < 1$），\textbf{需求曲线 $R^d$ 向左移动 $200 \times rr$ 美元}（2 分）。}
+\detail{\textbf{净效应（2 分）}：因 $rr < 1$，供给左移幅度（200）大于需求左移幅度（$200 \times rr$），市场上出现准备金超额需求，推动\textbf{联邦基金利率 $i_{ff}$ 上升}（边界情形若未脱离水平段则利率不变）。}
+\vfill
+\figstart{提高利率下限与公众提现}
+\chartpanel{.32}{5.7}{7.9}{新下限低于原均衡利率}{\axes{R}{i_{ff}}
+\ordinate{4.4}{2.75}{i_d}
+\ordinate{.9}{5.25}{i_{er}^1}\ordinate{1.76}{4.02}{i_{er}^2}
+\draw[oldb] (2.75,0)node[below]{$NBR$}--(2.75,4.4)--(6.95,4.4)node[right]{$R^s$};
+\draw[old] (.6,4.155)--(5.25,.9)--(7,.9)node[right]{$R^d_1$};
+\draw[shifted] (4.02,1.76)--(7,1.76)node[right]{$R^d_2$};
+\draw[change] (4.96,1.19)--(4.96,1.66);
+
+\ordinate{2.65}{2.75}{i_1}
+\ptmark{2.75}{2.65}{above right}{E_1=E_2}
+}\hfill%
+\chartpanel{.32}{5.7}{7.9}{均衡点随下限上移}{\axes{R}{i_{ff}}
+\ordinate{4.4}{5.92}{i_d}
+\ordinate{.9}{5.25}{i_{er}^1}\ordinate{1.76}{4.02}{i_{er}^2}
+\draw[oldb] (5.92,0)node[below]{$NBR$}--(5.92,4.4)--(6.95,4.4)node[right]{$R^s$};
+\draw[old] (.6,4.155)--(5.25,.9)--(7,.9)node[right]{$R^d_1$};
+\draw[shifted] (4.02,1.76)--(7,1.76)node[right]{$R^d_2$};
+\draw[change] (4.96,1.19)--(4.96,1.66);
+
+\ptmark{5.92}{.9}{below}{E_1}\ptmark{5.92}{1.76}{above}{E_2}
+}\hfill%
+\chartpanel{.32}{5.7}{7.9}{提现后供给左移更多}{\axes{R}{i_{ff}}
+\ordinate{4.4}{2.35}{i_d}\ordinate{.68}{5.0}{i_{er}}
+\ordinate{1.59}{4.45}{i_1}\ordinate{2.57}{2.35}{i_2}
+\draw[oldb] (4.45,0)node[below,xshift=5pt]{$NBR_1$}--(4.45,4.4)--(7,4.4);
+\draw[shifted] (2.35,0)node[below,xshift=-5pt]{$NBR_2$}--(2.35,4.4)--(7,4.4);
+\draw[old] (1.42,3.71)--(5.75,.68)--(7,.68)node[right]{$R^d$};
+\draw[offset] (.72,3.71)--(5.05,.68)--(7,.68);
+\node[above] at (2.35,4.4){$R^s_2$};
+\node[above] at (4.45,4.4){$R^s_1$};
+\draw[change] (4.27,3.52)--(2.49,3.52);
+\draw[change] (1.84,3.36)--(1.24,3.36);
+\ptmark{4.45}{1.59}{above right}{E_1}\ptmark{2.35}{2.57}{below left=1pt}{E_2}
+}
+\figend{前两图的供给不变，只上调 $i_{er}$。右图示意提现后的两条曲线均左移，供给收缩幅度更大，利率上升。}
+
+\majorq{2}{19–20}{综合计算与机制分析}{15 分}
+\scoring{题设与要求}
+\shorttext{（1）某经济体某年名义货币供给 $M$ 增长 15\%，同期名义 GDP（$PY$）增长 38\%。请用\textbf{精确法}计算当年货币流通速度 $V$ 的增长率；若次年货币供给增长 10\% 且货币流通速度下降 20\%，求次年名义 GDP 的精确变化百分比。（6 分）}
+\shorttext{（2）假定王先生每月初收到 6000 元工资，并在一个月（30 天）内以固定速度花完，短期国债月利率为 1\%。请分别计算以下两种现金管理安排下的\textbf{平均现金持有量}与\textbf{当月国债利息收益}：\quad 方案 A：月初全部持有 6000 元现金；\quad 方案 B：月初持有 3000 元现金，其余 3000 元买入国债并于第 15 天变现。据此说明该算例对凯恩斯原始货币需求理论作出了什么重要修正？（5 分）}
+\shorttext{（3）在利率不变的简化产品市场中，已知边际消费倾向 $mpc = 0.6$。若政府支出与定量税收同时减少 2000 亿元，均衡总产出将如何变化？请写出计算过程并简述经济直觉。（4 分）}
+\vfill
+\graded{1}{交易方程式精确计算（6 分）}
+\detail{由 $(1 + g_M)(1 + g_V) = 1 + g_{PY}$：}
+\eqn{1 + g_V = \frac{1 + 38\%}{1 + 15\%} = \frac{1.38}{1.15} = 1.20 \implies g_V = \mathbf{+20\%} \quad \text{（3 分）}}
+\detail{次年名义 GDP 变化：}
+\eqn{1 + g_{PY} = (1 + 10\%)(1 - 20\%) = 1.1 \times 0.8 = 0.88 \implies g_{PY} = \mathbf{-12\%} \quad \text{（即下降 12\%，3 分）}}
+\vfill
+\graded{2}{鲍莫尔—托宾算例计算与修正结论（5 分）}
+\detail{\textbf{方案 A}：平均现金持有量 $= \frac{6000}{2} = \mathbf{3000\text{ 元}}$，国债利息 $= \mathbf{0\text{ 元}}$（1.5 分）；}
+\detail{\textbf{方案 B}：平均现金持有量 $= \frac{3000}{2} = \mathbf{1500\text{ 元}}$，国债利息 $= 3000 \times \frac{15}{30} \times 1\% = \mathbf{15\text{ 元}}$（1.5 分）；}
+\detail{\textbf{重要修正结论}：即使全部资金均用于日常交易，利率上升也会提高持有闲置现金的机会成本，促使人们减少平均持币量、增加生息债券持有；因此\textbf{交易需求和预防需求也与利率负相关}，而非仅投机需求受利率影响（2 分）。}
+\vfill
+\graded{3}{平衡预算紧缩计算（4 分）}
+\detail{政府支出乘数 $k_G = \frac{1}{1 - 0.6} = 2.5$，税收乘数 $k_T = -\frac{0.6}{1 - 0.6} = -1.5$（1 分）；}
+\detail{$\Delta Y = 2.5 \times (-2000) + (-1.5) \times (-2000) = -5000 + 3000 = \mathbf{-2000\text{ 亿元}}$（产出减少 2000 亿元，即平衡预算乘数为 1）（2 分）；}
+\detail{\textbf{经济直觉}：政府少花 2000 亿直接削减 2000 亿总需求，而减税 2000 亿中居民只拿出 $0.6 \times 2000 = 1200$ 亿消费（其余 800 亿存起来），首轮总需求净减少 800 亿，经乘数 2.5 放大后总产出减少 2000 亿元（1 分）。}
+\vfill
+\majorq{3}{21}{IS-LM 极端情形、政策组合与长期动态}{15 分}
+\graded{1}{两种极端 LM 情形作图与对比（7 分）}
+\detail{\textbf{古典主义极端（垂直 LM，$h = 0$，$Y = \frac{\bar M}{kP}$）（作图 1.5 分 + 分析 2 分）}：}
+\subdetail{\textbf{财政扩张（IS 右移）}：交点沿垂直 LM 上移，\textbf{利率 $i$ 暴涨、产出 $Y$ 不变}，发生 100\% \textbf{完全挤出}，财政政策完全无效；}
+\subdetail{\textbf{货币扩张（垂直 LM 右移）}：\textbf{产出 $Y$ 大幅增加、利率 $i$ 下降}，货币政策最有效。}
+\detail{\textbf{凯恩斯流动性陷阱（水平 LM，$h \to \infty$）（作图 1.5 分 + 分析 2 分）}：}
+\subdetail{\textbf{财政扩张（IS 右移）}：交点沿水平 LM 右移，\textbf{利率 $i$ 不变、产出 $Y$ 满额增加}，\textbf{无利率挤出}，财政政策最有效；}
+\subdetail{\textbf{货币扩张（水平段右移重合）}：新增货币全被公众持有，\textbf{$i$ 与 $Y$ 均不变}，货币政策完全无效。}
+\vfill
+\graded{2}{财政扩张 + 货币紧缩组合分析（4 分）}
+\detail{给定物价 $P$，$G\uparrow$ 使 \textbf{IS 右移}，$M\downarrow$ 使 \textbf{LM 左移}（1 分）；}
+\detail{\textbf{利率 $i$ 必然上升}，但\textbf{均衡产出 $Y$ 变动方向不确定}（1 分）；}
+\detail{对应到 \textbf{AD 曲线位置不确定}：若 IS 右移效应 $>$ LM 左移效应，则 $Y\uparrow$、AD 右移；若前者 $<$ 后者，则 $Y\downarrow$、AD 左移；若恰好抵消，则 $Y$ 不变、AD 位置不变（2 分）。}
+\vfill
+\graded{3}{长期 IS-LM 动态演变与长期货币中性（4 分）}
+\detail{\textbf{作图与过程（2.5 分）}：画 IS、LM 及垂直的 $Y_n$ 线。短期（$P$ 固定）$M\uparrow \to M/P\uparrow \to$ \textbf{LM 右移至 $LM_2$}，$i\downarrow$、$Y_2 > Y_n$；长期经济过热推动物价 $P\uparrow \to M/P\downarrow \to$ \textbf{LM 左移回到原位 $LM_1$}，最终 $Y$ 回到 $Y_n$、$i$ 回到原位、物价 $P$ 与 $M$ 同比例上升。}
+\detail{\textbf{长期货币中性含义（1.5 分）}：长期内货币供给变动只引起物价等名义变量同比例变动，不改变实际产出、实际利率等任何实际变量。}
+\vfill
+\figstart{两种极端情形与长期调整}
+\chartpanel{.32}{5.6}{7.65}{古典情形，LM 垂直}{\axes{Y}{i}
+\draw[old] (2.85,0)node[below]{$Y_1$}--(2.85,4.55)node[above]{$LM_1$};
+\draw[offset] (5.18,0)node[below]{$Y_2$}--(5.18,4.55)node[above]{$LM_2$};
+\draw[oldb] (.52,3.94)--(6.7,.54)node[right]{$IS_1$};
+\draw[shifted] (1.8,4.52)--(6.7,1.825)node[right]{$IS_2$};
+\draw[change] (3,4.23)--(5,4.23);
+\ptmark{2.85}{2.66}{below left}{E}
+\ptmark{2.85}{3.94}{left=3pt}{F}
+\ptmark{5.18}{1.38}{below left}{M}
+}\hfill%
+\chartpanel{.32}{5.6}{7.65}{流动性陷阱，LM 水平}{\axes{Y}{i}
+\draw[old] (.3,1.55)--(6.8,1.55)node[above]{LM};
+\draw[oldb] (.52,4.04)--(3.86,.38)node[right]{$IS_1$};
+\draw[shifted] (2.84,4.04)--(6.18,.38)node[right]{$IS_2$};
+\draw[change] (1.47,3.14)--(3.48,3.14);
+\ordinate{1.55}{.35}{i_1}
+\abscissa{2.79}{1.55}{Y_1}\abscissa{5.11}{1.55}{Y_2}
+\ptmark{2.79}{1.55}{above right}{E}
+\ptmark{5.11}{1.55}{above right}{F}
+}\hfill%
+\chartpanel{.32}{5.6}{7.65}{货币扩张的短期与长期}{\axes{Y}{i}
+\draw[guide] (3,0)node[below]{$Y_n$}--(3,4.96);
+\ordinate{2.65}{3}{i_1}\ordinate{1.81}{4.4}{i_2}
+\abscissa{4.4}{1.81}{Y_2}
+\draw[oldb] (.55,4.12)--(6.6,.49)node[right]{IS};
+\draw[old] (.57,1.192)--(5.65,4.24)node[above]{$LM_1$};
+\draw[offset] (2.05,.4)--(6.95,3.34)node[right]{$LM_2$};
+\draw[change] (4,3.13)--(6.37,3.13);
+\draw[change] (6.05,2.88)--(3.63,2.88);
+\ptmark{3}{2.65}{above=1pt}{E_1}
+\ptmark{4.4}{1.81}{right=1pt}{E_2}
+}
+\figend{前两图以 $E$ 为起点，$F$ 表示单独扩张财政，$M$ 表示单独扩张货币。水平 LM 下货币扩张的均衡点与 $E$ 重合。右图中，短期均衡由 $E_1$ 移至 $E_2$，长期随价格调整回到 $E_1$。}
+
+\majorq{4}{22–23}{通胀演变机制与政策辩论}{15 分}
+\graded{1}{两类通胀演变与弗里德曼命题（8 分）}
+\detail{\textbf{成本推进型通胀（先动 AS）（3 分）}：工会要求涨薪或供给冲击 $\to$ \textbf{SRAS 左移}（产出降、失业升） $\to$ 央行/政府为保充分就业实施扩张政策 $\to$ \textbf{AD 右移}恢复 $Y^*$ 但物价上升 $\to$ 工人因物价上涨再次要求涨薪，AS 再左移、AD 再右移 $\to$ 产出不变而物价螺旋持续攀升（需附 AD-AS 阶梯上移图）。}
+\detail{\textbf{需求拉动型通胀（先动 AD）（3 分）}：央行追求高于 $Y^*$ 的过高产出目标 $\to$ 扩张政策使 \textbf{AD 右移}（短期 $Y > Y^*$、失业低于自然率） $\to$ 劳动力紧缺推高工资 $\to$ \textbf{SRAS 左移}使产出退回 $Y^*$、物价上升 $\to$ 央行不甘心再次刺激 AD $\to$ 物价持续螺旋上涨。}
+\detail{\textbf{“通货膨胀随时随地都是货币现象”（2 分）}：无论是成本推进还是需求拉动，若没有央行持续增加货币供给推动 AD 不断右移的适应性扩张配合，单次冲击只能引起一次性物价上涨，无法形成持续通货膨胀。}
+\vfill
+\graded{2}{负向 AD 冲击与政策辩论（7 分）}
+\detail{\textbf{负向 AD 冲击与“神作之合”（3 分）}：投资骤降使 AD 左移（产出降、物价降）。若\textbf{不作为}，需等待工资物价缓慢下跌使 SRAS 右移自我修复，期间承受长期失业与通缩；若\textbf{积极宽松干预}使 AD 右移回原位，则可迅速同时恢复潜在产出 $Y^*$ 与物价稳定，稳产出与稳物价无冲突，即“\textbf{神作之合}”。}
+\detail{\textbf{按规则行事的理由与积极干预风险（4 分）}：}
+\subdetail{\textbf{五大政策时滞（2 分）}：数据时滞 $\to$ 认识时滞 $\to$ 立法时滞（主要针对财政） $\to$ 执行时滞 $\to$ 影响时滞；}
+\subdetail{\textbf{干预风险与规则优势（2 分）}：由于存在显著时滞，积极干预（相机抉择）容易变成“马后炮”——在经济已自行复苏时政策才生效，反而制造过热、加剧波动，且易受政治干扰产生通胀偏见；而\textbf{按规则行事（如泰勒规则）}透明、可预期，有助于锚定公众通胀预期、避免误操作。}
+\vfill
+\figstart{通胀螺旋的两条路径}
+\chartpanel{.486}{8.9}{10.4}{成本推进，先移动 AS}{\axes{Y}{P}\lras{3.48}{Y^*}
+\ordinate{1.1}{3.48}{P_1}
+\ordinate{2.47}{3.48}{P_2}
+\ordinate{3.84}{3.48}{P_3}
+\draw[oldb] (2.389,0.38)--(6.590,3.153)node[above right]{$AS_1$};
+\draw[old] (4.571,0.38)--(1.230,2.585)node[above left]{$AD_1$};
+\draw[oldb] (0.440,0.464)--(6.590,4.523)node[above right]{$AS_2$};
+\draw[old] (6.590,0.417)--(1.230,3.955)node[above left]{$AD_2$};
+\draw[oldb] (0.440,1.834)--(4.889,4.77)node[right]{$AS_3$};
+\draw[old] (6.590,1.787)--(2.071,4.77)node[above left]{$AD_3$};
+\draw[pathstep] (3.48,1.1)--(2.442,1.785);
+\draw[pathstep] (2.442,1.785)--(3.48,2.47);
+\draw[pathstep] (3.48,2.47)--(2.442,3.155);
+\draw[pathstep] (2.442,3.155)--(3.48,3.84);
+\foreach \xp/\yp in {3.48/1.1,2.442/1.785,3.48/2.47,2.442/3.155,3.48/3.84}{\fill[black](\xp,\yp)circle(1.45pt);}
+}\hfill%
+\chartpanel{.486}{8.9}{10.4}{需求拉动，先移动 AD}{\axes{Y}{P}\lras{3.48}{Y^*}
+\ordinate{1.1}{3.48}{P_1}
+\ordinate{2.47}{3.48}{P_2}
+\ordinate{3.84}{3.48}{P_3}
+\draw[old] (2.389,0.38)--(6.590,3.153)node[above right]{$AS_1$};
+\draw[oldb] (4.571,0.38)--(1.230,2.585)node[above left]{$AD_1$};
+\draw[old] (0.440,0.464)--(6.590,4.523)node[above right]{$AS_2$};
+\draw[oldb] (6.590,0.417)--(1.230,3.955)node[above left]{$AD_2$};
+\draw[old] (0.440,1.834)--(4.889,4.77)node[right]{$AS_3$};
+\draw[oldb] (6.590,1.787)--(2.071,4.77)node[above left]{$AD_3$};
+\draw[pathstep] (3.48,1.1)--(4.518,1.785);
+\draw[pathstep] (4.518,1.785)--(3.48,2.47);
+\draw[pathstep] (3.48,2.47)--(4.518,3.155);
+\draw[pathstep] (4.518,3.155)--(3.48,3.84);
+\foreach \xp/\yp in {3.48/1.1,4.518/1.785,3.48/2.47,4.518/3.155,3.48/3.84}{\fill[black](\xp,\yp)circle(1.45pt);}
+}
+\figend{箭头按时间顺序连接均衡点。左图的产出先低于 $Y^*$，右图先高于 $Y^*$。两图中每次产出回到 $Y^*$ 时，物价水平都比前一轮高。}
+
+\par\end{document}

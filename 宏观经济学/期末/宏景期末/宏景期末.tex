@@ -1,0 +1,319 @@
+% !TEX program = xelatex
+\documentclass[10.5pt,a4paper,fontset=none]{ctexart}
+\usepackage[top=20mm,bottom=20mm,left=26mm,right=26mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,array,tabularx,enumitem,needspace}
+
+% 仿官方 Word 试卷字体配置（macOS 系统字库：Times New Roman + 宋体 + 黑体 + 楷体 + 隶书）
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setCJKmainfont{Songti SC}[BoldFont=Songti SC Bold,ItalicFont=Kaiti SC]
+\setCJKsansfont{Heiti SC Medium}[AutoFakeBold=1.4]
+\newCJKfontfamily\kaiti{Kaiti SC}[BoldFont=Kaiti SC Bold]
+\newCJKfontfamily\lishu{Baoli SC}[AutoFakeBold=1.6]
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\linespread{1.22}\selectfont
+\pagestyle{plain} % 仅底部居中阿拉伯数字页码，无页眉
+
+% 页脚页码字号与原卷一致
+\makeatletter
+\renewcommand{\@oddfoot}{\hfil{\fontsize{9.5pt}{11pt}\selectfont\thepage}\hfil}
+\makeatother
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% 标志性「得分 | 空白」+ 黑体大题标题栏
+\newcommand{\sufesect}[1]{%
+  \par\Needspace{7\baselineskip}\vspace{0.85em}%
+  \noindent\begin{tabular}{|>{\centering\arraybackslash}m{1.15cm}|m{1.05cm}|}
+    \hline
+    \rule{0pt}{0.66cm}{\sffamily\bfseries 得分}\rule[-0.22cm]{0pt}{0pt} & \\
+    \hline
+  \end{tabular}%
+  \hspace{0.75em}{\fontsize{11.5pt}{14pt}\selectfont\sffamily\bfseries #1}\par\vspace{0.65em}%
+}
+
+% 判断题右对齐括号（紧跟题干末尾或换行右对齐，仿原卷样式）
+\newcommand{\tfbox}{\nobreak\hfill\mbox{（\hspace{1.8em}）}}
+
+% 选择题排版宏：长选项四行缩进，短选项单行均布或两行两列
+\newcommand{\vchoices}[4]{%
+  \par\nopagebreak\vspace{0.08em}%
+  {\leftskip=1.35em\setlength{\parskip}{0.04em}%
+    A．#1\par
+    B．#2\par
+    C．#3\par
+    D．#4\par}%
+}
+\newcommand{\hchoices}[4]{%
+  \par\nopagebreak\vspace{0.12em}%
+  \hspace*{1.35em}A．#1\hfill B．#2\hfill C．#3\hfill D．#4\hspace*{0.8em}\par
+}
+\newcommand{\tchoices}[4]{%
+  \par\nopagebreak\vspace{0.12em}%
+  \hspace*{1.35em}\begin{tabularx}{\dimexpr\linewidth-1.35em\relax}{@{}XX@{}}
+    A．#1 & B．#2 \\
+    C．#3 & D．#4
+  \end{tabularx}\par
+}
+
+% 大题小题加粗黑体编号
+\newcommand{\bigq}[1]{\par\Needspace{5\baselineskip}\vspace{0.25em}{\sffamily\bfseries #1}\enspace}
+
+\begin{document}
+
+% ============================================================================
+% 首页抬头与诚信承诺书（严格复刻上海财经大学官方试卷版式）
+% ============================================================================
+\begin{center}
+  {\lishu\bfseries\fontsize{10.5pt}{15pt}\selectfont
+    诚实考试吾心不虚 ，公平竞争方显实力，\\
+    考试失败尚有机会 ，考试舞弊前功尽弃。\par}
+  \vspace{-0.25em}
+  \rule{\linewidth}{0.9pt}\par
+  \vspace{0.45em}
+  {\fontsize{14pt}{18pt}\selectfont\bfseries
+    上海财经大学《宏观经济学》课程考试卷（期末）\quad 闭卷（整理版）\par}
+  \vspace{0.35em}
+  {\fontsize{11pt}{15pt}\selectfont\bfseries
+    课程代码\underline{\makebox[2.2cm][c]{}}\quad
+    课程序号\underline{\makebox[3.4cm]{}}\hspace{2.8cm}\par}
+  \vspace{0.35em}
+  {\fontsize{12pt}{16pt}\selectfont\bfseries
+    \quad\quad —— \quad\quad 学年第\quad 学期\par}
+  \vspace{0.45em}
+  {\fontsize{12.5pt}{16pt}\selectfont\bfseries
+    姓名\rule[-2.5pt]{2.9cm}{1.25pt}\hspace{0.25em}%
+    学号\rule[-2.5pt]{3.1cm}{1.25pt}\hspace{0.25em}%
+    班级\rule[-2.5pt]{3.2cm}{1.25pt}\par}
+\end{center}
+
+\vspace{0.15em}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{0.84\linewidth}{|>{\centering\arraybackslash}p{1.25cm}|Y|Y|Y|Y|Y|}
+  \hline
+  \textbf{题号} & 一 & 二 & 三 & 四 & \textbf{总分} \\
+  \hline
+  \rule{0pt}{0.95cm}\textbf{得分}\rule[-0.32cm]{0pt}{0pt} & & & & & \\
+  \hline
+\end{tabularx}
+\end{center}
+
+\vspace{0.35em}
+{\kaiti\bfseries\fontsize{10.5pt}{16.5pt}\selectfont
+\hspace*{2em}请仔细阅读以下内容，并签名承诺。一旦您签名，将作为诚信承诺的依据，若您在考试过程中出现舞弊行为，将按照学校有关规定严肃处理；若您拒绝进行诚信承诺，将取消考试资格。\par
+\hspace*{2em}考试结束后，考卷必须与答题纸同时上交。未上交考卷，或没有诚信签字的考卷将计以零分。\par}
+
+\vspace{0.55em}
+\begin{center}
+  {\fontsize{13.5pt}{17pt}\selectfont\bfseries 诚信承诺书\par}
+\end{center}
+\vspace{0.2em}
+{\kaiti\bfseries\fontsize{10.5pt}{16.5pt}\selectfont
+\hspace*{2em}我谨以至诚承诺，在此次考试过程中，我绝无任何舞弊行为，也绝不帮助他人舞弊。\par
+\vspace{0.45em}
+\hfill 学生签名：\makebox[4.2cm]{}\par
+\vspace{0.6em}
+\hfill 年\hspace{1.8em}月\hspace{1.8em}日\hspace{1.2cm}\par}
+
+% ============================================================================
+% 一、判断题（每小题 1 分，共计 20 分）
+% ============================================================================
+\sufesect{一、判断题（每小题 1 分，共计 20 分，正确填$\surd$，错误填$\times$）}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{|*{10}{L|}}
+  \hline
+  1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+  \hline
+  \rule{0pt}{0.72cm} & & & & & & & & & \\
+  \hline
+  11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+  \hline
+  \rule{0pt}{0.72cm} & & & & & & & & & \\
+  \hline
+\end{tabularx}
+\end{center}
+
+\vspace{0.25em}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=0.78em,topsep=0.25em]
+\item 在 2022 年生产但在 2023 年第一次出售的一辆比亚迪汽车，应计入 2023 年的 GDP，因为当它第一次出售时才作为一种最终产品。\tfbox
+
+\item 存在两个重要的差别使 GDP 平减指数和 CPI 两个数字不一致，分别是篮子物品不同和篮子固定与否不同。\tfbox
+
+\item 在其他条件相同的情况下，如果一国开始时较穷，它更容易实现经济的高增长。\tfbox
+
+\newpage
+\item 如果政府想提高增长率，它就应该增加对利息和红利的税收，以使可贷资金的供给曲线向右移动。\tfbox
+
+\item 支付效率工资往往会提高工人的流动率，因为如果工人“跳槽”，他们就可以一直得到高工资。\tfbox
+
+\item 如果存在百分之百准备金银行制，那么货币供给不受公众选择以通货或存款持有的货币比例的影响。\tfbox
+
+\item 确切地说，费雪效应表明名义利率是根据预期的通货膨胀进行一对一的调整。\tfbox
+
+\item 那些政府支出大于它们能通过税收或借款筹集到的收入的国家会发行过多的货币，从而引起通货膨胀。\tfbox
+
+\item 如果美联储增加货币供给，总需求曲线就向左移动。\tfbox
+
+\item 如果古典二分法和货币中性在长期中成立，那么长期总供给曲线就应该是一条垂线。\tfbox
+
+\item 如果决策者选择使经济走出衰退，那么他们就应该采用减少总需求的政策工具。\tfbox
+
+\item 在短期中，美联储增加目标货币供给的决策本质上与降低目标利率的决策相同。\tfbox
+
+\item 当政府支出的增加从而增加了收入，使得货币需求曲线向右移动，提高了利率，并减少了私人投资时，挤出效应就发生了。\tfbox
+
+\item 假设投资者和消费者对未来变得悲观，并削减支出。如果政策制定者采取积极的稳定政策，应对政策应该是减少政府支出并增加税收。\tfbox
+
+\item 许多经济学家偏爱自动稳定器，因为它影响经济的时滞短于积极的稳定政策。\tfbox
+
+\item 货币供给增加使货币供给曲线向右移动，提高了利率，减少了投资，并使总需求曲线向左移动。\tfbox
+
+\item 突然的货币紧缩使经济沿短期菲利普斯曲线向上移动，减少了失业，加剧了通货膨胀。\tfbox
+
+\item 不利的供给冲击，如进口石油价格上升，将使菲利普斯曲线向上移动，并使经济面临不利的通货膨胀—失业的权衡取舍。\tfbox
+
+\item 如果人民有理性预期，美联储宣布的可信的货币紧缩能以较少甚至没有失业增加为代价而降低通货膨胀。\tfbox
+
+\item 当失业低于自然失业率水平时，劳动力市场是非常紧张的，带来工资和物价上升的压力。\tfbox
+
+\end{enumerate}
+\newpage
+\sufesect{二、单选题（每小题 2 分，共计 30 分）}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{0.88\linewidth}{|*{8}{L|}}
+  \hline
+  1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+  \hline
+  \rule{0pt}{0.60cm} & & & & & & & \\
+  \hline
+  9 & 10 & 11 & 12 & 13 & 14 & 15 & \\
+  \hline
+  \rule{0pt}{0.60cm} & & & & & & & \\
+  \hline
+\end{tabularx}
+\end{center}
+
+\vspace{0.15em}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=0.45em,topsep=0.2em]
+\item 以下哪一项没有计入中国的 GDP？（\quad）
+\vchoices{日本汽车公司向中国的汽车制造商比亚迪公司购买一辆汽车}{比亚迪汽车在上海市建立一个新汽车生产厂}{上海市为一个警察支付工资}{政府向一个中国老年人送去一张社会保障支票}
+
+\item 由于消费者可以用便宜的物品代替价格上升的物品，因此（\quad）
+\tchoices{CPI 高估了通货膨胀}{CPI 低估了通货膨胀}{GDP 平减指数高估了通货膨胀}{GDP 平减指数低估了通货膨胀}
+
+\item 如果政府既增加投资税收减免又减少对储蓄收益的税收，那么（\quad）
+\tchoices{真实利率应该上升}{真实利率应该下降}{真实利率应该不变}{对真实利率的影响是不确定的}
+
+\item 如果支付给被解雇工人相当于其正常工资 95\%的失业保险（\quad）。
+\tchoices{官方失业率也许会低估真正的失业}{官方失业率也许会高估真正的失业}{对官方失业率没有影响}{摩擦性失业会降低}
+
+\item 美联储的以下哪一项政策行为能增加货币供给（\quad）。
+\hchoices{降低法定准备金率}{出售政府债券}{提高贴现率}{提高准备金利率}
+
+\item 如果货币供给增长 5\%，真实产量增加 2\%，那么物价应该上升（\quad）
+\hchoices{5\%}{小于 5\%}{大于 5\%}{不确定}
+
+\item 下列关于通货膨胀对经济的影响描述正确的是（\quad）。
+\vchoices{通货膨胀有利于债权人而不利于债务人}{通货膨胀有利于工人而不利于雇主}{通货膨胀有利于公众而不利于政府}{适度的通货膨胀对经济有利}
+
+\newpage
+\item 假设经济起初处于长期均衡。再假设发生了摧毁大部分小麦的旱灾。如果决策者让经济自行调整到其长期均衡水平，根据总供给与总需求模型，长期中物价和产量发生什么变动？（\quad）
+\tchoices{物价上升，产量仍然是其初始值不变}{物价下降，产量仍然是其初始值不变}{产量增加，物价仍然是其初始值不变}{产量和物价都仍然是其初始值不变}
+
+\item 如果决策者做了以下哪一件事，就可以说他们“抵消”了不利的供给冲击？（\quad）
+\vchoices{通过增加总需求对不利冲击做出反应，这会进一步提高物价水平}{通过减少总需求对不利冲击做出反应，这会进一步降低物价水平}{通过减少短期总供给对不利冲击做出反应}{不对不利的供给冲击做出反应，允许经济自行调整}
+
+\item 货币供给增加的最初效应是（\quad）。
+\hchoices{提高了物价水平}{降低了物价水平}{提高了利率}{降低了利率}
+
+\item 当政府购买增加提高了一些人的收入，而且，这些人把他们收入增加的一部分用于增加消费品支出，我们把这看成是以下哪一项的证明？（\quad）
+\hchoices{乘数效应}{投资加速数}{挤出效应}{流动性陷阱}
+
+\item 一个经济由于总需求不足陷入衰退。政府增加 1200 元购买支出。假设中央银行调整货币供给以使利率保持不变，投资支出是固定的，而且边际消费倾向是 2/3。总需求会增加多少？（\quad）
+\hchoices{400 元}{800 元}{1800 元}{3600 元}
+
+\item 以下哪一个是自动稳定器的例子？当经济陷入衰退时，（\quad）
+\vchoices{更多人有资格领取失业保险补助}{股票价格下跌，尤其是周期性行业中企业的股票价格下跌}{决策者出台一系列经济刺激政策}{中央银行改变其政策利率目标}
+
+\item 预期通货膨胀上升，则（\quad）。
+\vchoices{短期菲利普斯曲线向上移动，并使经济面临不利的通货膨胀-失业的权衡取舍}{短期菲利普斯曲线向下移动，并使经济面临有利的通货膨胀-失业的权衡取舍}{短期菲利普斯曲线向上移动，并使经济面临有利的通货膨胀-失业的权衡取舍}{短期菲利普斯曲线向下移动，并使经济面临不利的通货膨胀-失业的权衡取舍}
+
+\item 下列哪一项使长期菲利普斯曲线向右移动？（\quad）
+\hchoices{国外石油价格上升}{预期通货膨胀上升}{总需求增加}{最低工资提高}
+
+\end{enumerate}
+\newpage
+\sufesect{三、计算题（共 20 分，计算结果以分数或两位小数表示均可）}
+\bigq{1.}（本题 8 分）假设以下数据来自一个封闭经济的国民收入账户（单位：10 万元）。
+$$
+Y=20000,\quad C=15000,\quad T=3000,\quad G=4000.
+$$
+同时假定投资函数为 $I=1020-400r$。其中，$Y$ 为 GDP，$C$ 为消费，$T$ 为税收，$G$ 为政府购买，$I$ 为投资，$r$ 为利率。请回答：
+
+（1） 这个经济的储蓄和投资是多少？（2 分）
+\par\vspace{0pt plus 1fill}
+（2） 私人储蓄是多少？（2 分）
+\par\vspace{0pt plus 1fill}
+（3） 公共储蓄是多少？（2 分）
+\par\vspace{0pt plus 1fill}
+（4） 均衡利率是多少？（2 分）
+\par\vspace{0pt plus 1fill}
+\null
+\newpage
+\bigq{2.}（本题 12 分）假设某个新兴经济体中有 1000 万元的钞票。
+
+（1） 如果人们没有把钱存入银行，而是把这所有的 1000 万元作为通货持有，那么货币供给有多少？请解释？（1 分）
+\par\vspace{0pt plus 1fill}
+（2） 如果人们把 1000 万元钞票全部存入银行，银行体系为百分之百准备金制，那么货币供给有多少？请解释？（1 分）
+\par\vspace{0pt plus 1fill}
+（3） 如果人们把 1000 万元钞票全部存入要求 20\%法定准备金的银行，那么货币供给有多少？请解释？（2 分）
+\par\vspace{0pt plus 2fill}
+（4） 在问题（3）中，由银行创造出的货币供给的比例是多少？（提示：已经存在 1000 万元钞票）。（2 分）
+\par\vspace{0pt plus 2fill}
+（5） 如果人们把 1000 万元钞票全部存入要求 10\%法定准备金的银行，那么货币供给会如何变化？（2 分）
+\par\vspace{0pt plus 2fill}
+（6） 比较你对问题（3）和（5）的答案，解释为什么它们会有所不同？（2 分）
+\par\vspace{0pt plus 2fill}
+（7） 如果人们把 1000 万元钞票存入要求 10\%法定准备金的银行，但是银行选择另外持有 10\%的超额准备金，那么货币供给会变成多少？（2 分）
+\par\vspace{0pt plus 2fill}
+\null
+\newpage
+\sufesect{四、作图分析题（共 30 分）}
+\bigq{1.}（本题 8 分）假设计算机病毒使美国的自动提款机系统瘫痪，使从银行账号提款更不方便。结果人们想持有的货币更多，增加了货币需求。
+
+（1） 若美联储没有改变货币供给。根据流动性偏好理论，利率会发生怎样的变化？总需求发生怎样的变动？请作图说明。（4 分）
+\par\vspace{0pt plus 4fill}
+（2） 如果美联储想稳定总需求，它应该如何改变货币供给？（2 分）
+\par\vspace{0pt plus 1fill}
+（3） 如果美联储想运用公开市场操作来完成货币供给的这种改变，它应该如何做？（2 分）
+\par\vspace{0pt plus 1fill}
+\null
+\newpage
+\bigq{2.}（本题 10 分）假设经济处于长期均衡。
+
+（1） 用图形说明经济的状态。务必标出总需求、短期总供给和长期总供给。（2 分）
+\par\vspace{0pt plus 1fill}
+（2） 现在假设股票市场崩盘导致总需求减少。用图形说明短期中产量和物价水平会发生怎样的变动？失业率会发生怎样的变动？（4 分）
+\par\vspace{0pt plus 1fill}
+（3） 用总供给的黏性工资理论解释长期中产量和物价水平将发生怎样的变动（假定政策保持不变）。在这种调整中，预期物价水平起了什么作用？用图形确切地说明你的分析。（4 分）
+\par\vspace{0pt plus 1fill}
+\null
+\newpage
+\bigq{3.}（本题 12 分）假设经济处于长期均衡状态。
+
+（1） 画出该经济的短期菲利普斯曲线和长期菲利普斯曲线。（2 分）
+\par\vspace{0pt plus 1fill}
+（2） 假设企业界的悲观情绪使总需求减少了。说明这种冲击对你在问题（1）中所画图形的影响。如果美联储采取扩张性货币政策，它可以使经济回到原来的通货膨胀和失业率水平吗？（4 分）
+\par\vspace{0pt plus 2fill}
+（3） 现在假设经济回到了长期均衡，然后进口石油的价格上升了。用像问题（1）中那样的新图形说明这种冲击的影响。如果美联储采取扩张性货币政策，它能使经济回到原来的通货膨胀和失业率水平吗？如果美联储采取紧缩性货币政策，它能使经济回到原来的通货膨胀和失业率水平吗？解释为什么这种情况不同于问题（2）中的情况。（6 分）
+\par\vspace{0pt plus 3fill}
+\null
+\end{document}

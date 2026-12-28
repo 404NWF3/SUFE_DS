@@ -1,0 +1,261 @@
+% !TEX program = xelatex
+% UTF-8，使用 XeLaTeX 连续编译两次。
+\documentclass[11pt,letterpaper]{article}
+\usepackage[UTF8,fontset=none,scheme=plain,heading=false]{ctex}
+\setCJKmainfont{FandolSong-Regular.otf}[Script=Default,BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[Script=Default,BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
+\usepackage{amsmath,amssymb,mathtools,extarrows}
+\usepackage[hmargin=0.9in,top=0.78in,bottom=0.86in]{geometry}
+\usepackage{caption,enumitem,booktabs,tabularx,array,graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{unicode=true,bookmarksopen=true,bookmarksopenlevel=0,pdfdisplaydoctitle=true}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em plus 0.1em minus 0.08em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\allowdisplaybreaks
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\setlist{itemsep=0.14em,topsep=0.18em,parsep=0pt}
+\setlist[enumerate,1]{label=\arabic*),leftmargin=2.8em}
+\setlist[itemize,1]{leftmargin=2.6em}
+\captionsetup{labelsep=colon,font=normalsize,skip=4pt}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-0.95em plus -.2em minus -.2em}{.32em}{\normalfont\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-.70em plus -.2em minus -.15em}{.18em}{\normalfont\large\bfseries}}
+\makeatother
+
+\newcommand{\minor}[1]{\textbf{#1}}
+\newcommand{\eqn}[1]{%
+  \par\nobreak\vspace{2pt}%
+  \noindent\makebox[\linewidth][c]{\adjustbox{max width=.998\linewidth}{$\displaystyle #1$}}\par\vspace{2pt}}
+\newcommand{\entry}[3]{\par\begingroup
+  \hangindent=#1\hangafter=1\noindent\makebox[#1][r]{#2\hspace{.55em}}#3\par\endgroup}
+\newcommand{\bdot}{\textbullet}
+\newcommand{\smark}{\textendash}
+
+% 来源：期末模拟卷B（进阶避坑卷）.md
+% 试卷独立编译，题面与原卷同序。
+\hypersetup{pdftitle={货币银行学 · 期末模拟卷B（进阶避坑卷）},pdfauthor={wyy 资源}}
+\newcommand{\examtitle}[3]{%
+  \begin{center}
+    {\LARGE\bfseries 货币银行学期末模拟卷 #1\par}
+    \smallskip
+    {\large\bfseries #2\par}
+  \end{center}
+  {\small #3\par}}
+\newcommand{\examsec}[2]{%
+  \par\addvspace{.85em}%
+  {\Large\bfseries #1\hfill{\normalfont\small #2}\par}\nobreak\smallskip}
+\newcommand{\majorq}[4]{%
+  \clearpage
+  \pdfbookmark[0]{综合题 #1　#3}{long#1}%
+  \textbf{三、综合大题}\enspace 共 4 题，每题 15 分\hfill 第 #2 章\par
+  \smallskip
+  {\Large\bfseries 第 #1 题\enspace #3\hfill{\normalfont #4}\par}\nobreak\smallskip}
+\newcommand{\blankfield}[2]{#1\enspace\rule[-2pt]{#2}{.42pt}}
+\newcommand{\choice}[2]{\entry{1.98em}{\textbf{#1.}}{#2}}
+\newcommand{\op}[2]{\entry{1.73em}{#1.}{#2}}
+\newenvironment{qblock}{\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{2.4pt}}{\end{minipage}\par}
+\newenvironment{answerspace}{%
+  \par\vspace{2pt}\hspace*{1.98em}\begin{minipage}{\dimexpr\linewidth-1.98em\relax}%
+  \setlength{\parskip}{1.8pt}}{\end{minipage}\par}
+\newcommand{\pair}[4]{%
+  \noindent\begin{minipage}[t]{.493\linewidth}\op{#1}{#2}\end{minipage}\hfill
+  \begin{minipage}[t]{.493\linewidth}\op{#3}{#4}\end{minipage}\par}
+\newcommand{\judge}[2]{\entry{2em}{\textbf{#1.}}{\mbox{（\hspace{1.52em}）}\hspace{.15em}#2}}
+\newcommand{\questionpart}[2]{\par\addvspace{4.5pt}{\raggedright\entry{2.1em}{(#1)}{#2}}}
+% 依据小题分值分配答题空间。作图区域留白。
+\newcommand{\writehere}[1]{%
+  \par\begingroup
+  \foreach \rownum in {1,...,#1}{%
+    \nobreak\vskip 1pt plus 1fill\relax
+    \hrule height .22pt width\linewidth}%
+  \endgroup\par\smallskip}
+\newcommand{\drawhere}[1]{%
+  \par\nobreak\vspace{2pt}{\small 作图与说明\enspace\hrulefill\par}%
+  \nobreak\vskip 2pt plus #1fill\relax\nointerlineskip\hrule height .28pt\par}
+\newcommand{\grid}{\par\noindent\begingroup
+  \setlength{\tabcolsep}{1pt}\renewcommand{\arraystretch}{1.64}\small
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{20mm}|*{10}{>{\centering\arraybackslash}X|}}\hline
+  \textbf{题号} & 1&2&3&4&5&6&7&8&9&10\\\hline
+  单项选择 &&&&&&&&&&\\\hline
+  判断 &&&&&&&&&&\\\hline
+  \end{tabularx}\endgroup\par}
+\newcommand{\detail}[1]{\entry{2.6em}{\bdot}{#1}}
+\newcommand{\subdetail}[1]{\entry{4.5em}{\smark}{#1}}
+
+\begin{document}
+
+\pdfbookmark[0]{一、单项选择题}{choice}
+\examtitle{B}{进阶避坑卷}{满分 100 分\quad 建议用时 90–120 分钟\hfill 单项选择 20 分\quad 判断 20 分\quad 综合大题 60 分}
+\vspace{6pt}{\small\blankfield{姓名}{35mm}\hfill\blankfield{学号}{41mm}\hfill\blankfield{得分}{25mm}\par}
+\vspace{3pt}{\small 本卷与 A 卷考点互补，重点考查反向变体画图、精确乘除计算、判断题易错点、LM 极端情形与通胀螺旋机制。建议完成 A 卷并复盘错题后，间隔 1–2 天闭卷作答。\par}
+\examsec{一、单项选择题}{共 10 题，每题 2 分。每题只有一个正确答案。}
+\begin{qblock}
+\choice{1}{当商业银行向美联储归还 150 美元贴现贷款时，银行准备金 $R$ 与基础货币 $MB$ 的变动为\nolinebreak[3]\mbox{（\hspace{1.6em}）}}
+\begin{answerspace}
+\pair{A}{$R$ 减少 150 美元，$MB$ 不变}{B}{$R$ 减少 150 美元，$MB$ 减少 150 美元}
+\pair{C}{$R$ 增加 150 美元，$MB$ 减少 150 美元}{D}{$R$ 不变，$MB$ 减少 150 美元}
+\end{answerspace}
+\end{qblock}
+\vfill
+\begin{qblock}
+\choice{2}{假定全社会活期存款 $D = 80$ 万亿元，银行不持有超额准备金且公众不提现（适用简单存款乘数模型）。若央行将法定存款准备金率 $rr$ 从 10\% 下调至 8\%，理论上最多可使货币供给（支票存款）扩张\nolinebreak[3]\mbox{（\hspace{1.6em}）}}
+\begin{answerspace}
+\pair{A}{1.6 万亿元}{B}{16 万亿元}
+\pair{C}{20 万亿元}{D}{25 万亿元}
+\end{answerspace}
+\end{qblock}
+\vfill
+\begin{qblock}
+\choice{3}{与贴现政策和法定准备金率相比，以下哪一项\textbf{不属于}公开市场操作的突出优点？\nolinebreak[3]\mbox{（\hspace{1.6em}）}}
+\begin{answerspace}
+\op{A}{美联储主动性强，能完全控制交易规模}
+\op{B}{灵活且精确，无论大额还是微调均可实施}
+\op{C}{易于对冲修正，且几乎没有管理时滞}
+\op{D}{能在金融恐慌时直接履行“最后贷款人”职能定向救助濒危银行}
+\end{answerspace}
+\end{qblock}
+\vfill
+\begin{qblock}
+\choice{4}{在准备金市场中，若初始均衡位于准备金供给曲线 $R^s$ 的垂直段（即 $i_{ff}^* < i_d^1$），美联储小幅下调贴现率至 $i_d^2$，且仍有 $i_{ff}^* < i_d^2$。这一操作的结果是\nolinebreak[3]\mbox{（\hspace{1.6em}）}}
+\begin{answerspace}
+\op{A}{均衡联邦基金利率 $i_{ff}$ 下降，借入准备金 $BR$ 增加}
+\op{B}{均衡联邦基金利率 $i_{ff}$ 下降，借入准备金 $BR$ 保持为 0}
+\op{C}{均衡联邦基金利率 $i_{ff}$ 不变，借入准备金 $BR$ 保持为 0}
+\op{D}{均衡联邦基金利率 $i_{ff}$ 上升，非借入准备金 $NBR$ 减少}
+\end{answerspace}
+\end{qblock}
+\vfill
+\begin{qblock}
+\choice{5}{1978—2003 年间，中国实际 GDP 增长为原来的 9.35 倍，物价指数为 3.44 倍，而 $M_1$ 增长为原来的 149 倍，但并未出现持续恶性通胀。结合货币数量论 $MV = PY$，这主要反映了\nolinebreak[3]\mbox{（\hspace{1.6em}）}}
+\begin{answerspace}
+\op{A}{货币流通速度 $V$ 显著上升}
+\op{B}{货币流通速度 $V$ 显著下降（经济货币化加深与持币需求增加）}
+\op{C}{货币流通速度 $V$ 始终保持为常数}
+\op{D}{交易方程式 $MV = PY$ 在中国不成立}
+\end{answerspace}
+\end{qblock}
+\clearpage
+\examsec{一、单项选择题（续）}{第 6–10 题\quad 每题 2 分}
+\begin{qblock}
+\choice{6}{在古典货币数量论（剑桥方程式 $M^d = kPY$）中，以下哪一项陈述最准确地概括了其货币需求观？\nolinebreak[3]\mbox{（\hspace{1.6em}）}}
+\begin{answerspace}
+\op{A}{货币需求仅仅是名义收入的函数，利率不影响货币需求}
+\op{B}{货币需求与利率高度负相关}
+\op{C}{货币流通速度 $V$ 随利率呈明显的顺周期波动}
+\op{D}{实际货币需求仅取决于投机动机}
+\end{answerspace}
+\end{qblock}
+\vfill
+\begin{qblock}
+\choice{7}{在第 20 章开放经济 IS 曲线模型中，净出口函数写为 $NX = \overline{NX} - xi$（$x > 0$）。本国利率 $i$ 上升导致净出口 $NX$ 下降的核心传导链条是\nolinebreak[3]\mbox{（\hspace{1.6em}）}}
+\begin{answerspace}
+\op{A}{$i\uparrow \to$ 本币资产吸引力下降 $\to$ 本币贬值 $\to$ 出口下降 $\to NX\downarrow$}
+\op{B}{$i\uparrow \to$ 本币资产吸引力增强 $\to$ 本币升值 $\to$ 出口下降、进口上升 $\to NX\downarrow$}
+\op{C}{$i\uparrow \to$ 国内物价飙升 $\to$ 本币贬值 $\to$ 进口下降 $\to NX\downarrow$}
+\op{D}{$i\uparrow \to$ 外国利率同步下降 $\to$ 本国关税提高 $\to NX\downarrow$}
+\end{answerspace}
+\end{qblock}
+\vfill
+\begin{qblock}
+\choice{8}{如果货币需求\textbf{完全不受利率变动影响}（$h = 0$），在短期价格水平固定的 IS-LM 框架下，政府购买支出增加（$G\uparrow$）对总需求曲线（AD）位置的影响是\nolinebreak[3]\mbox{（\hspace{1.6em}）}}
+\begin{answerspace}
+\pair{A}{AD 曲线大幅向右移动}{B}{AD 曲线小幅向右移动}
+\pair{C}{AD 曲线位置保持不变}{D}{AD 曲线向左移动}
+\end{answerspace}
+\end{qblock}
+\vfill
+\begin{qblock}
+\choice{9}{假定公众完全相信央行最新公布的一项反通货膨胀计划将会奏效，从而提前降低了对未来物价水平的预期（$P^e\downarrow$）。若此时 AD 曲线尚未移动，短期内对总产出水平和失业率的影响是\nolinebreak[3]\mbox{（\hspace{1.6em}）}}
+\begin{answerspace}
+\op{A}{SRAS 左移，总产出下降，失业率上升}
+\op{B}{SRAS 右移，总产出上升，失业率下降}
+\op{C}{SRAS 右移，总产出下降，失业率上升}
+\op{D}{AD 左移，总产出与失业率均不变}
+\end{answerspace}
+\end{qblock}
+\vfill
+\begin{qblock}
+\choice{10}{第 23 章介绍的\textbf{“卢卡斯批判（Lucas Critique）”}核心警示决策者什么问题？\nolinebreak[3]\mbox{（\hspace{1.6em}）}}
+\begin{answerspace}
+\op{A}{中央银行不应同时设立物价稳定与就业稳定两个目标}
+\op{B}{政策规则改变会改变理性公众的预期与行为，从而使基于历史经验关系的预测模型失效}
+\op{C}{货币政策存在比财政政策更长的立法时滞}
+\op{D}{零利率下限时所有货币政策工具均完全失效}
+\end{answerspace}
+\end{qblock}
+\clearpage
+\pdfbookmark[0]{二、判断题}{judge}
+\examsec{二、判断题}{共 10 题，每题 2 分。正确写“$\checkmark$”，错误写“$\times$”。}
+\judge{1}{2008—2010 年金融危机期间货币乘数显著下降，但美国 $M_1$ 仍增长超过 20\%，主要原因是美联储通过 QE 等手段使基础货币 $MB$ 爆炸式增长，抵消了乘数下降的影响。}
+\vfill
+\judge{2}{报纸报道“美联储刚刚调低了贴现率”，这必然意味着美联储将采取更为扩张的货币政策，联邦基金利率也必然随之下降。}
+\vfill
+\judge{3}{调整贴现率 $i_d$ 是美联储能够影响银行借入准备金（$BR$）的唯一途径。}
+\vfill
+\judge{4}{交易方程式 $MV = PY$ 本身是一个恒等式，无需任何额外假设就能直接推出“货币供给翻倍必然导致物价翻倍”。}
+\vfill
+\judge{5}{在凯恩斯交叉图中，若当前产出大于计划支出（$Y > Y^{ad}$），意味着出现了计划外存货减少，企业将扩大生产以恢复均衡。}
+\vfill
+\judge{6}{随着物价水平 $P$ 的升高，在名义货币供给不变时，IS-LM 模型所决定的均衡总产出水平 $Y$ 也会随之上升。}
+\vfill
+\judge{7}{在凯恩斯流动性陷阱（LM 曲线处于水平段）情形下，货币扩张无法压低利率而完全无效，但财政扩张不存在利率挤出效应、政策效果最强。}
+\vfill
+\judge{8}{推导总需求曲线（AD）向下倾斜时，货币学派主要依赖 $MV = PY$ 的直接数量论传导，而凯恩斯学派主要依赖物价变化通过实际货币余额与利率影响投资和净出口的间接传导。}
+\vfill
+\judge{9}{与财政政策相比，货币政策通常存在漫长的立法时滞，但几乎不存在影响时滞。}
+\vfill
+\judge{10}{当名义利率触及零利率下限（ZLB）无法继续下调时，央行仍可通过“预期管理”提高通胀预期 $\pi^e$，利用 $r \approx i - \pi^e$ 降低实际利率来刺激总需求。}
+\vfill
+\examsec{客观题答题栏}{单项选择题与判断题共 40 分}
+\grid
+\majorq{1}{15}{准备金市场进阶与双向位移画图}{15 分}
+请结合准备金市场供求图（标清坐标轴、$NBR$、$i_d$、$i_{er}$）回答下列两题：\par
+\questionpart{1}{若央行\textbf{上调超额准备金利率 $i_{er}$}，准备金市场的供给曲线或需求曲线会发生什么变化？对均衡联邦基金利率 $i_{ff}$ 有哪两种不同影响（请分情况画图并解释）？\mbox{（8 分）}}
+\drawhere{8}
+\questionpart{2}{若非银行公众决定将 200 美元银行支票存款转换为现金提取出来，利用准备金市场供求分析说明均衡联邦基金利率 $i_{ff}$ 将如何变化？（提示：务必分析供给曲线 $R^s$ 与需求曲线 $R^d$ 各自的移动方向与相对幅度）\mbox{（7 分）}}
+\drawhere{7}
+\majorq{2}{19–20}{综合计算与机制分析}{15 分}
+\questionpart{1}{某经济体某年名义货币供给 $M$ 增长 15\%，同期名义 GDP（$PY$）增长 38\%。请用\textbf{精确法}计算当年货币流通速度 $V$ 的增长率；若次年货币供给增长 10\% 且货币流通速度下降 20\%，求次年名义 GDP 的精确变化百分比。\mbox{（6 分）}}
+\writehere{6}
+\questionpart{2}{假定王先生每月初收到 6000 元工资，并在一个月（30 天）内以固定速度花完，短期国债月利率为 1\%。请分别计算以下两种现金管理安排下的\textbf{平均现金持有量}与\textbf{当月国债利息收益}：}
+\detail{方案 A：月初全部持有 6000 元现金；}
+\detail{方案 B：月初持有 3000 元现金，其余 3000 元买入国债并于第 15 天变现。}
+据此说明该算例对凯恩斯原始货币需求理论作出了什么重要修正？\mbox{（5 分）}\par
+\writehere{5}
+\questionpart{3}{在利率不变的简化产品市场中，已知边际消费倾向 $mpc = 0.6$。若政府支出与定量税收同时减少 2000 亿元，均衡总产出将如何变化？请写出计算过程并简述\mbox{经济直觉。（4 分）}}
+\writehere{4}
+\majorq{3}{21}{IS-LM 极端情形、政策组合与长期动态}{15 分}
+\questionpart{1}{请画出\textbf{古典主义极端（垂直 LM，$h = 0$）}与\textbf{凯恩斯主义极端（水平 LM / 流动性陷阱，$h \to \infty$）}两张 IS-LM 图，对比扩张性财政政策（$G\uparrow$）与扩张性货币政策（$M\uparrow$）在这两种极端情形下对均衡产出 $Y$ 与利率 $i$ 的影响。\mbox{（7 分）}}
+\drawhere{7}
+\questionpart{2}{在一般倾斜的 IS-LM 图中，如果政府增加支出（$G\uparrow$）的同时央行减少货币供应量（$M\downarrow$），这对均衡利率 $i$、均衡产出 $Y$ 以及总需求曲线（AD）的位置有何影响？\mbox{（4 分）}}
+\writehere{4}
+\questionpart{3}{画出\textbf{长期 IS-LM 模型}中扩张性货币政策（$M\uparrow$）的动态演变过程（标出自然产出垂线 $Y_n$），说明短期与长期均衡的变化，并解释什么是“长期货币中性”。\mbox{（4 分）}}
+\drawhere{5}
+\majorq{4}{22–23}{通胀演变机制与政策辩论}{15 分}
+\questionpart{1}{请结合 AD-AS 图形，分别说明\textbf{成本推进型通货膨胀}与\textbf{需求拉动型通货膨胀}的动态演变过程（指出两者最初启动曲线的差异），并解释为什么米尔顿·弗里德曼说“通货膨胀随时随地都是货币现象”。\mbox{（8 分）}}
+\drawhere{8}
+\questionpart{2}{假定经济遭受企业悲观情绪引发的投资骤降（负向总需求冲击，AD 左移）：}
+\detail{对比央行采取“不作为（等待自我修复）”与“积极宽松干预”的效果，并解释“神作之合”；\mbox{（3 分）}}
+\detail{既然积极干预在需求冲击下效果理想，为什么仍有经济学家主张“按规则行事（非积极干预）”？请结合\textbf{五大政策时滞}与\textbf{相机抉择的缺陷}\mbox{简要论述。（4 分）}}
+\writehere{7}
+\par\end{document}

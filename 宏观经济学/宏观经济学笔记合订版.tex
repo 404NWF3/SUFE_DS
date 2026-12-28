@@ -1,0 +1,1687 @@
+% !TEX program = xelatex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[UTF8,fontset=none,scheme=plain,heading=false]{ctex}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{xltabular}
+\usepackage{amsmath,amssymb}
+\usepackage[hmargin=0.9in,top=0.78in,bottom=0.86in]{geometry}
+\usepackage{float,caption,enumitem,booktabs,tabularx,array,graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{needspace}
+\usepackage[hidelinks,bookmarksnumbered,pdftitle={宏观经济学完整考点讲义（全10章）}]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em plus 0.1em minus 0.08em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\allowdisplaybreaks
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}}
+\raggedbottom
+\setlist{itemsep=0.14em,topsep=0.18em,parsep=0pt}
+\setlist[enumerate,1]{label=\arabic*),leftmargin=2.8em}
+\setlist[itemize,1]{leftmargin=2.6em}
+\captionsetup{labelsep=colon,font=normalsize}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-0.95em plus -.2em minus -.2em}{.32em}{\normalfont\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-.70em plus -.2em minus -.15em}{.18em}{\normalfont\large\bfseries}}
+\makeatother
+\usepackage{placeins}
+% 无编号小节仍保留 PDF 书签，标题只需维护一次。
+\NewCommandCopy{\originalsubsection}{\subsection}
+\RenewDocumentCommand{\subsection}{s m}{%
+  \IfBooleanTF{#1}{\originalsubsection*{#2}\addcontentsline{toc}{subsection}{#2}}%
+                 {\originalsubsection{#2}}}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\captionsetup{skip=4pt}
+\renewcommand{\floatpagefraction}{.80}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.10}
+\pdfstringdefDisableCommands{\def\enspace{ }}
+\newcounter{lec}
+\renewcommand{\theHsection}{\arabic{lec}.\arabic{section}}
+\renewcommand{\theHequation}{\arabic{lec}.\arabic{equation}}
+\renewcommand{\theHfigure}{\arabic{lec}.\arabic{figure}}
+\renewcommand{\theHtable}{\arabic{lec}.\arabic{table}}
+
+% #1 章次，#2 标题，#3 内容概要，#4 课本与课件（保留参数位但不输出）
+\newcommand{\lecture}[4]{%
+  \par\FloatBarrier\Needspace{7\baselineskip}%
+  \stepcounter{lec}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{figure}{0}\setcounter{table}{0}%
+  \pdfbookmark[0]{#1\ #2}{lec\arabic{lec}}%
+  \addvspace{0.9em}%
+  {\centering\Large\bfseries #1\quad #2\par}
+  \nobreak\smallskip
+  \textbf{内容概要：}#3\par\smallskip}
+
+\newcommand{\ex}[1]{\par\medskip\textbf{例（#1）}\quad}
+\newcommand{\sol}{\par\Needspace{3\baselineskip}解：}
+
+\begin{document}
+
+% 开篇总览与全书逻辑地图（简洁紧凑，无多余空白封面）
+\begin{center}
+  {\LARGE\bfseries 宏观经济学完整考点讲义\par}
+\end{center}
+\vspace{0.4em}
+
+本讲义逐页依据全部 11 份必修及拓展宏观经济学 PPT 课件整理，完整覆盖\textbf{必修 10 章}（第 23—26、28—30、33—35 章）与\textbf{拓展阅读}（第 29 章含现金的完整货币乘数），并在文末附《四类基本模型图》、全书公式结论总表与 11 大考场高频陷阱。全书的核心主线为：\textbf{长期中}，真实变量（产出、就业、真实利率）由生产要素、技术与储蓄偏好等真实因素决定，货币只决定物价水平（古典二分法与货币中性）；\textbf{短期中}，由于工资黏性、价格黏性与预期调整滞后，货币政策与财政政策通过总需求影响产出与失业，但长期仍将回归自然水平。
+
+\begin{figure}[!htbp]
+\centering
+\caption{宏观经济学全书知识逻辑地图}
+\includegraphics[width=0.96\linewidth,height=0.36\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig01.pdf}}
+\end{figure}
+
+% ============================================================================
+% 第 23 章
+% ============================================================================
+\lecture{第23章}{一国收入的衡量}{微观与宏观的分工，收入等于支出与循环流量图，国内生产总值（GDP）的六大修饰语拆解及 GDP 与 GNP 的区别，支出法核算恒等式 $Y=C+I+G+NX$ 与财政收支、储蓄定义，GDP 作为福利指标的价值与局限，名义 GDP、真实 GDP、GDP 平减指数与通货膨胀率的计算}{曼昆《经济学原理（第 8 版）》第 23 章；课程课件 \texttt{1-Chapter 23 一国收入的衡量 - 更新1.pptx}（22 页）}
+\textbf{本章主线}：宏观经济学研究整体经济现象（通货膨胀、失业、经济增长），首要任务是把“一国在一段时期内生产了多少、赚了多少”变成可度量的指标——\textbf{GDP}。本章先通过循环流量图说明为何总收入恒等于总支出，再逐词拆解 GDP 的核算口径与支出法四大组成部分，最后通过区分名义 GDP 与真实 GDP，引出衡量总物价水平的 \textbf{GDP 平减指数}。
+
+\par\Needspace{4\baselineskip}\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 微观经济学与宏观经济学的研究对象；为什么对一个经济体而言“总收入 $=$ 总支出”
+  \item GDP 定义中的六个核心修饰短语及三大高频陷阱（中间产品、二手商品、金融交易）；GDP 与 GNP 的口径区别
+  \item 支出法恒等式 $Y = C + I + G + NX$ 中每一项的边界（如新住房计入 $I$ 而非 $C$、存货计入 $I$、转移支付不计入 $G$）
+  \item 名义 GDP、真实 GDP、GDP 平减指数与通胀率的计算（尤其掌握三商品完整计算例题）
+  \item GDP 作为衡量经济福利指标的优势与四大局限
+\end{itemize}
+
+\section{微观与宏观的分工及收入--支出恒等}
+\subsection*{1 微观经济学 vs 宏观经济学}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=1.05\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{分支} & \textbf{研究对象} & \textbf{典型问题} \\
+\midrule
+\textbf{微观经济学} & 家庭和企业如何做出决策、如何在市场上相互交易 & 某商品价格如何决定、厂商最优产量、消费者效用最大化 \\
+\textbf{宏观经济学} & 整体经济现象与总量行为 & 通货膨胀、失业、经济增长、经济周期波动 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection*{2 为什么总收入等于总支出与循环流量图}
+国内生产总值（GDP）同时衡量两件事：（1）经济中所有人的\textbf{总收入}；（2）用于经济中所有物品（goods）和服务（services）的\textbf{总支出}。对一个经济体整体而言，\textbf{总收入恒等于总支出}，因为每一笔交易都同时有买方和卖方：买方支出 1 元，必然同时成为卖方 1 元的收入（进而转化为工人的工资、土地所有者的租金与企业所有者的利润）。
+
+\begin{figure}[!htbp]
+\centering
+\caption{两部门经济的循环流量图}
+\includegraphics[width=0.78\linewidth,height=0.35\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig02.pdf}}
+\end{figure}
+
+循环流量图的简化假设包括：（1）经济中只有两类市场——\textbf{物品与服务市场}和\textbf{生产要素市场}；（2）\textbf{家庭}花掉全部收入买下所有物品与服务，同时拥有并出售生产要素；（3）\textbf{企业}雇佣生产要素生产并出售物品与服务，把全部销售收入作为工资、租金和利润支付给资源所有者。因此：
+\begin{itemize}
+  \item 在物品与服务市场上，家庭支付的货币总额 $=$ 企业获得的收益总额 $\longrightarrow$ \textbf{支出法 GDP}；
+  \item 在生产要素市场上，企业支付的工资、租金、利润总额 $=$ 家庭获得的总收入 $\longrightarrow$ \textbf{收入法 GDP}。
+\end{itemize}
+
+\section{国内生产总值（GDP）的定义与核算边界}
+\par\medskip\textbf{定义：}\textbf{国内生产总值（Gross Domestic Product, GDP）}是在\textbf{某一既定时期内}，\textbf{一个国家（或经济体）内}生产的\textbf{所有最终物品和服务}的\textbf{市场价值}。
+
+\begin{table}[!htbp]
+\subsection*{1 逐词拆解六个限定短语}
+\centering
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.82\hsize\raggedright\arraybackslash}X>{\hsize=1.18\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{限定短语} & \textbf{含义} & \textbf{对应的核算规则与典型排除项} \\
+\midrule
+\textbf{“市场价值”} & 用市场价格把不同种类的商品加总为单一指标 & 市场价格反映社会赋予商品的价值；未经过市场交易的活动难以计价 \\
+\textbf{“所有的”} & 经济体内合法生产并在市场上出售的全部商品 & \textbf{排除}：非法生产销售品（如毒品）、家庭内部自产自用（如自己做饭、打扫房间） \\
+\textbf{“最终的”} & 只计算最终产品，不单独计算中间产品 & 中间产品价值已包含在最终产品售价中，再算会重复计算；\textbf{例外}：尚未用完而转入期末\textbf{存货}的中间品作为存货投资计入当期 GDP \\
+\textbf{“物品和服务”} & 既包括有形物品（食品、汽车），也包括无形服务（理发、教育、医疗） & 现代经济中服务业占 GDP 比重极高 \\
+\textbf{“生产的”} & 仅统计\textbf{现期}新生产的商品与服务 & \textbf{排除}：二手商品交易（生产当年已计入，但二手交易中介服务费计入本期）、股票/债券等纯金融资产转让 \\
+\textbf{“一个国家内”} & 按\textbf{地理疆域}统计，不论生产者国籍 & 外资企业在华工厂产出计入中国 GDP；中国公民在海外打工所得不计入中国 GDP \\
+\textbf{“既定时期内”} & 通常为一年或一个季度（季度数据常作季节调整） & GDP 是\textbf{流量}（flow）概念，而非存量（stock）概念 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\FloatBarrier
+\subsection*{2 GDP 与 GNP（国民生产总值）的区分}
+\begin{itemize}
+  \item \textbf{GDP（地理口径）}：一国\textbf{境内}生产的最终物品与服务的市场价值，无论要素所有者国籍。
+  \item \textbf{GNP（国籍口径）}：一国\textbf{永久居民（国民）}所拥有的生产要素生产的最终物品与服务价值，无论身在何处。
+\end{itemize}
+\[
+\text{GNP} = \text{GDP} + \text{本国国民在国外赚取的要素收入} - \text{外国居民在本国赚取的要素收入}
+\]
+
+\section{GDP 的组成部分：\texorpdfstring{$Y = C + I + G + NX$}{Y = C + I + G + NX}}
+按支出法，GDP（记作 $Y$）可分解为四个部分：
+\[
+Y = C + I + G + NX
+\]
+\begin{enumerate}
+  \item \textbf{消费（$C$）}：家庭在物品和服务上的支出。物品分为\textbf{耐用品}（汽车、家电）和\textbf{非耐用品}（食品、服装）；服务包括医疗、教育、旅游等无形支出。\textbf{家庭购买新住房不计入 $C$，而计入投资 $I$！}
+  \item \textbf{投资（$I$）}：购买将来用于生产更多物品和服务的资本品（投入资本池），不是日常口语中的“买股票、买基金”。投资包含三类：
+  \begin{itemize}
+    \item \textbf{商业资本}：厂房、商业建筑、机器设备与知识产权产品（软件、专利研发）；
+    \item \textbf{住宅资本}：房东修建的公寓楼以及\textbf{家庭购买的新建私人住房}；
+    \item \textbf{存货积累}：企业当期生产出来但尚未售出、留待未来出售的存货变动（存货增加计正投资，消化上期存货计负投资）。
+  \end{itemize}
+  \item \textbf{政府购买（$G$）}：地方政府和中央政府在物品和服务上的支出，包括\textbf{政府消费支出（$G_C$）}（如公务员工资、国防采购）和\textbf{政府总投资（$G_I$）}（如高铁、公路、桥梁基建）。\textbf{转移支付（如社保养老金、失业救济金、低保补助）不计入 $G$}，因为它不交换现期生产的物品或服务，属于收入再分配（领到钱的家庭去消费时才体现在 $C$ 中）。
+  \item \textbf{净出口（$NX$）}：$NX = \text{出口（}EX\text{）} - \text{进口（}IM\text{）}$。出口是外国人购买本国生产的商品；进口是本国居民购买外国生产的商品。之所以要减去进口，是因为家庭、企业和政府购买的进口品已经被包含在 $C$、$I$、$G$ 中，减去 $IM$ 恰好确保净效应只统计本国生产的部分。
+\end{enumerate}
+
+\par\medskip\textbf{税收、预算与储蓄的相关恒等关系：}设 $T$ 为政府净税收（税收减去转移支付），用于维持政府购买 $G$：
+\begin{itemize}
+  \item $T = G$：平衡的财政预算；\quad $T > G$：\textbf{财政盈余}；\quad $T < G$：\textbf{财政赤字}；
+  \item \textbf{可支配收入}：$Y_d = Y - T$；\quad \textbf{私人储蓄}：$S_{\text{私人}} = (Y - T) - C$。
+\end{itemize}
+
+\section{GDP 作为经济福利指标的价值与局限}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=1.05\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{为什么人均 GDP 是衡量经济福利的良好指标？} & \textbf{为什么 GDP 不是完美指标？（四大局限）} \\
+\midrule
+人均真实 GDP 越高，说明一国总收入与总产出越高，通常与更高的预期寿命、更好的医疗条件、更普及的教育系统以及更强的生活保障能力高度正相关（衡量人们获得有意义生活所需投入的能力）。 & \textbf{1) 不计入闲暇}：加班加点推高 GDP，却减少了休息时间；\newline \textbf{2) 遗漏市场之外的活动}：家务劳动、父母照看子女、志愿服务均未计入；\newline \textbf{3) 忽视环境质量}：高污染生产增加 GDP 却损害生态与健康；\newline \textbf{4) 与收入分配无关}：人均 GDP 无法反映贫富差距。 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{真实 GDP、名义 GDP 与 GDP 平减指数}
+如果下一年总支出比上一年上升，可能源于两个原因：（1）经济生产出更多的物品和服务；（2）物品和服务以更高的价格出售。为剥离价格变动、纯粹度量真实产量变化，必须区分名义与真实 GDP：
+\begin{align*}
+\text{名义 GDP}_t &= \sum_{i} P_{it} Q_{it} \quad\text{（以现期价格计价）} \\
+\text{真实 GDP}_t &= \sum_{i} P_{i,\text{基}} Q_{it} \quad\text{（选定基年，以不变价格计价；基年名义 GDP} = \text{真实 GDP）}
+\end{align*}
+\par\medskip\textbf{GDP 平减指数（GDP Deflator）：}名义 GDP 与真实 GDP 的比率乘以 100，在基年恒等于 100，用来衡量现期相对于基年的\textbf{总体价格水平}：
+\[
+\text{GDP 平减指数}_t = \frac{\text{名义 GDP}_t}{\text{真实 GDP}_t} \times 100
+\]
+\textbf{通货膨胀}指经济的总价格水平上升；\textbf{通货膨胀率}是下一期相较于上一期总价格水平的变化百分比：
+\[
+\pi_t = \frac{\text{GDP 平减指数}_t - \text{GDP 平减指数}_{t-1}}{\text{GDP 平减指数}_{t-1}} \times 100\%
+\]
+
+\section{经典例题与核算辨析}
+\ex{三商品完整计算} 有一个生产并消费 A、B、C 三种商品的经济体，下表给出该经济体在 2025 年和 2026 年的产量与价格数据。以 2025 年为基年，请计算两年各自的名义 GDP、真实 GDP、GDP 平减指数，以及 2026 年的真实经济增长率与通货膨胀率。
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{商品} & \textbf{2025 年数量} & \textbf{2025 年价格} & \textbf{2026 年数量} & \textbf{2026 年价格} \\
+\midrule
+A 商品 & 100 & 2 元 & 80 & 5 元 \\
+B 商品 & 100 & 4 元 & 140 & 4 元 \\
+C 商品 & 50  & 8 元 & 60  & 6 元 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\sol
+\begin{enumerate}
+  \item \textbf{名义 GDP（当期价格 $\times$ 当期数量）}：
+  \begin{align*}
+  \text{名义 GDP}_{2025} &= 100\times 2 + 100\times 4 + 50\times 8 = 200 + 400 + 400 = 1000\text{ 元} \\
+  \text{名义 GDP}_{2026} &= 80\times 5 + 140\times 4 + 60\times 6 = 400 + 560 + 360 = 1320\text{ 元}
+  \end{align*}
+  \item \textbf{真实 GDP（以 2025 年基年价格 $P_A=2, P_B=4, P_C=8$ 计价）}：
+  \begin{align*}
+  \text{真实 GDP}_{2025} &= \text{名义 GDP}_{2025} = 1000\text{ 元} \\
+  \text{真实 GDP}_{2026} &= 80\times 2 + 140\times 4 + 60\times 8 = 160 + 560 + 480 = 1200\text{ 元}
+  \end{align*}
+  \item \textbf{GDP 平减指数}：
+  \[
+  \text{GDP 平减指数}_{2025} = \frac{1000}{1000}\times 100 = 100,\qquad
+  \text{GDP 平减指数}_{2026} = \frac{1320}{1200}\times 100 = 110
+  \]
+  \item \textbf{2026 年真实经济增长率与通货膨胀率}：
+  \[
+  g_{2026} = \frac{1200 - 1000}{1000}\times 100\% = 20\%,\qquad
+  \pi_{2026} = \frac{110 - 100}{100}\times 100\% = 10\%
+  \]
+  （验算：名义 GDP 增速为 $32\%$，恰好满足 $1+32\% = (1+20\%)(1+10\%)$，近似于 $20\%+10\%=30\%$。）
+\end{enumerate}
+
+\ex{支出法口径辨析} 判断以下交易如何影响中国当年 GDP 及支出法四大分项：(1) 某家庭花 200 万元购买一套新建商品房；(2) 该家庭同年花 150 万元购买一套二手房，并向房产中介支付 3 万元佣金；(3) 某中国居民花 30 万元购买一辆德国进口汽车；(4) 政府向低收入群体发放 10 亿元生活补贴。
+\sol
+(1) 购买新住房计入投资 $I$（住宅资本），$I+200$ 万元，GDP $+200$ 万元；
+(2) 二手房本身 150 万元不计入当年 GDP，但中介提供的 3 万元居间服务是当年新生产的服务，计入消费 $C+3$ 万元，GDP $+3$ 万元；
+(3) 家庭消费 $C+30$ 万元，同时进口 $IM+30$ 万元导致 $NX-30$ 万元，二者相抵，中国 GDP 净变化为 0；
+(4) 政府生活补贴属于转移支付，不计入政府购买 $G$；只有当受助家庭将这笔钱用于消费时才增加 $C$ 与 GDP。
+
+\begin{table}[!htbp]
+\section*{本章速查}
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.45\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{知识点} & \textbf{核心结论} \\
+\midrule
+收入 $=$ 支出 & 循环流量图：支出法（物品与服务市场）与收入法（生产要素市场）核算同一 GDP \\
+GDP 边界 & 市场价值、合法交易、最终品、现期生产、本国境内（地理口径）、流量；排除中间品/二手品/金融资产/非法与家务 \\
+$Y=C+I+G+NX$ & 新住房算 $I$ 不算 $C$；存货变动算 $I$；转移支付不算 $G$；进口计入 $C/I/G$ 后在 $NX$ 中扣除 \\
+名义/真实/平减 & $\text{平减指数}=\frac{\text{名义 GDP}}{\text{真实 GDP}}\times 100$，基年为 100；通胀率 $\pi_t=\frac{D_t-D_{t-1}}{D_{t-1}}\times 100\%$ \\
+GDP 局限 & 不含闲暇、非市场活动、环境质量与收入分配 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+% 第 24 章
+% ============================================================================
+\lecture{第24章}{生活费用的衡量}{消费物价指数（CPI）的定义与五步计算法，典型消费者一篮子商品权重，核心 CPI 与 PPI，衡量生活费用的三大偏差（替代偏向、新物品引入、质量变动），GDP 平减指数与 CPI 的对比及加权平均数学推导，生活费用的地区差别，跨期货币换算与名义/真实利率}{曼昆《经济学原理（第 8 版）》第 24 章；课程课件 \texttt{2-Chapter 24 生活费用的衡量.pptx}（17 页）}
+\textbf{本章主线}：第 23 章的 GDP 平减指数衡量一国\textbf{生产}的所有最终品价格，而普通家庭更关心自己\textbf{购买}的生活必需品涨了多少——这就是\textbf{消费物价指数（CPI）}。本章重点讲清 CPI 的计算方法、三大高估偏差、CPI 与 GDP 平减指数的本质差异（附加权平均代数证明），以及如何用物价指数修正不同时期和不同地区的货币数值。
+
+\par\Needspace{4\baselineskip}\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item CPI 的五步计算流程；核心 CPI 与生产物价指数（PPI）的含义和预测作用
+  \item CPI 高估生活成本上升的三大原因：替代偏向、新物品引入、无法衡量质量变动
+  \item GDP 平减指数与 CPI 的两大核心差异（商品范围差异 + 权重固定 vs 动态变化）及其代数证明
+  \item 地区价格等价及造成生活费用地区差异的主导因素（服务与住房）
+  \item 跨期美元/人民币换算、指数化与名义利率/真实利率换算
+\end{itemize}
+
+\section{消费物价指数（CPI）的定义与计算}
+\par\medskip\textbf{定义：}\textbf{消费物价指数（Consumer Price Index, CPI）}是衡量一个\textbf{典型消费者}购买的一篮子固定物品和服务总体费用的指标，由统计局定期调查、计算并发布。
+
+\subsection*{1 计算 CPI 与通货膨胀率的五个步骤}
+\begin{enumerate}
+  \item \textbf{固定篮子}：调查典型消费者的消费结构，确定哪些商品重要并赋予对应数量权重；
+  \item \textbf{找出价格}：收集篮子中每种物品和服务在各个时点的市场价格；
+  \item \textbf{计算一篮子商品的费用}：保持篮子内商品数量不变，逐期计算购买该固定篮子的总支出（从而剥离数量变化，纯粹反映价格变动）；
+  \item \textbf{选择基年并计算 CPI}：
+  \[
+  \text{CPI}_t = \frac{\text{当期价格下购买一篮子商品的费用 } E_t}{\text{基年价格下购买同一篮子商品的费用 } E_b} \times 100
+  \]
+  \item \textbf{计算通货膨胀率}：
+  \[
+  \pi_t = \frac{\text{CPI}_t - \text{CPI}_{t-1}}{\text{CPI}_{t-1}} \times 100\%
+  \]
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\caption{典型消费者 CPI 一篮子物品与服务的相对重要性}
+\includegraphics[width=0.80\linewidth,height=0.33\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig03.pdf}}
+\end{figure}
+
+由图可知，\textbf{住房（42\%）}在典型消费者支出中占比最大，其次是交通（16\%）与食物和饮料（15\%），三者合计高达 73\%。
+
+\subsection*{2 核心 CPI 与生产物价指数（PPI）}
+\begin{itemize}
+  \item \textbf{核心 CPI（Core CPI）}：剔除价格短期波动剧烈的\textbf{食品和能源}之后的消费品物价指数，更能反映长期潜在的通胀趋势，是央行制定货币政策的重要参考。
+  \item \textbf{生产物价指数（Producer Price Index, PPI）}：衡量\textbf{厂商}购买一篮子物品和服务的费用（包含原材料和中间产品）。因为企业采购成本上升最终往往会向终端消费品传导，\textbf{PPI 的变化常被用来预测未来 CPI 的变化}。
+\end{itemize}
+
+\section{衡量生活成本的三大问题（CPI 的系统性高估）}
+由于 CPI 采用“固定篮子”，它通常会\textbf{高估}真实生活费用的上升幅度（学术界估计约每年高估 0.5—1 个百分点），源于三大缺陷：
+\begin{enumerate}
+  \item \textbf{替代偏向（Substitution Bias）}：各类商品价格并非同比例上涨。当牛肉大涨而鸡肉没涨时，消费者会用相对便宜的鸡肉替代牛肉；但 CPI 篮子固定不变，仍按原数量计价，忽略了消费者的替代行为，从而高估了生活成本上涨。
+  \item \textbf{新物品和服务的引入}：新产品（如智能手机、网约车、AI 工具）丰富了消费者选择，使每一元货币实际能买到的福利价值提高；但固定篮子难以及时纳入新产品，低估了货币购买力的隐性提升。
+  \item \textbf{无法衡量的质量变动}：若今年汽车价格上涨 5\%，但安全性、油耗和续航提升了 15\%，实际单位质量的价格反而是下降的。尽管统计局会做质量调整，但质量本质上难以精准量化，导致 CPI 偏高。
+\end{enumerate}
+
+\section{GDP 平减指数与 CPI 的对比及加权平均推导}
+\subsection*{1 两大核心差异}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.98\hsize\raggedright\arraybackslash}X>{\hsize=1.02\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{对比维度} & \textbf{GDP 平减指数} & \textbf{消费物价指数（CPI）} \\
+\midrule
+\textbf{涵盖的商品范围} & 国内\textbf{生产}的所有最终物品与服务（含企业资本品、军工、出口品，\textbf{不含进口品}） & 典型消费者\textbf{购买}的一篮子消费品与服务（\textbf{含进口消费品}，不含企业机器设备与军工） \\
+\textbf{权重是否固定} & 比较现期产量篮子的现期价格与基年价格 $\longrightarrow$ \textbf{权重随当期产量动态变化}（帕氏指数） & 比较固定篮子的现期价格与基年价格 $\longrightarrow$ \textbf{权重固定不变}（拉氏指数） \\
+\textbf{典型例证} & 进口奢侈包涨价：不影响平减指数；国产重型战斗机涨价：推高平减指数 & 进口奢侈包涨价：推高 CPI；国产重型战斗机涨价：不影响 CPI \\
+\textbf{长期走势} & \multicolumn{2}{>{\hsize=2.0\hsize\raggedright\arraybackslash}X}{尽管存在上述差异，历史数据表明（1965 年以来美国年度数据）两者衡量的通胀率通常高度同向变动，仅在国际油价剧烈波动等年份短暂分化。} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection*{2 加权平均的代数推导}
+设经济中有 $i=1,2,3$ 三种商品，$P_{it}, Q_{it}$ 为商品 $i$ 在 $t$ 期的价格与产量，$P_{ib}$ 为基期价格，$C_i$ 为统计局在 CPI 篮子中设定的固定数量，$E_t = \sum P_{it}C_i$，$E_b = \sum P_{ib}C_i$。略去乘数 $100$，可分别将两个指数改写为各商品价格的加权和：
+\begin{align*}
+\text{GDP 平减指数}_t &= \frac{\text{NGDP}_t}{\text{RGDP}_t}
+= \frac{P_{1t}Q_{1t}+P_{2t}Q_{2t}+P_{3t}Q_{3t}}{\text{RGDP}_t} \\*
+&= \underbrace{\left(\frac{Q_{1t}}{\text{RGDP}_t}\right)}_{w_{1t}} P_{1t}
++ \underbrace{\left(\frac{Q_{2t}}{\text{RGDP}_t}\right)}_{w_{2t}} P_{2t}
++ \underbrace{\left(\frac{Q_{3t}}{\text{RGDP}_t}\right)}_{w_{3t}} P_{3t} \\[4pt]
+\text{CPI}_t &= \frac{E_t}{E_b}
+= \frac{P_{1t}C_1+P_{2t}C_2+P_{3t}C_3}{E_b} \\*
+&= \underbrace{\left(\frac{C_1}{E_b}\right)}_{\bar w_1} P_{1t}
++ \underbrace{\left(\frac{C_2}{E_b}\right)}_{\bar w_2} P_{2t}
++ \underbrace{\left(\frac{C_3}{E_b}\right)}_{\bar w_3} P_{3t}
+\end{align*}
+\textbf{核心洞见}：二者本质上都是各类商品价格的线性加权汇总，但\textbf{GDP 平减指数的权重 $Q_{it}/\text{RGDP}_t$ 随每期产量 $Q_{it}$ 变动而动态调整}，而\textbf{CPI 的权重 $C_i/E_b$ 在篮子更新前保持固定}（严格地说，由于权重之和一般不为 1，称为加权和更为精确）。
+
+\section{生活费用的地区差别与跨期货币修正}
+\subsection*{1 生活费用的地区差别}
+生活费用不仅随时间变化，也因地理位置显著不同。经济学家使用\textbf{地区价格等价（Regional Price Parities, RPP）}衡量各地区相对于全国平均水平的生活成本（如美国夏威夷、纽约、加州显著高于全国均值，密西西比、阿肯色显著低于均值）。造成地区差异的原因可拆解为三类：
+\begin{itemize}
+  \item \textbf{商品价格}：仅解释\textbf{小部分}差异（可贸易实物商品容易跨地区调运套利，价差较小）；
+  \item \textbf{服务价格}：解释\textbf{大部分}差异（理发、餐饮、医疗等本地服务不可跨区运输，与当地工资紧密挂钩）；
+  \item \textbf{住房服务}：权重最大且地区价差持续扩大，是拉大一线大城市与小城镇生活成本差距的首要推手。
+\end{itemize}
+
+\subsection*{2 根据通胀修正不同时期的货币数值}
+要比较 $T$ 年的金额与今天的实际购买力，需用价格指数换算：
+\[
+\text{今天的等值金额} = T\text{ 年的金额} \times \frac{\text{今天的物价水平}}{\text{$T$ 年的物价水平}}
+\]
+\textbf{指数化（Indexation）}指按法律或合同规定，根据物价指数变动自动调整货币金额（如养老金随 CPI 上调、工资生活费用津贴 COLA）。同时，跨期借贷必须区分\textbf{名义利率 $i$}（未剔除通胀的账面货币增长率）与\textbf{真实利率 $r$}（经通胀修正的实际购买力增长率）：
+\[
+r \approx i - \pi
+\]
+
+\section{经典例题}
+\ex{用第 23 章三商品数据对比 CPI 与 GDP 平减指数} 沿用第 23 章 2025—2026 年 A、B、C 三商品价格与产量数据（2025 年：$Q=(100,100,50),\ P=(2,4,8)$；2026 年：$Q=(80,140,60),\ P=(5,4,6)$）。假设典型消费者的固定消费篮子即为 2025 年的消费数量 $(100,100,50)$，以 2025 年为基年，计算 2026 年的 CPI 与 CPI 通胀率，并与上章算得的 GDP 平减指数通胀率（10\%）比较，解释二者为何不同。
+\sol
+\begin{enumerate}
+  \item \textbf{2025 年基年篮子费用}：$E_{2025} = 100\times 2 + 100\times 4 + 50\times 8 = 1000$ 元，故 $\text{CPI}_{2025} = 100$。
+  \item \textbf{2026 年同一固定篮子费用}：$E_{2026} = 100\times 5 + 100\times 4 + 50\times 6 = 500 + 400 + 300 = 1200$ 元。
+  \item \textbf{2026 年 CPI 与通胀率}：
+  \[
+  \text{CPI}_{2026} = \frac{1200}{1000}\times 100 = 120,\qquad \pi_{\text{CPI}} = \frac{120 - 100}{100}\times 100\% = 20\%
+  \]
+  \item \textbf{差异原因}：CPI 通胀率（20\%）显著高于 GDP 平减指数通胀率（10\%），正是\textbf{替代偏向}的直观体现！2026 年 A 商品大幅涨价（2 元 $\to$ 5 元），消费者把 A 的购买量从 100 缩减到 80，同时增购未涨价的 B（100 $\to$ 140）和降价的 C（50 $\to$ 60）。GDP 平减指数采用 2026 年新产量作为权重，反映了这种替代；而 CPI 死守 2025 年的固定篮子，给大幅涨价的 A 赋予了过高权重，因而高估了生活成本上升。
+\end{enumerate}
+
+\begin{table}[!htbp]
+\section*{本章速查}
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.45\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{知识点} & \textbf{核心结论} \\
+\midrule
+CPI 五步法 & 固定篮子 $\to$ 找价格 $\to$ 算篮子费用 $\to$ $\text{CPI}=\frac{E_t}{E_b}\times 100$ $\to$ $\pi_t=\frac{\text{CPI}_t-\text{CPI}_{t-1}}{\text{CPI}_{t-1}}$ \\
+核心 CPI / PPI & 核心 CPI 剔除食品与能源；PPI 衡量厂商采购成本（含中间品），可预测未来 CPI \\
+三大高估偏差 & 替代偏向（未反映低价替代）、新物品引入、无法衡量质量变动 \\
+CPI vs 平减指数 & 范围：消费者买（含进口）vs 国内生产（不含进口）；权重：固定（拉氏）vs 随当期产量变（帕氏） \\
+地区生活费差异 & 地区价格等价（RPP）；商品价差小，\textbf{服务价格与住房服务}是主要原因 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+% 第 25 章
+% ============================================================================
+\lecture{第25章}{生产与增长}{世界各国长期经济增长与复利差异，总生产函数（柯布--道格拉斯形式）与劳动生产率/全要素生产率，生产率四大决定因素，储蓄投资与资本边际收益递减（索洛模型与追赶效应），国外投资（FDI 与证券投资），人口增长的三重效应，教育、健康营养与研发创新（专利、创造性毁灭与基础科研）}{曼昆《经济学原理（第 8 版）》第 25 章；课程课件 \texttt{3-Chapter 25 生产与增长.pptx}（26 页）}
+\textbf{本章主线}：从本章起进入\textbf{长期真实经济}。为什么有些国家富裕、有些国家贫穷，且百年间各国排名剧烈洗牌？核心答案只有一个词——\textbf{生产率}。本章用总生产函数拆解生产率的四大来源，并用边际收益递减规律解释为何高储蓄只能提高长期收入水平、却无法永续提高增长率，最后系统梳理促进长期经济增长的公共政策。
+
+\par\Needspace{4\baselineskip}\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 人均真实 GDP 的国际差距与复利/70 法则；“增长率微小差异在百年尺度上造成巨大鸿沟”
+  \item 总生产函数 $Y = A\,F(L,K,H,N)$、柯布--道格拉斯生产函数、劳动生产率（$Y/L$）与全要素生产率（$A$）
+  \item 生产率的四大决定因素：人均物质资本、人均人力资本、人均自然资源、技术知识
+  \item \textbf{资本边际收益递减}与\textbf{追赶效应}：提高储蓄率只带来暂时高增长，长期提高的是水平而非增长率
+  \item 促进增长的政策：鼓励储蓄与吸引外资（FDI vs 证券投资）、人口政策的三面性、教育与健康投资、产权与研发创新（熊彼特“创造性毁灭”与国家基础科研投入）
+\end{itemize}
+
+\section{世界各国的经济增长与复利威力}
+各国生活水平以\textbf{人均真实 GDP} 衡量，而生活水平提高的快慢由\textbf{年均增长率}决定。由于\textbf{复利效应}（70 法则：若年增长率为 $x\%$，人均收入约每 $70/x$ 年翻一番），看似不起眼的 1\% 增长率差距，经过百年积累就会导致富裕国家与贫穷国家的排名彻底改写。
+
+\begin{table}[!htbp]
+\centering
+\caption{世界主要国家百年增长经历对比（真实 GDP 以 2014 年美元衡量）}
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{国家} & \textbf{时期} & \textbf{期初人均真实 GDP（美元）} & \textbf{期末人均真实 GDP（美元）} & \textbf{年均增长率（\%）} \\
+\midrule
+巴西 & 1900—2014 & 828 & 15\,590 & 2.61 \\
+日本 & 1890—2014 & 1\,600 & 37\,920 & 2.59 \\
+中国 & 1900—2014 & 762 & 13\,170 & 2.53 \\
+德国 & 1870—2014 & 2\,324 & 46\,850 & 2.11 \\
+美国 & 1870—2014 & 4\,264 & 55\,860 & 1.80 \\
+阿根廷 & 1900—2014 & 2\,440 & 12\,510 & 1.44 \\
+英国 & 1870—2014 & 5\,117 & 39\,040 & 1.42 \\
+孟加拉国 & 1900—2014 & 663 & 3\,330 & 1.43 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+从表 1 可见：1870 年英国人均收入高于美国，但美国以 1.80\% 对 1.42\% 的年增速在百年后大幅反超；日本 1890 年人均收入远低于阿根廷（1900 年），但凭借 2.59\% 的高增速跻身发达国家行列。
+
+\section{总生产函数与生产率的决定因素}
+\subsection*{1 总生产函数、劳动生产率与全要素生产率}
+\textbf{总生产函数}刻画经济体整体的“投入—产出”关系。记总产出为 $Y$，投入包括劳动 $L$、物质资本 $K$、人力资本 $H$、自然资源（土地等）$N$，技术水平为 $A$：
+\[
+Y = A\,F(L, K, H, N)
+\]
+宏观分析中最常用的具体函数形式为\textbf{柯布--道格拉斯生产函数（Cobb--Douglas）}，例如 $Y = A K^{\alpha} L^{1-\alpha}$（其中 $0<\alpha<1$）。若生产函数满足\textbf{规模收益不变}（所有投入扩大 $x$ 倍，产出也扩大 $x$ 倍），令 $x = 1/L$，即得人均形式：
+\[
+\frac{Y}{L} = A\,F\!\left(1,\; \frac{K}{L},\; \frac{H}{L},\; \frac{N}{L}\right)
+\]
+\begin{itemize}
+  \item \textbf{劳动生产率（$Y/L$）}：每单位劳动投入所生产的物品和服务数量。因为一国的总收入等于总产出，\textbf{劳动生产率是决定一国生活水平的首要因素，生产率的增长是生活水平提高的根本来源}。
+  \item \textbf{全要素生产率（TFP，即 $A$）}：剔除劳动、资本、土地等有形要素投入贡献之后，总产出中无法由要素数量解释的“\textbf{余值}”，集中反映技术进步、管理效率与制度水平。
+\end{itemize}
+
+\subsection*{2 劳动生产率的四大决定因素}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.90\hsize\raggedright\arraybackslash}X>{\hsize=1.10\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{决定因素} & \textbf{定义} & \textbf{要点与辨析} \\
+\midrule
+\textbf{人均物质资本（$K/L$）} & 用于生产物品与服务的机器设备与建筑物存量 & 物质资本本身也是“生产出来的生产要素”，来自过去的投资积累 \\
+\textbf{人均人力资本（$H/L$）} & 工人通过教育、在职培训与工作经验获得的知识与技能 & 同样需要投资（学费、放弃的工资收入），具有正外部性 \\
+\textbf{人均自然资源（$N/L$）} & 自然界提供的投入，如土地、河流、矿产（可再生与不可再生） & 有助于致富（如石油国），但\textbf{并非高生产率的必要条件}（如日本、新加坡资源匮乏却高度富裕） \\
+\textbf{技术知识（$A$）} & 社会对生产物品和服务最佳方式的理解 & \textbf{辨析}：技术知识是全社会共享的“教科书”，人力资本是工人头脑中掌握的“阅读理解能力” \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{储蓄、投资、收益递减与追赶效应}
+\subsection*{1 储蓄与投资的跨期权衡}
+由于资本存量可以人工制造，社会提高未来生产率的一条直接途径是\textbf{增加储蓄与投资}——把更多现期资源用于生产机器厂房等资本品。但这存在明确的\textbf{权衡取舍}：在既定总产出下，增加资本品生产意味着必须减少现期消费（“今天省吃俭用，换取明天更高生活水平”）。
+
+\subsection*{2 资本边际收益递减与索洛模型直觉}
+资本积累服从\textbf{边际收益递减（Diminishing Returns）}规律：随着人均资本存量 $K/L$ 增加，每额外增加 1 单位资本带来的产出增量越来越小，人均生产函数呈向上凸（凹形）曲线。
+
+\begin{figure}[!htbp]
+\centering
+\caption{人均生产函数与资本边际收益递减}
+\includegraphics[width=0.72\linewidth,height=0.30\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig04.pdf}}
+\end{figure}
+
+结合\textbf{索洛增长模型}（资本每年还存在固定比例的折旧），提高储蓄率（投资率）会产生如下动态结果：
+\begin{itemize}
+  \item \textbf{短期/过渡期}：储蓄率提高 $\to$ 资本存量加快积累 $\to$ 生产率与 GDP 增速\textbf{暂时加快}；
+  \item \textbf{长期稳态}：由于收益递减（新增资本的边际产出越来越小，最终恰好仅够弥补庞大资本存量的折旧），经济增长率重新回落。因此，\textbf{在长期中，更高的储蓄率会带来更高的生产率水平和收入水平，但无法靠高储蓄率永久维持更高的经济增长率}。
+\end{itemize}
+
+\subsection*{3 追赶效应（Catch-Up Effect）}
+收益递减的直接推论就是\textbf{追赶效应}：在其他条件（如制度、储蓄率）相同时，\textbf{初始贫穷的国家倾向于比初始富裕的国家增长得更快}。因为穷国人均资本存量极低，哪怕小幅增加资本投资也能使工人生产率大幅跃升（如图中左侧陡峭段）；而富国资本存量已很高，额外投资对生产率的边际贡献较小（右侧平坦段）。
+
+\section{促进经济增长的公共政策}
+\subsection*{1 来自国外的投资}
+除了国内储蓄，一国还可通过吸引外资扩充资本存量，分为两种形式：
+\begin{itemize}
+  \item \textbf{外国直接投资（FDI）}：由外国实体直接拥有并经营的资本投资（例如外企在华建厂）；
+  \item \textbf{外国有价证券投资（Foreign Portfolio Investment）}：由外国资金出资购买股票/债券，但由本国居民经营的企业投资。
+\end{itemize}
+尽管外资收益的一部分会流回外国资本所有者（因此对 GDP 的拉动大于对 GNP 的拉动），但外资增加了东道国境内的资本存量，直接提高了本国生产率与工人工资，并常伴随先进技术与管理经验的外溢。
+
+\subsection*{2 人口增长的三重效应}
+\begin{enumerate}
+  \item \textbf{消耗自然资源（马尔萨斯陷阱）}：马尔萨斯曾预言人口几何级数增长、粮食算术级数增长，人类注定陷入贫困。历史之所以未应验，是因为马尔萨斯低估了技术进步对生产率的巨大提升。
+  \item \textbf{稀释资本存量（$K/L$ 下降）}：高人口增长率意味着既定的资本存量、教育与医疗资源要分摊到更多工人身上，降低人均资本与人均人力资本，从而拉低人均 GDP。降低人口过快增长的常见途径包括政府计划政策、普及避孕与生育控制知识、以及\textbf{提高妇女受教育与平等就业机会}（提高生育机会成本）。
+  \item \textbf{促进技术进步（克雷默机制）}：人口越多，社会中诞生的科学家、发明家和工程师越多，而技术知识具有非竞争性（全人类共享），因此历史上世界总人口增长也是推动技术革命和经济繁荣的发动机。
+\end{enumerate}
+
+\subsection*{3 教育、健康与营养}
+\begin{itemize}
+  \item \textbf{教育（人力资本投资）}：受教育年限越长、工资显著越高；其机会成本主要是上学期间放弃的工资。教育具有显著的\textbf{正外部性}（受过良好教育的人能提出新思想造福全社会），这是政府通过公共教育补贴人力资本的经济学依据。穷国面临的一个严峻问题是\textbf{人才外流（Brain Drain）}——最优秀的人才移民高薪发达国家。
+  \item \textbf{健康与营养}：健康同样是重要的人力资本。更好的营养使工人更强壮、精力更充沛、生产率与工资更高（历史研究显示身高增长与长期经济增长高度相关）。贫穷国家容易陷入“\textbf{贫穷 $\to$ 营养与医疗差 $\to$ 工人不健康、生产率低 $\to$ 更加贫穷}”的恶性循环；反之，促进增长的政策改善健康后又会反过来加速增长，形成良性循环。
+\end{itemize}
+
+\subsection*{4 研究与开发（R\&D）与技术进步}
+在长期中，突破资本收益递减限制、实现持续人均增长的根本动力是提升\textbf{全要素生产率（$A$）}，而最主要途径是研究与开发。知识在很大程度上具有\textbf{公共物品}属性（一人发现后他人可低成本复用），因此需要区分两类知识的激励机制：
+\begin{itemize}
+  \item \textbf{应用型技术（可产权化）}：通过\textbf{专利制度}与\textbf{商业机密}赋予发明者在一段时期内的排他性垄断利润，把公共品部分转化为私人物品。正如约瑟夫·熊彼特提出的“\textbf{创造性毁灭}”（Creative Destruction）：企业为了追逐创新带来的垄断利润不断推出新技术、淘汰旧技术，驱动经济持续演进。
+  \item \textbf{基础性知识（难以产权化）}：例如微积分、相对论、基础数学与物理定律，无法申请专利变现，私人企业投入意愿不足。因此必须依靠\textbf{政府直接支持}：资助大学和科研院所，设立国家自然科学基金、社会科学基金及研发税收优惠。
+\end{itemize}
+
+\section{经典例题}
+\ex{储蓄率提高与追赶效应辨析} 辨析以下观点是否正确，并说明理由：“A 国储蓄率高达 35\%，B 国储蓄率为 15\%。如果两国技术与制度相同，那么在未来无限长的时期里，A 国的年均 GDP 增长率将永远高于 B 国。”
+\sol
+\textbf{错误。}由于\textbf{资本边际收益递减}，提高储蓄率只能在过渡期内加快资本积累、带来\textbf{暂时}更高的经济增长率。随着人均资本不断累积，每增加一单位资本的边际产出越来越小，新增投资最终仅够抵消庞大资本存量的折旧，经济进入稳态，增长率回落至由技术进步决定的长期水平。因此，高储蓄率使 A 国在长期拥有\textbf{更高的人均收入水平}，但\textbf{不能永久维持更高的年均增长率}。
+
+\begin{table}[!htbp]
+\section*{本章速查}
+\centering
+{\small\linespread{1.0}\selectfont\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{知识点} & \textbf{核心结论} \\
+\midrule
+生产函数与 TFP & $Y=A\,F(L,K,H,N)$，规模收益不变时 $Y/L=A\,F(1,K/L,H/L,N/L)$；$A$ 为全要素生产率（余值） \\
+四大决定因素 & 人均物质资本 $K/L$、人均人力资本 $H/L$、人均自然资源 $N/L$、技术知识 $A$ \\
+收益递减与追赶 & 高储蓄长期提高收入\textbf{水平}而非永久\textbf{增速}；穷国基数低、边际回报高，往往增长更快（追赶效应） \\
+外资与人口 & FDI（外方经营）vs 证券投资（本国经营）；人口增长既稀释资本存量又增加科研人才促进技术进步 \\
+研发创新机制 & 应用型技术靠专利/商业机密与熊彼特“创造性毁灭”；基础性知识靠大学/研究所与国家基金支持 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+% 第 26 章
+% ============================================================================
+\lecture{第26章}{储蓄、投资和金融体系}{金融市场（债券与股票）与金融中介（银行），封闭经济国民收入恒等式 $S=I$ 及私人储蓄与公共储蓄，真实利率与名义利率的数学证明，可贷资金市场供求均衡，三大政府政策（储蓄激励、投资激励、预算赤字与挤出效应），减税为何同样减少国民储蓄，公共投资 $G_I$ 的挤出与挤入效应}{曼昆《经济学原理（第 8 版）》第 26 章；课程课件 \texttt{4-Chapter 26 储蓄、投资和金融体系.pptx}（31 页）}
+\textbf{本章主线}：第 25 章说明储蓄与投资是资本积累的核心，那么社会中“想存钱的人”和“想借钱盖工厂的人”是如何撮合的？答案是\textbf{金融体系}。本章先介绍金融市场与金融中介的机构分工，再从国民收入账户推出封闭经济中 $S=I$ 的恒等关系，最后构建全书第一个核心市场均衡模型——\textbf{可贷资金市场}，用来分析储蓄激励、投资激励与财政赤字如何决定长期\textbf{真实利率 $r$}。
+
+\par\Needspace{4\baselineskip}\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 金融市场（直接融资：债券市场、股票市场）与金融中介（间接融资：银行等）的区别；债券期限与信用风险
+  \item 封闭经济储蓄恒等式：$S = Y - C - G = (Y - T - C) + (T - G) = S_{\text{私人}} + S_{\text{公共}} = I$
+  \item 真实利率与名义利率关系 $r \approx i - \pi$ 的严格数学推导
+  \item 可贷资金市场的供求曲线与三大政策图示（储蓄激励、投资激励、预算赤字导致挤出效应）
+  \item 为什么减税（$T\downarrow$）与增支（$G\uparrow$）同样使国民储蓄左移；公共投资 $G_I$ 的挤出效应与挤入效应
+\end{itemize}
+
+\section{经济中的金融机构}
+\textbf{金融体系}是指经济中帮助一个人的储蓄供给与另一个人的投资需求相匹配的一系列机构，使稀缺资源由储蓄者流向借贷者。金融机构分为两大类：
+
+\begin{table}[!htbp]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.65\hsize\raggedright\arraybackslash}X>{\hsize=1.35\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{大类} & \textbf{代表机构} & \textbf{核心特征与机制} \\
+\midrule
+\textbf{金融市场}（直接融资） & \textbf{债券市场} & 储蓄者\textbf{直接}向借贷者提供资金。债券是债务证明，包含\textbf{到期日}、\textbf{利率}（票息率）和\textbf{本金}三大要素。大企业与政府借此向公众融资。 \\
+ & \textbf{股票市场} & 股票是企业\textbf{部分所有权}及未来利润的索取权（权益融资）。新股发行在\textbf{一级市场}筹资；股东之间转手在\textbf{二级市场}（交易所）进行，不直接给企业带来新资金。股票指数衡量一组代表性股票的平均价格走势。 \\
+\textbf{金融中介}（间接融资） & \textbf{银行}（及共同基金等） & 储蓄者\textbf{间接}向借贷者提供资金。银行吸收存款并支付存款利息，再向借款人发放贷款并收取更高的贷款利息，赚取利差并承担信用评估与流动性转换职能。 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\par\medskip\textbf{决定债券利率的两大特征：}
+\begin{itemize}
+  \item \textbf{期限（Term）}：债券到期前的时间长度（数月、30 年乃至永久债券）。长期债券等待还本时间长、价格对利率变动更敏感，风险更大，因此\textbf{长期债券利率通常高于短期债券}。
+  \item \textbf{信用风险（Credit Risk）}：借款人违约（无法按期还本付息）的可能性。违约风险越高，投资者要求的利率补偿越高：中央政府债券（国债）违约风险极低、利率较低；财务状况不稳定的公司发行的\textbf{垃圾债券（Junk Bonds）}违约风险极高，必须支付非常高的利率。
+\end{itemize}
+
+\section{国民收入账户中的储蓄与投资}
+\subsection*{1 封闭经济恒等式：\texorpdfstring{$S = I$}{S = I}}
+从支出法恒等式 $Y = C + I + G + NX$ 出发。在\textbf{封闭经济}（不与其他国家进行贸易，故 $NX = 0$）中，$Y = C + I + G$。定义\textbf{国民（总）储蓄 $S$} 为经济体总收入扣除家庭消费和政府购买后的剩余部分：
+\[
+S \equiv Y - C - G \quad\Longrightarrow\quad S = I
+\]
+\textbf{注意区分宏观“投资”与日常“储蓄”}：个人把钱存进银行、买股票或买债券，在宏观经济学中都是\textbf{储蓄}而非投资；只有企业建厂房买设备、家庭买新房或企业增加存货，才是宏观意义上的\textbf{投资}。对整个封闭经济体而言，总储蓄在事后恒等于总投资。
+
+\subsection*{2 私人储蓄、公共储蓄与财政预算}
+引入政府净税收 $T$（总税收减去转移支付），在 $S = Y - C - G$ 中同时加减 $T$，得到国民储蓄的两大构成：
+\[
+S = \underbrace{(Y - T - C)}_{\text{私人储蓄 } S_{\text{私人}}} + \underbrace{(T - G)}_{\text{公共储蓄 } S_{\text{公共}}}
+\]
+\begin{itemize}
+  \item \textbf{私人储蓄（$Y - T - C$）}：家庭在支付税收和消费后剩下来的收入；
+  \item \textbf{公共储蓄（$T - G$）}：政府在支付政府购买后剩余的税收收入。当 $T - G > 0$ 时称为\textbf{预算盈余}（公共储蓄为正）；当 $T - G < 0$ 时称为\textbf{预算赤字}（公共储蓄为负，政府需要发债向公众借钱）。
+\end{itemize}
+
+\section{名义利率与真实利率的数学证明}
+\textbf{名义利率 $i$} 是银行或债券通常报告的账面利率，未剔除通胀影响；\textbf{真实利率 $r$} 是经通货膨胀修正后、真实购买力的增长率。
+
+\par\medskip\textbf{严格推导：}设本金为 $M$，名义利率为 $i$，当期物价水平为 $P_1$，下期物价水平为 $P_2$，通货膨胀率 $\pi = \frac{P_2 - P_1}{P_1}$（即 $P_2 = (1+\pi)P_1$）。
+\begin{itemize}
+  \item 今天本金 $M$ 的实际购买力为 $\dfrac{M}{P_1}$；
+  \item 未来连本带息 $(1+i)M$ 的实际购买力为 $\dfrac{(1+i)M}{P_2}$。
+\end{itemize}
+因此，真实购买力的净增长率（即真实利率 $r$）满足：
+\[
+1 + r = \frac{(1+i)M / P_2}{M / P_1} = \frac{1 + i}{P_2 / P_1} = \frac{1 + i}{1 + \pi}
+\;\Longrightarrow\;
+r = \frac{1 + i}{1 + \pi} - 1 = \frac{i - \pi}{1 + \pi}
+\]
+当通货膨胀率 $\pi$ 较小时，分母 $1 + \pi \approx 1$（或展开 $(1+r)(1+\pi) = 1+r+\pi+r\pi = 1+i$ 并忽略二阶小项 $r\pi$），即得常用的\textbf{费雪近似公式}：
+\[
+r \approx i - \pi
+\]
+
+\section{可贷资金市场模型与三大政府政策}
+\subsection*{1 可贷资金市场的供给与需求}
+把整个金融体系抽象为一个单一市场——\textbf{可贷资金市场}，交易品是可贷资金，价格是\textbf{真实利率 $r$}（假设 $G$ 和 $T$ 外生给定，且消费 $C(r)$ 关于真实利率 $r$ 单调递减——利率越高，当下消费的机会成本越高，人们倾向于减少当期消费、增加储蓄）：
+\begin{itemize}
+  \item \textbf{可贷资金供给 $S(r) = Y - C(r) - G$}：来自国民储蓄（私人储蓄 $+$ 公共储蓄）。由于 $r\uparrow \Rightarrow C(r)\downarrow \Rightarrow S(r)\uparrow$，供给曲线\textbf{向右上方倾斜}；
+  \item \textbf{可贷资金需求 $I(r)$}：来自希望借款投资的企业和买新房的家庭。由于利率是借贷成本，$r\uparrow \Rightarrow$ 净现值为正的投资项目减少 $\Rightarrow I(r)\downarrow$，需求曲线\textbf{向右下方倾斜}；
+  \item \textbf{市场出清}：真实利率 $r$ 自由调整，使计划储蓄等于计划投资（如图中均衡 $r^* = 5\%$，均衡可贷资金量 $Q^* = 1200$ 十亿美元）。
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\caption{封闭经济可贷资金市场均衡与三大政府政策分析}
+\includegraphics[width=0.92\linewidth,height=0.42\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig05.pdf}}
+\end{figure}
+
+\subsection*{2 三大政府政策对比与深度辨析}
+\begin{enumerate}
+  \item \textbf{政策 1：储蓄激励}（如降低利息税、设立免税退休储蓄账户、由所得税转向消费税）$\longrightarrow$ 鼓励储蓄、抑制消费 $\to$ 可贷资金\textbf{供给曲线 $S(r)$ 右移}（图 b）$\to$ 均衡真实利率下降（$5\% \to 4\%$），均衡储蓄与投资量上升（$1200 \to 1600$ 十亿美元），促进长期资本积累与增长。
+  \item \textbf{政策 2：投资激励}（如实行投资赋税减免）$\longrightarrow$ 提高企业投资税后回报 $\to$ 可贷资金\textbf{需求曲线 $I(r)$ 右移}（图 c）$\to$ 均衡真实利率上升（$5\% \to 6\%$），高利率又诱使家庭沿 $S(r)$ 增加储蓄，均衡投资与储蓄量上升（$1200 \to 1400$ 十亿美元）。
+  \item \textbf{政策 3：政府预算赤字与“挤出效应”（Crowding Out）}：预算赤字扩大（或盈余减少）意味着公共储蓄 $T-G$ 下降 $\to$ 可贷资金\textbf{供给曲线 $S(r)$ 左移}（图 d）$\to$ 均衡真实利率上升（$5\% \to 6\%$），均衡可贷资金量减少（$1200 \to 800$ 十亿美元）。政府发债借走了市场上的资金，抬高了利率，从而\textbf{挤出了私人投资}，损害长期经济增长。（反之，预算盈余增加使 $S(r)$ 右移，$r\downarrow, I\uparrow$。）
+\end{enumerate}
+
+\par\medskip\textbf{核心难点 1：减税（$T\downarrow$）导致赤字时，国民储蓄为何仍然减少？}
+\begin{itemize}
+  \item \textbf{情况 1（$G$ 增加）}：$S_{\text{私人}} = Y - T - C(r)$ 不变，$S_{\text{公共}} = T - G$ 直接下降，故 $S(r)$ 向左平移；
+  \item \textbf{情况 2（$T$ 降低）}：假设消费函数为 $C(r) = \dfrac{Y-T}{1+r}$（即边际消费倾向 $MPC = \dfrac{1}{1+r} \in (0,1)$）。减税 1 元使公共储蓄下降 1 元；家庭可支配收入增加 1 元后，会花掉其中一部分（$MPC$ 元）用于消费，只把剩下的 $(1-MPC)$ 元存入私人储蓄。因此\textbf{私人储蓄的增量小于公共储蓄的减量}（$\Delta S_{\text{私人}} < |\Delta S_{\text{公共}}|$），国民总储蓄 $S(r)$ 依然\textbf{向左平移}！
+\end{itemize}
+
+\par\medskip\textbf{核心难点 2：公共投资 $G_I$ 的“挤出效应”与“挤入效应”}
+若政府增加的是修路、建电网、基础科研等\textbf{生产性公共投资 $G_I$}：一方面，赤字扩大使可贷资金供给 $S_1 \to S_2$ 左移（传统挤出效应，利率升至 $r_2$、私人投资降至 $Q_2$）；另一方面，若公共投资使用得当，显著改善了营商与基础设施环境、提高了私人部门的投资回报率，会激发企业投资意愿，产生\textbf{挤入效应（Crowding In）}，使需求曲线 $I_1 \to I_2$ 右移。最终均衡 $E_3$ 下，投资量得以恢复，但\textbf{均衡真实利率被双重推高（$r_3 > r_2 > r_1$）}！
+
+\begin{figure}[!htbp]
+\centering
+\caption{公共投资 $G_I$ 兼具“挤出效应”与“挤入效应”时的可贷资金市场均衡}
+\includegraphics[width=0.72\linewidth,height=0.33\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig06.pdf}}
+\end{figure}
+
+\section{经典例题}
+\ex{国民储蓄计算与财政赤字分析} 已知某封闭经济体的国民收入账户数据（单位：亿元）：GDP $Y = 10000$，消费 $C = 6500$，政府购买 $G = 2000$，净税收 $T = 1700$。(1) 计算该国私人储蓄、公共储蓄、国民储蓄与总投资；(2) 该国财政处于盈余还是赤字状态？(3) 若政府将净税收 $T$ 进一步削减 200 亿元，且居民边际消费倾向 $MPC = 0.75$（给定 $Y$ 与 $r$ 不变），分别计算私人储蓄、公共储蓄和国民储蓄的初始变动量，并说明对均衡真实利率和投资的最终影响。
+\sol
+\begin{enumerate}
+  \item 私人储蓄 $S_{\text{私人}} = Y - T - C = 10000 - 1700 - 6500 = 1800$ 亿元；公共储蓄 $S_{\text{公共}} = T - G = 1700 - 2000 = -300$ 亿元；国民储蓄 $S = S_{\text{私人}} + S_{\text{公共}} = 1800 + (-300) = 1500$ 亿元；封闭经济中总投资 $I = S = 1500$ 亿元。
+  \item 因 $T - G = -300 < 0$，财政处于\textbf{预算赤字}状态（赤字 300 亿元）。
+  \item 减税 $\Delta T = -200$ 亿元：公共储蓄变化 $\Delta S_{\text{公共}} = \Delta T = -200$ 亿元；居民可支配收入增加 200 亿元，其中消费增加 $\Delta C = 0.75\times 200 = 150$ 亿元，故私人储蓄仅增加 $\Delta S_{\text{私人}} = 200 - 150 = +50$ 亿元；国民总储蓄净变化 $\Delta S = 50 - 200 = -150$ 亿元（减少 150 亿元）。因此可贷资金供给曲线 $S(r)$ 向左移动，导致均衡真实利率 $r$ 上升、私人投资 $I$ 被挤出而下降。
+\end{enumerate}
+
+\begin{table}[!htbp]
+\section*{本章速查}
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.45\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{知识点} & \textbf{核心结论} \\
+\midrule
+金融体系 & 金融市场（直接融资：债券、股票）+ 金融中介（间接融资：银行）；债券看期限与信用风险 \\
+封闭经济储蓄 & $S = Y-C-G = (Y-T-C)+(T-G) = S_{\text{私人}}+S_{\text{公共}} = I$ \\
+真实利率公式 & 精确：$r = \frac{i-\pi}{1+\pi}$；近似：$r \approx i - \pi$ \\
+可贷资金三大政策 & 储蓄激励 $\to S\rightarrow (r\downarrow, I\uparrow)$；投资激励 $\to I\rightarrow (r\uparrow, I\uparrow)$；预算赤字 $\to S\leftarrow (r\uparrow, I\downarrow$ 挤出$)$ \\
+减税与公共投资 & 减税因 $MPC>0$ 仍致总储蓄减少；生产性 $G_I$ 若引致挤入效应则 $I\rightarrow$，投资恢复但 $r$ 更高 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+% 第 28 章
+% ============================================================================
+\lecture{第28章}{失业}{失业的确认（就业者、失业者、非劳动力，劳动力、失业率与劳动参与率），自然失业率与周期性失业，官方失业率的测量局限（丧失信心的工人、短期为主 vs 长期占比高），摩擦性失业与稳态失业率推导（$fU=dE$），工作搜寻政策与失业保险的双面性，结构性失业与高于均衡工资的三大成因（最低工资法、工会、效率工资理论）}{曼昆《经济学原理（第 8 版）》第 28 章；课程课件 \texttt{5-Chapter 28 失业.pptx}（28 页）}
+\textbf{本章主线}：本章回到长期真实经济的劳动力市场。首先搞清官方如何定义与核算失业率及其统计盲区；其次剖析为什么哪怕在经济繁荣的长期中，失业率也永远不会降到零——因为长期\textbf{自然失业率}由\textbf{摩擦性失业}（找工作需要时间）和\textbf{结构性失业}（工资刚性高于均衡水平导致岗位不足）共同构成。
+
+\par\Needspace{4\baselineskip}\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 成年人口三分法（$E, U, nL$）以及劳动力、失业率、劳动参与率的计算
+  \item 自然失业率 vs 周期性失业；官方失业率为何可能低估（丧失信心的工人）或高估（灰色收入、虚假求职）真实失业
+  \item 摩擦性失业的\textbf{稳态失业率公式} $fU = dE \Rightarrow u^* = \dfrac{d}{d+f}$；失业保险的利弊权衡
+  \item 结构性失业的劳动供求图（$W > W_E \Rightarrow L_S - L_D$ 劳动过剩）及其三大来源：最低工资法、工会与集体谈判、效率工资理论（健康、流动率、素质、努力程度）
+\end{itemize}
+
+\section{失业的确认与衡量}
+\subsection*{1 成年人口的三类划分与核心指标}
+统计部门将成年人口划分为三类：
+\begin{enumerate}
+  \item \textbf{就业者（$E$）}：有工作的人，包括拿薪酬的受雇者、自主创业者、在家族企业无薪工作者、全职与兼职人员，以及因休假、生病暂时未上岗者；
+  \item \textbf{失业者（$U$）}：没有工作、\textbf{能够工作}且在近期（通常为过去 4 周）\textbf{正在努力寻找工作}的人（以及等待被原雇主召回者）；
+  \item \textbf{非劳动力（$nL$）}：既不属于就业者也不属于失业者，包括全日制学生、家务劳动者、退休人员以及\textbf{丧失信心的工人}。
+\end{enumerate}
+由此定义三个核心指标（补充：也可用工作时长来定义广义失业率）：
+\[
+\text{劳动力 } L = E + U,\qquad
+\text{失业率 } u = \frac{U}{L}\times 100\%,\qquad
+\text{劳动参与率} = \frac{L}{\text{成年人口}}\times 100\%
+\]
+
+\begin{figure}[!htbp]
+\centering
+\caption{成年人口劳动力分类与稳态失业率流量模型}
+\includegraphics[width=0.90\linewidth,height=0.34\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig09.pdf}}
+\end{figure}
+
+\subsection*{2 自然失业率、周期性失业与测量局限}
+\begin{itemize}
+  \item \textbf{自然失业率（$u_n$）}：经济在长期中失业率围绕其上下波动的“正常”失业率；\textbf{周期性失业}：实际失业率对自然失业率的短期背离（衰退期为正、过热期为负）。
+  \item \textbf{官方失业率的不完美性}：劳动力市场的进出极为频繁（超过 1/3 的失业者刚刚进入劳动力大军，超过一半的失业者最终并非找到工作而是退出了劳动力市场）。一方面，\textbf{丧失信心的工人}（想工作但屡次碰壁后放弃寻找）被归入非劳动力 $nL$，使官方失业率\textbf{低估}真实困境；另一方面，部分登记失业者可能并未努力求职（只为领取失业补助）或从事地下\textbf{灰色收入}工作，又会使官方失业率\textbf{高估}实际无业比例。
+  \item \textbf{失业持续时间的悖论}：经济中\textbf{大多数失业经历是短期的}（多数人很快找到新工作），但在任一时点观察到的\textbf{大部分总失业量（失业总人周）源于一小部分长期失业者}。
+\end{itemize}
+
+\section{摩擦性失业与工作搜寻}
+\subsection*{1 摩擦性失业与稳态失业率推导}
+\textbf{摩擦性失业}是指工人需要时间寻找最适合自己偏好与技能的工作所导致的失业，常用来解释\textbf{短期失业}。经济中需求不断在行业与地区间转移（\textbf{部门转移}）以及国际贸易格局演变，使得一定程度的摩擦性失业不可避免。
+
+\par\medskip\textbf{稳态失业率推导：}设劳动力总量 $L = E + U$ 固定，就业者每期失去工作的概率（离职率）为 $d$，失业者每期找到工作的概率（入职率）为 $f$。当失业率保持不变（处于稳态）时，每期从就业流入失业的人数必须等于从失业流入就业的人数：
+\[
+f U = d E = d(L - U) \;\Longrightarrow\; (d + f) U = d L \;\Longrightarrow\; u^* = \frac{U}{L} = \frac{d}{d + f}
+\]
+可见，\textbf{离职率 $d$ 越高或找工作概率 $f$ 越低，稳态自然失业率 $u^*$ 越高}。任何能提高 $f$（加速岗位匹配）的政策都能有效降低自然失业率。
+
+\subsection*{2 公共政策与失业保险的双面性}
+\begin{itemize}
+  \item \textbf{促进搜寻的政策}：政府管理的就业信息机构（加速空缺岗位信息传播）与公共职业培训计划（帮助衰退行业工人转向新兴行业），均提高入职率 $f$、降低自然失业率；
+  \item \textbf{失业保险（Unemployment Insurance）}：政府在工人被解雇时提供部分收入保障（仅针对非自愿离职者）。它具有显著的双面性：\textbf{一方面}，减轻失业者生活痛苦，且让工人不必仓促接受不匹配的低薪岗位，有助于提高人岗匹配质量；\textbf{另一方面}，由于找到工作即停止领取补助，它\textbf{降低了求职努力程度，无意中拉长搜寻时间、增加了摩擦性失业}。
+\end{itemize}
+
+\section{结构性失业：工资为何高于均衡水平？}
+\textbf{结构性失业}是指某些劳动力市场上可提供的工作岗位数量不足以为每位想工作的人提供职位，常用来解释\textbf{长期失业}。其根本原因是\textbf{工资被人为或内生地维持在市场出清均衡工资 $W_E$ 之上}：在高于 $W_E$ 的工资水平下，愿意工作的人数（$L_S$）大于企业愿意雇佣的人数（$L_D$），形成持久的\textbf{劳动过剩 $L_S - L_D$}。
+
+\begin{figure}[!htbp]
+\centering
+\caption{工资高于均衡水平引起的结构性失业}
+\includegraphics[width=0.70\linewidth,height=0.33\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig10.pdf}}
+\end{figure}
+
+导致工资高于均衡水平的三大原因如下：
+\subsection*{1 最低工资法}
+当法定最低工资高于某一劳动力市场的均衡工资 $W_E$（对熟练高薪工人无约束力，但对青少年与低技能劳动力市场往往具有约束力）时，吸引更多人求职（$L_S\uparrow$）同时迫使企业裁减低技能岗位（$L_D\downarrow$），产生结构性失业。
+
+\subsection*{2 工会与集体谈判}
+\textbf{工会}是代表工人就工资、津贴和工作条件与雇主进行\textbf{集体谈判}的组织，以\textbf{罢工}（撤出劳动力、打击企业销售与利润）作为谈判筹码。实证研究表明，欧美工会成员工资通常比同类非工会工人高出 \textbf{10\%—20\%}（美国工会参会率已从 20 世纪四五十年代的约 33\% 降至约 11\%）。
+\begin{itemize}
+  \item \textbf{局内人与局外人冲突}：工会把工资抬高到均衡之上，获益的是保住岗位的\textbf{局内人}，受损的是失去岗位或被迫转入低薪非工会部门的\textbf{局外人}；
+  \item \textbf{关于工会的正反争论}：\textbf{批评者}认为工会实质上是劳动力卡特尔，既无效率（压低高生产率部门就业）又不公平（以局外人失业换取局内人高薪）；\textbf{支持者}认为工会是制衡雇主买方市场势力的必要力量，并能帮助企业倾听员工诉求、保持稳定高效的团队。
+\end{itemize}
+
+\subsection*{3 效率工资理论（“宁缺毋滥”）}
+\textbf{效率工资}指\textbf{企业为了提高工人生产率而主动自愿支付的高于市场均衡水平的工资}。即使没有最低工资法和工会，企业也不愿通过降薪招揽失业者，因为高工资能从四个方面为企业带来更高回报：
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{维度} & \textbf{高工资提高生产率的作用机理} \\
+\midrule
+\textbf{工人健康} & 工资更高的工人饮食营养更充足、身体健康，工作精力更充沛（在发展中国家尤为显著） \\
+\textbf{工人流动率} & 支付高于市场水平的工资使员工珍惜岗位、减少跳槽，为企业省下高昂的招聘与培训成本 \\
+\textbf{工人素质} & 降薪会赶走最优秀的人才（逆向选择），支付高工资才能吸引能力更强的求职者池 \\
+\textbf{工人努力程度} & 企业无法时刻完美监督员工（道德风险）；高工资提高偷懒被解雇的机会成本，激励员工自觉付出最大努力 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{经典例题}
+\ex{劳动力指标与稳态失业率计算} (1) 某经济体成年人口为 2000 万人，其中就业者 $E = 1140$ 万人，失业者 $U = 60$ 万人，其余 800 万人为非劳动力。请计算劳动力总数、劳动参与率和官方失业率；若此后有 10 万名失业者因长期找不到工作而放弃求职（成为丧失信心的工人），重新计算官方失业率和劳动参与率，并说明发生了什么反直觉现象。(2) 若某经济体每月的就业者离职率 $d = 1\%$，失业者找到工作的概率 $f = 19\%$，求其稳态自然失业率。
+\sol
+\begin{enumerate}
+  \item 初始：$L = E + U = 1140 + 60 = 1200$ 万人；劳动参与率 $= \dfrac{1200}{2000}\times 100\% = 60\%$；官方失业率 $u = \dfrac{60}{1200}\times 100\% = 5\%$。当 10 万名失业者放弃求职转入非劳动力后：$E = 1140$ 万，$U' = 50$ 万，$L' = 1190$ 万。此时劳动参与率降至 $\dfrac{1190}{2000} = 59.5\%$，官方失业率降至 $\dfrac{50}{1190} \approx 4.20\%$。\textbf{反直觉现象}：明明没有新增任何工作岗位、就业形势反而更糟，官方失业率却表面上“下降”了——因此判断就业冷暖必须同时看\textbf{失业率}和\textbf{劳动参与率}。
+  \item 稳态失业率 $u^* = \dfrac{d}{d + f} = \dfrac{0.01}{0.01 + 0.19} = \dfrac{0.01}{0.20} = 5\%$。
+\end{enumerate}
+
+\begin{table}[!htbp]
+\section*{本章速查}
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.45\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{知识点} & \textbf{核心结论} \\
+\midrule
+劳动力与失业率 & $L=E+U$，$u=U/L$，参工率 $=L/\text{成年人口}$；丧失信心的工人计入非劳动力，压低官方失业率 \\
+稳态失业率 & $fU = dE \Rightarrow u^* = \frac{d}{d+f}$；提高 $f$ 或降低 $d$ 均降低自然失业率 \\
+摩擦性失业 & 源于岗位搜寻与部门转移（短期为主）；就业机构/培训降低失业，失业保险改善匹配但拉长搜寻 \\
+结构性失业 & 源于工资高于均衡水平（$L_S > L_D$，长期为主）：最低工资法、工会集体谈判、效率工资（健康/流动/素质/努力） \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+% 第 29 章（含拓展阅读）
+% ============================================================================
+\lecture{第29章}{货币制度}{物物交换与货币三大职能，商品货币与法定货币，中国 M0/M1/M2 新规（2025年1月起），中央银行职能，100\% 准备金银行与部分准备金银行 T 账户，多倍存款创造与简单货币乘数 $m=1/rr$，拓展阅读：含现金偏好的完整货币乘数 $m=\frac{1+cr}{rr+cr}$，银行挤兑与杠杆率破产风险，央行控制货币的四大工具与三大局限}{曼昆《经济学原理（第 8 版）》第 29 章；课程课件 \texttt{6-Chapter 29 货币制度.pptx}（30 页）与 \texttt{拓展阅读-Chapter 29 货币乘数.pptx}（3 页）}
+\textbf{本章主线}：从本章起转入\textbf{长期货币与物价}。本章首先界定什么是货币、中国最新的货币层次口径以及央行的职责；接着通过商业银行 T 账户揭示\textbf{部分准备金银行如何通过“吸储—放贷”创造货币}，并结合拓展阅读推出含现金偏好的完整货币乘数；最后分析银行杠杆风险与央行调控货币供给的四大工具及其不精确性。
+
+\par\Needspace{4\baselineskip}\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 货币的定义、流动性、三大基本职能（交换媒介、计价单位、价值储藏）及商品货币 vs 法定货币
+  \item 中国 2025 年 1 月起实施的 M0、M1、M2 新统计口径
+  \item 100\% 准备金银行 vs 部分准备金银行的 T 账户推导；简单货币乘数 $m = 1/rr$
+  \item \textbf{拓展阅读重点}：含现金偏好 $cr = C/D$ 时的完整货币乘数 $m = \dfrac{1+cr}{rr+cr}$ 推导，以及 $cr\uparrow$ 对 $m$ 的影响
+  \item 银行资本、\textbf{杠杆率}（资产/资本）与资产价格波动对所有者权益的放大效应（破产风险）
+  \item 央行控制货币供给的四大工具（基础货币侧 vs 货币乘数侧）及三大控制局限
+\end{itemize}
+
+\section{货币的含义、职能、种类与中国货币层次}
+\subsection*{1 为什么需要货币与三大职能}
+没有货币时，人们只能进行\textbf{物物交换}，要求交易双方存在\textbf{需求的双向一致性}（彼此恰好都有对方想要的商品），交易成本极高。货币的引入将交易拆分为“商品换货币”和“货币换商品”，极大降低了摩擦。\textbf{货币}是经济中人们经常用来向他人购买物品和服务的一组资产，具有最高的\textbf{流动性}（资产转化为交换媒介的容易程度）。
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{货币职能} & \textbf{含义} \\
+\midrule
+\textbf{交换媒介} & 买方在购买物品与服务时给予卖方的支付手段 \\
+\textbf{计价单位} & 人们用来标示价格、记录债务与衡量经济价值的共同尺度 \\
+\textbf{价值储藏手段} & 人们用来把当前购买力转移到未来的手段（货币不是唯一价值储藏手段，股票、房产亦可，但货币流动性最高） \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection*{2 商品货币 vs 法定货币}
+\begin{itemize}
+  \item \textbf{商品货币（Commodity Money）}：以本身具有\textbf{内在价值}（即使不作货币也有用途）的商品为载体的货币，如黄金、白银、铜币；\textbf{金本位}指以黄金为货币或发行可随时按固定比例兑换黄金的纸币。
+  \item \textbf{法定货币（Fiat Money）}：本身没有内在价值或内在价值极低，由政府法令指定作为货币流通的纸币或数字货币。例如我国《中国人民银行法》与《人民币管理条例》规定：“以人民币支付中华人民共和国境内的一切公共的和私人的债务，任何单位和个人不得拒收。”
+\end{itemize}
+
+\subsection*{3 中国货币存量指标（2025 年 1 月起新规）}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{层次} & \textbf{我国统计口径（2025 年 1 月修订后）} \\
+\midrule
+\textbf{M0} & 流通中的现金（包含纸币、硬币及数字人民币形态） \\
+\textbf{M1} & M0 $+$ 各类活期存款（单位活期存款 $+$ 个人活期存款）$+$ 非银行支付机构客户备付金（如支付宝/微信零钱备付金） \\
+\textbf{M2} & M1 $+$ 各类定期存款 $+$ 居民储蓄定期及其他存款 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{中央银行与商业银行的货币创造}
+\subsection*{1 中央银行的两大核心职责}
+\textbf{中央银行}（如中国人民银行、美联储）是为监管银行体系和调节经济中货币量而设立的机构，核心工作包括：（1）\textbf{监管银行并确保银行体系稳健运行}（审查财务状况、推进支票与跨行结算、作为“银行的银行”在危机时充当\textbf{最后贷款人}）；（2）\textbf{实施货币政策}，控制经济中可用的货币供给量。
+
+\subsection*{2 100\% 准备金银行 vs 部分准备金银行}
+社会中的货币供给包括现金和银行存款。银行吸收但尚未贷出去的存款称为\textbf{存款准备金}，准备金占存款的比率称为\textbf{存款准备金率（$rr$）}，央行规定的最低比率称为\textbf{法定存款准备金率}，高于法定最低限的部分称为\textbf{超额准备金}。
+
+假设经济中最初有 100 美元现金，居民将其存入第一国民银行：
+\begin{itemize}
+  \item \textbf{情形 A：100\% 准备金（仓储）银行}：银行把全部 100 美元留作准备金、不放贷。此时公众手里的现金减少 100 美元，活期存款增加 100 美元，\textbf{总货币供给仍为 100 美元——100\% 准备金银行无法影响货币供给}。
+  \item \textbf{情形 B：部分准备金银行（假设每家银行均保留 $rr = 10\%$ 的准备金，其余全部贷出，且公众不持有现金）}：
+\end{itemize}
+
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.46\linewidth}
+\centering\small
+\textbf{第一国民银行（100\% 准备金）}\\[2pt]
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{} p{0.46\linewidth} | p{0.46\linewidth} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+准备金 \hfill \$100 & 存款 \hfill \$100 \\
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\centering\small
+\textbf{第一国民银行（部分准备金 $rr=10\%$）}\\[2pt]
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{} p{0.46\linewidth} | p{0.46\linewidth} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+准备金 \hfill \$10 & 存款 \hfill \$100 \\
+贷款 \hfill \$90 & \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+
+当第一国民银行贷出 90 美元后，储户仍拥有 100 美元活期存款，借款人又拿到 90 美元现金，货币供给立刻增至 190 美元！随后借款人将 90 美元花出、收款人存入第二国民银行，第二国民银行留存 9 美元准备金并贷出 81 美元，第三国民银行留存 8.1 美元并贷出 72.9 美元……如此无限循环：
+\begin{align*}
+\text{货币供给总量} &= 100 + 90 + 81 + 72.9 + \cdots
+= 100 \times \left(1 + 0.9 + 0.9^2 + 0.9^3 + \cdots\right) \\*
+&= 100 \times \frac{1}{1 - 0.9} = 100 \times \frac{1}{0.1} = \$1000
+\end{align*}
+
+\begin{figure}[!htbp]
+\centering
+\caption{部分准备金银行体系的多倍存款创造过程（$rr = 10\%$）}
+\includegraphics[width=0.90\linewidth,height=0.33\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig11.pdf}}
+\end{figure}
+
+\par\medskip\textbf{简单货币乘数与重要辨析：}银行体系用 1 美元准备金所产生的货币量称为\textbf{货币乘数}，在无现金漏损、无超额准备金的简化模型中为 $m = \dfrac{1}{rr}$。准备金率越高，银行放贷比例越低，货币乘数越小。\textbf{关键提醒}：部分准备金银行通过存贷款创造了\textbf{货币（流动性）}，但\textbf{并没有凭空创造社会财富}——借款人获得货币的同时背负了等额债务，全社会净财富并未增加。
+
+\section{拓展阅读：含现金偏好的完整货币供给模型}
+现实中，家庭会以现金形式保留一部分货币而不全部存入银行。考虑公众持有现金的情形，引入三个外生变量：
+\begin{itemize}
+  \item \textbf{基础货币（高能货币）$B = C + R$}：流通中现金 $C$ 与银行准备金 $R$ 之和，由央行控制；
+  \item \textbf{准备金--存款比率 $rr = R / D$}：由法定准备金率与商业银行超额准备金意愿共同决定；
+  \item \textbf{现金--存款比率 $cr = C / D$}：取决于家庭持有现金的偏好。
+\end{itemize}
+\textbf{推导：}货币供给总量为 $M = C + D$。用 $M$ 除以 $B$，再对分子分母同除以活期存款 $D$：
+\[
+\frac{M}{B} = \frac{C + D}{C + R} = \frac{C/D + 1}{C/D + R/D} = \frac{1 + cr}{rr + cr}
+\quad\Longrightarrow\quad
+M = m \times B,\qquad m = \frac{1 + cr}{rr + cr}
+\]
+当 $cr = 0$（公众不持有现金）时，公式退化为简单乘数 $m = 1/rr$。只要准备金率 $rr < 1$，分子 $1+cr$ 严格大于分母 $rr+cr$，因此\textbf{只要 $rr < 1$，货币乘数 $m$ 必然大于 1}；当基础货币变化 $\Delta B$ 时，$\Delta M = m \times \Delta B$。现代商业银行“吸储—放贷”的主营业务正是货币乘数存在的根本原因。
+
+\ex{拓展阅读思考题：若 $cr$ 上升，货币乘数 $m$ 将如何变化？请从数学和经济直觉两方面解释}
+\sol
+\textbf{结论：$cr$ 上升会使货币乘数 $m$ 下降。}
+\begin{itemize}
+  \item \textbf{数学证明}：对 $m(cr) = \dfrac{1+cr}{rr+cr} = 1 + \dfrac{1-rr}{rr+cr}$ 求导得
+  \[
+  \frac{\partial m}{\partial cr} = -\frac{1 - rr}{(rr + cr)^2}
+  \]
+  在部分准备金制度下 $0 < rr < 1$，故 $\dfrac{\partial m}{\partial cr} < 0$，$m$ 是 $cr$ 的严格减函数。
+  \item \textbf{经济直觉}：1 元钱留在公众手里作现金，只能贡献 1 元货币供给（乘数为 1）；而存入银行后，银行仅留 $rr$、将剩余部分反复放贷，可创造出 $1/rr > 1$ 元的货币。因此，公众现金偏好 $cr$ 上升意味着更多基础货币以“现金漏损”形式退出银行体系的循环放贷链条，银行创造存款的能力减弱，导致货币乘数 $m$ 下降。
+\end{itemize}
+
+\section{银行挤兑、杠杆率与破产风险}
+\subsection*{1 银行挤兑（Bank Run）}
+部分准备金银行只持有相当于存款一小部分的现金准备金，\textbf{不可能同时满足所有储户的提现要求}。一旦储户怀疑银行流动性不足而蜂拥提现（挤兑），银行将被迫暂停兑付甚至倒闭，直到央行或同业注入流动性；挤兑潮还会迫使公众囤积现金（$cr\uparrow$）、银行囤积超额准备金（$rr\uparrow$），导致货币乘数骤降与货币供给剧烈收缩（如 1930 年代大萧条）。
+
+\subsection*{2 银行资本、杠杆率与破产风险}
+现实中，商业银行不仅吸收存款，还发行债务并由股东投入\textbf{银行资本（所有者权益）}；资产端除准备金和贷款外，还持有国债等有价证券。
+
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.66\linewidth}
+\centering\small
+\textbf{更现实的国民银行资产负债表}\\[2pt]
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{} p{0.47\linewidth} | p{0.47\linewidth} @{}}
+\multicolumn{1}{c|}{\textbf{资产（合计 \$1,000）}} & \multicolumn{1}{c}{\textbf{负债与所有者权益（合计 \$1,000）}} \\
+\hline
+准备金 \hfill \$200 & 存款 \hfill \$800 \\
+贷款 \hfill \$700 & 债务 \hfill \$150 \\
+有价证券 \hfill \$100 & 资本（所有者权益） \hfill \$50 \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+
+\textbf{杠杆}指将借入资金追加到自有资金上进行投资；\textbf{杠杆率（Leverage Ratio）}定义为银行总资产与银行资本之比：
+\[
+\text{杠杆率} = \frac{\text{总资产}}{\text{银行资本}} = \frac{1000}{50} = 20
+\]
+由于存款和债务（合计 \$950）的偿还额固定，资产价值的一切盈亏均由股东资本（\$50）率先吸收，因此\textbf{杠杆率将资产价值的变动百分比成倍放大到资本端}：
+\begin{itemize}
+  \item \textbf{资产上涨 5\%}（\$1000 $\to$ \$1050）：所有者权益从 \$50 翻倍至 \$100（\textbf{$+100\%$ 暴赚}）；
+  \item \textbf{资产下跌 5\%}（\$1000 $\to$ \$950，如部分借款人违约）：所有者权益从 \$50 归零（\textbf{$-100\%$，濒临破产}）；
+  \item \textbf{资产下跌超过 5\%}：总资产低于负债（\$950），银行资不抵债，\textbf{正式破产}，无力全额偿还储户与债权人！
+\end{itemize}
+正因如此，金融监管机构对银行施加\textbf{最低资本要求（资本充足率监管）}，限制过度杠杆以防范系统性金融危机。
+
+\section{央行控制货币供给的四大工具与三大局限}
+根据 $M = m \times B$，央行可通过两类渠道、四大工具调节货币供给：
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.45\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{工具} & \textbf{作用通道} & \textbf{操作方向与特点} \\
+\midrule
+\textbf{公开市场操作} & 基础货币 $B$ & 央行在公开市场买卖政府债券。\textbf{买进债券} $\to$ 投放基础货币 $\to M\uparrow$；\textbf{卖出债券} $\to$ 回笼基础货币 $\to M\downarrow$。最灵活、最常用。 \\
+\textbf{贴现贷款/贴现率} & 基础货币 $B$ & 央行向商业银行放贷的利率为贴现率。\textbf{降低贴现率} $\to$ 银行借款增多 $\to B\uparrow \to M\uparrow$；\textbf{提高贴现率} $\to B\downarrow \to M\downarrow$。 \\
+\textbf{法定准备金率} & 货币乘数 $m$ & 降低法定准备金率 $\to m\uparrow \to M\uparrow$；提高 $\to m\downarrow \to M\downarrow$。因剧烈干扰银行日常经营，且许多银行本身持有大量超额准备金，发达经济体很少频繁使用。 \\
+\textbf{准备金利率} & 货币乘数 $m$ & 央行对商业银行存放在央行的准备金（含超额准备金）支付利息。\textbf{提高准备金利率} $\to$ 银行更愿多留准备金而非放贷 $\to rr\uparrow \to m\downarrow \to M\downarrow$。 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\caption{央行调控货币供给的四大工具与传导路径}
+\includegraphics[width=0.90\linewidth,height=0.33\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig12.pdf}}
+\end{figure}
+
+\par\medskip\textbf{央行控制货币供给不精确的三大原因：}
+\begin{enumerate}
+  \item 央行无法直接控制\textbf{家庭选择持有的“现金—存款”比率 $cr$}（如储户恐慌提现导致货币供给萎缩）；
+  \item 央行无法直接控制\textbf{商业银行和企业选择的放贷与借款数量}（经济低迷时银行惜贷、持有高额超额准备金，或企业不愿借贷）；
+  \item \textbf{货币替代}（电子支付、货币市场基金、外币或准货币工具的演变模糊了传统货币边界）。
+\end{enumerate}
+
+\begin{table}[!htbp]
+\section*{本章速查}
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.45\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{知识点} & \textbf{核心结论} \\
+\midrule
+货币职能与层次 & 交换媒介、计价单位、价值储藏；中国 2025 新规 M1 纳入个人活期存款与非银支付备付金 \\
+货币乘数 & 简单乘数 $m=1/rr$；含现金偏好 $m=\frac{1+cr}{rr+cr}$，$cr\uparrow$ 或 $rr\uparrow$ 均使 $m\downarrow$ \\
+杠杆与破产 & 杠杆率 $=$ 资产/资本；杠杆率为 $L$ 时，资产跌 $1/L$ 即令资本归零、面临破产 \\
+央行四大工具 & 影响 $B$：公开市场操作、贴现贷款；影响 $m$：法定准备金率、准备金利率；受 $cr$、惜贷与货币替代制约 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+% 第 30 章
+% ============================================================================
+\lecture{第30章}{货币增长与通货膨胀}{通货膨胀、通货紧缩与超速通货膨胀，物价水平 $P$ 与货币价值 $1/P$，古典货币市场均衡（双纵轴图）与增发货币的价格调整，货币数量方程式 $MV=PY$ 与货币数量论，古典二分法与长期货币中性，费雪效应 $i=r+\pi$，通货膨胀的六大成本（批判通胀谬误、皮鞋成本、菜单成本、相对价格扭曲、税收扭曲、混乱与任意财富再分配），通货紧缩可能更糟与弗里德曼法则}{曼昆《经济学原理（第 8 版）》第 30 章；课程课件 \texttt{7-Chapter 30 货币增长与通货膨胀.pptx}（24 页）}
+\textbf{本章主线}：第 29 章解释了央行如何决定货币供给量 $M$，本章回答紧随其后的问题：\textbf{长期中货币量增加究竟会导致什么？}古典通货膨胀理论给出了简洁有力的回答——货币数量决定物价水平，货币增长率决定通货膨胀率，而长期中所有真实变量（真实 GDP、就业、真实利率）均不受货币影响（\textbf{货币中性}）。最后深入分析通货膨胀与通货紧缩的真实社会成本。
+
+\par\Needspace{4\baselineskip}\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 物价水平 $P$ 与货币价值 $1/P$ 的倒数关系；古典货币市场双纵轴图及增发货币后的价格调整过程
+  \item 货币数量方程式 $MV = PY$ 及其增长率近似式 $g_M + g_V \approx \pi + g_Y$
+  \item \textbf{古典二分法}（名义变量 vs 真实变量）与\textbf{货币中性}（长期成立、短期因价格/工资黏性不成立）
+  \item \textbf{费雪效应}：长期中货币增速加快 $\to \pi\uparrow \to$ 真实利率 $r$ 不变 $\to$ 名义利率 $i = r + \pi$ 一对一上升
+  \item 为何“通胀剥夺购买力”属于\textbf{通胀谬误}；通胀的六大真实成本；为何\textbf{通货紧缩往往比温和通胀更糟}及弗里德曼法则
+\end{itemize}
+
+\section{古典通货膨胀理论与货币市场双纵轴模型}
+\subsection*{1 物价水平与货币价值}
+\textbf{通货膨胀}指总价格水平 $P$ 上升，\textbf{通货紧缩}指 $P$ 下降，\textbf{超速通货膨胀}指极高的通胀率（通常指月通胀率超过 50\%）。总物价水平 $P$ 越高，每一单位货币能买到的商品越少，因此\textbf{货币价值（购买力）等于物价水平的倒数 $1/P$}。
+
+\subsection*{2 长期货币供给、货币需求与均衡物价水平}
+\begin{itemize}
+  \item \textbf{货币需求 $M^d(P)$}：人们想以高流动性货币形式持有的资产量，取决于三大因素：（1）总物价水平 $P$ 越高，日常交易所需货币越多（$M^d$ 随 $1/P$ 下降而上升，故在双纵轴图中向右下方倾斜）；（2）其他资产收益率越高，$M^d$ 越小；（3）其他支付方式（信用卡、移动支付）越便捷，$M^d$ 越小。
+  \item \textbf{货币供给 $M^s$}：由央行与银行体系决定，不受物价水平影响，是一条\textbf{垂直线}。
+  \item \textbf{长期出清机制}：在长期中，\textbf{物价水平 $P$（以及货币价值 $1/P$）自由调整}，使货币需求等于货币供给（注意与第 34 章短期货币市场由利率 $r$ 调整出清的本质区别！）。
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\caption{古典货币市场均衡与货币供给翻倍的影响}
+\includegraphics[width=0.76\linewidth,height=0.36\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig13.pdf}}
+\end{figure}
+
+\textbf{增发货币的调整过程}：假设经济初始处于 $A$ 点（$1/P = 1/2,\; P = 2$），央行通过印钞或公开市场购买使货币供给从 $MS_1$ 翻倍至 $MS_2$。在原物价 $P = 2$ 下，人们手里的货币超过所需，便将多余货币花掉买商品或存入银行放贷，推动商品需求激增；但由于长期产出受限于要素与技术而无法增加，\textbf{过多的货币追逐既定数量的商品}，迫使物价一路翻倍升至 $P = 4$（货币价值减半至 $1/P = 1/4$），达到新均衡 $B$ 点。这正是\textbf{货币数量论}的核心断言：\textbf{经济中可用货币的数量决定了物价水平，货币数量的增长率决定了通货膨胀率}。
+
+\section{货币数量方程式、古典二分法与费雪效应}
+\subsection*{1 货币流通速度与货币数量方程式}
+定义\textbf{货币流通速度（Velocity of Money, $V$）}为一年内每单位货币平均易手的次数：$V = \dfrac{P \times Y}{M}$。移项即得恒等式形式的\textbf{货币数量方程式}：
+\[
+M \times V = P \times Y
+\]
+其中 $M$ 为货币数量，$V$ 为流通速度，$P$ 为总物价水平，$Y$ 为真实 GDP，$P \times Y$ 为名义 GDP（交易总价值）。两边取对数并求变化率，可得增长率近似形式：
+\[
+g_M + g_V \approx \pi + g_Y
+\]
+货币数量论的五步推理链条：
+\begin{enumerate}
+  \item 货币流通速度 $V$ 在长期相对稳定（$g_V \approx 0$）；
+  \item 因此货币数量 $M$ 变化引起名义 GDP（$P \times Y$）同比例变动；
+  \item 经济中的真实产出 $Y$ 由资本、劳动、自然资源与生产技术决定（第 25 章），货币本身不影响真实产出；
+  \item 于是 $M$ 的变动完全反映在物价水平 $P$ 的同比例变动上，即长期通胀率满足 $\pi \approx g_M - g_Y$；
+  \item 当央行快速增发货币时，必然引发高通货膨胀乃至超速通货膨胀。
+\end{enumerate}
+
+\subsection*{2 古典二分法与货币中性}
+\begin{itemize}
+  \item \textbf{名义变量}：以货币单位（元、美元）度量的变量，如名义 GDP、名义工资、商品货币价格、名义利率；
+  \item \textbf{真实变量}：以实物单位度量的变量，如真实 GDP、真实工资（$W/P$）、相对价格（如 1 斤牛肉换几斤玉米）、真实利率；
+  \item \textbf{古典二分法（Classical Dichotomy）}：将名义变量与真实变量在理论上彻底分开分析——真实变量由真实因素决定，货币只影响名义变量；
+  \item \textbf{货币中性（Monetary Neutrality）}：货币供给的变动不影响任何真实变量。货币中性在\textbf{长期}成立，在\textbf{短期}不成立（因为短期存在工资黏性与价格黏性，第 33—34 章详述）。
+\end{itemize}
+
+\subsection*{3 费雪效应（Fisher Effect）}
+由费雪方程 $i = r + \pi$：在长期货币中性成立的条件下，真实利率 $r$ 由可贷资金市场的储蓄与投资决定，不受货币增速影响；而货币供给增速加快会一对一推高通货膨胀率 $\pi$。因此，\textbf{长期中通货膨胀率上升 1 个百分点，名义利率 $i$ 也一对一上升 1 个百分点}，这就是\textbf{费雪效应}。
+
+\section{通货膨胀的成本与通货紧缩的危害}
+\subsection*{1 通货膨胀谬误}
+大众常以为“通胀剥夺了人们辛苦赚来的钱的购买力”。经济学家指出这是\textbf{通胀谬误}：通胀使买方支付更高价格的同时，卖方赚取的名义收入与工人的名义工资也会同步上涨。如果所有价格和工资都是完全弹性的，通胀本身并不会降低人们的真实购买力（真实工资 $W/P$ 由劳动生产率决定）。
+
+\subsection*{2 通货膨胀的六大真实成本}
+即便如此，通胀依然会给社会带来实实在在的效率损失：
+\begin{table}[!htbp]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{成本类型} & \textbf{具体机理} \\
+\midrule
+\textbf{1) 皮鞋成本} & 高通胀相当于对持有现金征税（名义利率 $i$ 上升），人们尽量少留现金、更频繁地跑银行取现或理财转出，耗费的时间与精力就像“磨破皮鞋”。 \\
+\textbf{2) 菜单成本} & 企业因物价上涨必须频繁重新印制菜单/价目表、调整系统标价、通知客户与重新决策所付出的真实资源成本。 \\
+\textbf{3) 相对价格扭曲} & 市场经济靠\textbf{相对价格}引导资源配置；由于不同商品的\textbf{价格黏性程度不同}（有的天天调价、有的半年调一次），通胀会人为打乱相对价格，扭曲生产与消费决策，造成资源错配。 \\
+\textbf{4) 税收扭曲} & 税法通常按\textbf{名义}资本利得和\textbf{名义}利息收入征税而非真实收益。若税率为 $t$，税后真实利率为 $i(1-t) - \pi = (r+\pi)(1-t) - \pi = r(1-t) - t\pi$，通胀越高、实际税负越重，从而抑制储蓄与投资。 \\
+\textbf{5) 混乱与不方便} & 货币是经济的“尺子”（计价单位）。央行无序增发货币不断改变尺子长度，使企业难以核算跨期真实利润、投资决策陷入混乱。 \\
+\textbf{6) 未预期通胀的任意财富再分配} & 长期债务合同往往以固定名义利率签定。若实际通胀高于预期（$\pi > \pi^e$），实际偿还的购买力缩水，\textbf{有利于债务人、损害债权人}；这种与努力和需求无关的任意再分配加剧了金融风险。 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection*{3 为什么通货紧缩可能更糟？}
+\begin{itemize}
+  \item \textbf{弗里德曼法则（理想情况）}：如果出现\textbf{温和且完全可预见}的通货紧缩（$\pi = -r$，从而使名义利率 $i = r + \pi \approx 0$），持有货币的机会成本降为零，消除了皮鞋成本，理论上可能是合意的；
+  \item \textbf{现实中的通缩为何更危险}：现实中的通缩同样产生菜单成本与相对价格扭曲，且往往是\textbf{不可预期、不稳定的}。它会引发\textbf{有利于债权人、沉重打击债务人}的逆向财富再分配（债务真实负担加重，借款企业和家庭违约破产）；更致命的是，预期物价持续下跌会诱使消费者与企业\textbf{推迟消费和投资}（“明天买更便宜”），导致总需求萎缩、失业飙升——通缩常常是经济陷入深度衰退的危险症状！
+\end{itemize}
+
+\section{经典例题}
+\ex{货币数量论、费雪效应与税收扭曲综合计算} 某经济体货币流通速度 $V$ 恒定不变，长期真实 GDP 年增长率 $g_Y = 3\%$，可贷资金市场决定的长期真实利率 $r = 4\%$，政府对名义利息收入征收 $t = 25\%$ 的所得税。(1) 若央行将货币供给年增长率 $g_M$ 设定为 5\%，求长期通货膨胀率 $\pi$、名义利率 $i$ 以及税后真实利率；(2) 若央行将 $g_M$ 提高至 9\%，上述三个指标如何变化？这说明了通货膨胀的哪一项成本？
+\sol
+\begin{enumerate}
+  \item 当 $g_M = 5\%$ 时：由 $\pi \approx g_M - g_Y = 5\% - 3\% = 2\%$；由费雪效应，名义利率 $i = r + \pi = 4\% + 2\% = 6\%$；税后名义利率 $= 6\%\times(1-25\%) = 4.5\%$，故\textbf{税后真实利率} $= 4.5\% - 2\% = 2.5\%$。
+  \item 当 $g_M = 9\%$ 时：$\pi = 9\% - 3\% = 6\%$（上升 4 个百分点）；$i = 4\% + 6\% = 10\%$（一对一上升 4 个百分点，体现费雪效应）；税后名义利率 $= 10\%\times(1-25\%) = 7.5\%$，\textbf{税后真实利率} $= 7.5\% - 6\% = 1.5\%$（下降了 1 个百分点 $= t\cdot\Delta\pi = 25\%\times 4\%$）。
+  \item 这直观体现了通胀的\textbf{税收扭曲成本}：尽管税前真实利率 $r=4\%$ 保持货币中性不变，但由于税法对名义利息而非真实利息征税，通胀升高压低了储蓄者的税后真实回报率，进而削弱储蓄与长期资本积累。
+\end{enumerate}
+
+\begin{table}[!htbp]
+\section*{本章速查}
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.45\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{知识点} & \textbf{核心结论} \\
+\midrule
+古典货币市场 & 纵轴为货币价值 $1/P$（右轴倒序 $P$），$M^s$ 垂直，$M^d$ 向下；长期由 $P$ 调整出清，$M\uparrow \Rightarrow P\uparrow$ \\
+货币数量论 & $MV=PY \Rightarrow g_M + g_V \approx \pi + g_Y$；$V$ 稳、$Y$ 由真实因素定 $\Rightarrow \pi \approx g_M - g_Y$ \\
+古典二分法与费雪 & 长期货币中性（短期因黏性不成立）；费雪效应 $i = r + \pi$（$\pi$ 与 $i$ 一对一变动） \\
+通胀与通缩成本 & 通胀六大成本：皮鞋、菜单、相对价格扭曲、税收扭曲、混乱、任意再分配（利债主还是利借方？\textbf{未预期通胀利债务人、未预期通缩利债权人}）；通缩易致消费投资推迟 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+% 第 33 章
+% ============================================================================
+\lecture{第33章}{总需求与总供给}{经济波动（衰退、萧条）与三大特征，短期货币非中性，AD--AS 模型总框架，总需求曲线向右下方倾斜的原因（财富效应、利率效应、汇率效应）及移动因素，长期总供给曲线 LRAS 垂直于自然产出 $Y_n$ 及移动因素，短期总供给曲线 SRAS 向右上方倾斜的三大理论（黏性工资、黏性价格、错觉理论）与数学方程 $Y-Y_n = a(P-EP)$，长期均衡与两类冲击（总需求冲击、暂时/永久总供给冲击）的动态传导}{曼昆《经济学原理（第 8 版）》第 33 章；课程课件 \texttt{8-Chapter 33 总需求与总供给.pptx}（36 页）}
+\textbf{本章主线}：从本章开始进入全书核心高潮——\textbf{短期经济波动}！长期中古典二分法成立，但在一年至几年的短期内，真实 GDP 与失业率会围绕长期趋势剧烈起伏。本章建立宏观经济学最重要的短期分析框架——\textbf{AD--AS 模型}，逐一拆解 AD、LRAS、SRAS 三条曲线的斜率成因与移动因素，并演示需求冲击与供给冲击如何从短期走向长期自我修正。
+
+\par\Needspace{4\baselineskip}\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 经济波动的三大经验特征；短期中货币中性失效的原因
+  \item 总需求曲线 $AD(P)$ 向下倾斜的原因（财富效应、利率效应、汇率效应）以及“沿 AD 移动（$P$ 变）”与“AD 位移（非 $P$ 因素改变 $C, I, G, NX$）”的严格区分
+  \item 长期总供给曲线 $LRAS$ 垂直于自然产出 $Y_n$（注意：自然产出 $\neq$ 最大产出）及其右移来源（经济增长）
+  \item 短期总供给曲线 $SRAS(P)$ 向上倾斜的\textbf{三大理论}（黏性工资、黏性价格、错觉理论）与核心公式 $Y - Y_n = a(P - EP)$
+  \item \textbf{负向 AD 冲击}（短期衰退通缩 $\to$ 长期预期下调、SRAS 右移恢复 $Y_n$）与\textbf{负向 AS 冲击}（短期滞胀；暂时冲击 vs 永久冲击）的完整画图与文字传导链
+\end{itemize}
+
+\section{经济波动的三大特征与 AD--AS 模型框架}
+经济活动在短期内呈现繁荣与衰退交替波动。\textbf{衰退（Recession）}指真实收入下降且失业率上升的时期；\textbf{萧条（Depression）}指极其严重的衰退。经济波动具有三大特征：
+\begin{enumerate}
+  \item \textbf{无规律且难以预测}：经济周期没有固定节拍，无法精准预知下次衰退何时来临；
+  \item \textbf{大多数宏观变量同时波动}：衰退时真实 GDP、消费、企业利润、投资支出往往同步下滑（其中\textbf{投资波动幅度远大于消费与 GDP}）；
+  \item \textbf{产出减少伴随失业增加}：当真实 GDP 下降时，企业裁员，失业率显著攀升（奥肯定律）。
+\end{enumerate}
+在短期内，由于工资与价格调整缓慢，\textbf{古典二分法与货币中性不再成立}，名义变量（如货币供给、物价水平）的变动可以暂时推动真实产出偏离长期趋势。经济学家用\textbf{总需求--总供给（AD--AS）模型}来同时刻画总产出 $Y$（横轴）与总物价水平 $P$（纵轴）的决定。
+
+\section{总需求曲线（AD）}
+\subsection*{1 为什么总需求曲线向右下方倾斜？}
+由 $Y = C + I + G$（封闭经济，假设 $G$ 外生固定；开放经济再加 $NX$），当物价水平 $P$ 下降时，总需求量 $Y$ 增加，源于三大效应：
+\begin{enumerate}
+  \item \textbf{财富效应（作用于消费 $C$）}：物价水平 $P$ 下降 $\to$ 家庭手中货币的\textbf{实际货币余额 $M/P$（真实购买力）上升} $\to$ 消费者感觉更富有 $\to$ 增加消费支出 $C$；
+  \item \textbf{利率效应（作用于投资 $I$，短期中最重要！）}：物价水平 $P$ 下降 $\to$ 家庭日常交易所需现金减少、流动性需求下降 $\to$ 货币市场均衡利率 $r$ 下降（第 34 章详解）$\to$ 企业借贷投资成本降低 $\to$ 刺激投资支出 $I$；
+  \item \textbf{汇率效应（开放经济补充，作用于 $NX$）}：本国利率 $r$ 下降 $\to$ 资本净流出增加 $\to$ 本币实际贬值 $\to$ 本国商品更便宜 $\to$ 净出口 $NX$ 增加。
+\end{enumerate}
+
+\subsection*{2 沿着 AD 移动 vs AD 曲线整体移动}
+\begin{itemize}
+  \item \textbf{物价水平 $P$ 自身变动} $\longrightarrow$ \textbf{沿着既定 AD 曲线滑动}（绝不是 AD 移动！）；
+  \item \textbf{在任意给定 $P$ 下，非物价因素改变 $C, I, G, NX$} $\longrightarrow$ \textbf{AD 曲线整体左右平移}：
+  \begin{itemize}
+    \item \textbf{消费 $C$ 变动}：消费者乐观/悲观情绪、消费习惯改变、股市/房市财富剧变、\textbf{财政税收政策（减税右移、增税左移）}；
+    \item \textbf{投资 $I$ 变动}：科技突破带来新投资潮、企业预期、投资税收优惠、\textbf{货币供给变化（增发货币降息致右移）}；
+    \item \textbf{政府购买 $G$ 变动}：基建投资、提高公务员工资、国防开支（$G\uparrow$ 右移，$G\downarrow$ 左移）；
+    \item \textbf{净出口 $NX$ 变动}：外国经济繁荣/衰退、外生汇率冲击。
+  \end{itemize}
+\end{itemize}
+
+\section{长期总供给曲线（LRAS）与短期总供给曲线（SRAS）}
+\subsection*{1 长期总供给曲线（LRAS）为什么垂直？}
+长期中货币中性成立，真实产出不受物价水平 $P$ 影响，完全由生产要素供给（劳动 $L$、资本 $K$、人力资本 $H$、自然资源 $N$）与生产技术 $A$ 决定。因此 \textbf{LRAS 是在自然产出水平 $Y_n$ 处的一条垂直线}。
+\par\medskip\textbf{自然产出水平 $Y_n$（潜在产量 / 充分就业产量）：}指劳动力处于\textbf{自然失业率}、资本与自然资源处于\textbf{自然闲置率}时的产出。\textbf{注意防坑}：自然产出不是经济的“物理最大产量”，短期过热时工厂加班加点可以让实际产出暂时超过 $Y_n$！任何增加要素供给或提升技术进步的因素（人口增长、资本积累、科技革命、降低自然失业率的改革）都会推动 LRAS 向右移动——\textbf{长期经济增长就是 LRAS 持续右移}。
+
+\subsection*{2 短期总供给曲线（SRAS）为什么向右上方倾斜？}
+在短期中，物价水平上升会促使企业增产（因生产要素存在一定闲置与加班弹性），SRAS 向右上方倾斜。三大经典微观理论共同解释这一正斜率：
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{理论} & \textbf{核心机制（核心均围绕“实际物价 $P$ 偏离事前预期物价 $EP$”）} \\
+\midrule
+\textbf{1) 黏性工资理论} & 名义工资基于长期劳务合同、社会规范与公正观念，按\textbf{事前预期物价 $EP$} 设定，短期调整极慢。若事后 $P < EP$，名义工资显得过高（实际工资上升），企业利润缩水而\textbf{减产}；若 $P > EP$，名义工资相对偏低，成本下降而\textbf{增产}。 \\
+\textbf{2) 黏性价格理论} & 受\textbf{菜单成本}制约，部分企业按 $EP$ 提前定好产品售价后短期不愿轻易调价。若事后 $P < EP$，未调价企业售价显得过高、销量萎缩而\textbf{减产}；若 $P > EP$，售价显得偏低、订单暴增而\textbf{增产}（注：此时企业虽增产，但利润并不一定上升）。 \\
+\textbf{3) 错觉理论} & 总体物价水平变动暂时误导信息不完全的企业。当总体物价 $P$ 意外上升时，单个企业看到自己产品卖价涨了，\textbf{误以为是自己产品的相对价格上升}，于是兴奋地\textbf{扩大生产}；反之则减产。 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\par\medskip\textbf{短期总供给曲线的统一数学方程：}
+\[
+Y - Y_n = a \times (P - EP) \quad\Longleftrightarrow\quad Y = Y_n + a(P - EP),\qquad a > 0
+\]
+其中 $a > 0$ 衡量总产出对未预期物价变动的敏感度。由此方程一眼即可看出 \textbf{SRAS 移动的两大来源}：
+\begin{enumerate}
+  \item \textbf{自然产出 $Y_n$ 变化}（要素、技术、自然失业率或能源/原材料成本冲击）$\to$ 与 LRAS 同向移动（暂时性成本冲击只移 SRAS）；
+  \item \textbf{预期物价水平 $EP$ 变化}：\textbf{$EP$ 上升 $\Rightarrow$ 给定 $P$ 下 $Y$ 下降 $\Rightarrow$ SRAS 向左（上方）移动}；\textbf{$EP$ 下降 $\Rightarrow$ SRAS 向右（下方）移动}！
+\end{enumerate}
+
+\section{长期均衡与两类宏观冲击的动态传导}
+当经济处于\textbf{长期均衡}时，预期物价恰好等于事后实际物价（$EP = P$），代入 SRAS 方程得 $Y = Y_n$——即 \textbf{AD、SRAS、LRAS 三条曲线相交于同一点 $A$}。（\textbf{考场画图得分要点}：务必标清横轴“产量 $Y$”与纵轴“物价水平 $P$”、标出三条曲线的正确斜率与名称，并确保三条曲线精确交于同一点 $A$。）
+
+\begin{figure}[!htbp]
+\centering
+\caption{AD--AS 模型的长期均衡（三线交于同一点 $A$）}
+\includegraphics[width=0.62\linewidth,height=0.30\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig19.pdf}}
+\end{figure}
+
+\subsection*{1 冲击一：总需求冲击（负向 vs 正向，及 \texorpdfstring{$A\to B\to C\to D$}{A→B→C→D} 渐进修复机制）}
+当经济从初始长期均衡 $A(Y_n, P_A)$ 出发受到总需求冲击时，短期均衡立即沿原 $SRAS_1$ 跳跃至 $B$ 点；在无政府干预的自然状态下，经济并非一步跳回长期均衡，而是通过\textbf{预期物价水平 $EP$ 的反复修正}，经由中间过渡点 $C$ 逐步收敛至最终长期均衡点 $D$：
+
+\begin{figure}[H]
+\centering
+\caption{负向与正向总需求冲击的短期变动及长期渐进修复（$A\to B\to C\to D$）}
+\includegraphics[width=0.94\linewidth,height=0.34\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig20.pdf}}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{负向总需求冲击（图 a，如悲观情绪蔓延、紧缩货币或削减支出）}：
+  \begin{enumerate}
+    \item \textbf{短期（$A \to B$）}：$AD_1 \to AD_2$ 左移，短期均衡由 $A$ 跳至 $B$：总产出跌至 $Y_B < Y_n$（衰退、失业上升），物价跌至 $P_B < P_A$（通缩压力）；
+    \item \textbf{长期逐步修复（$B \to C \to D$）}：厂商发现实际物价下降（$P_B < P_A$），于是下调期望物价水平 $EP$，促使短期总供给右移至 $SRAS_2$，短期均衡由 $B$ 移至\textbf{中间点 $C$}——产出有所回升，但物价进一步下降（$P_C < P_B$）。随后厂商发现物价仍然低于其新预期，继续下调 $EP$ 使 $SRAS$ 继续右移，重复此过程直至到达 $LRAS$ 上的\textbf{最终长期均衡点 $D$}（$SRAS_3$ 与 $AD_2, LRAS$ 交点）：\textbf{产出完全恢复至自然水平 $Y_n$，物价永久降至更低的 $P_D$}。
+  \end{enumerate}
+  \item \textbf{正向总需求冲击（图 b，如乐观前景推动消费大增、减税或扩张货币）}：
+  \begin{enumerate}
+    \item \textbf{短期（$A \to B$）}：$AD_1 \to AD_2$ 右移，短期均衡由 $A$ 跳至 $B$：总产出升至 $Y_B > Y_n$（经济过热、失业低于自然失业率），物价升至 $P_B > P_A$；
+    \item \textbf{长期逐步修复（$B \to C \to D$）}：自然状态下，厂商发现物价水平上升（$P_B > P_A$），因而上调期望物价水平 $EP$，推动短期总供给左移至 $SRAS_2$，短期均衡由 $B$ 移至\textbf{中间点 $C$}——均衡总产出回落，但物价进一步上升（$P_C > P_B$）。之后厂商发现实际物价依然高于预期，继续上调 $EP$ 使 $SRAS$ 进一步左移，重复此过程直至到达\textbf{最终长期均衡点 $D$}（$SRAS_3$ 与 $AD_2, LRAS$ 交点）：\textbf{均衡总产出恢复到自然产出水平 $Y_n$，而物价水平则永久性地提高了（$P_D > P_C > P_B > P_A$）}。
+  \end{enumerate}
+  \item \textbf{政策应对的核心规律（高频考点）}：面对总需求冲击，\textbf{政府无论是想让总产出立即恢复原水平，还是想让物价水平立即恢复原水平，需要采取的政策方向完全一致}——将总需求曲线反向移回初始位置（由 $B$ 回到 $A$）：负向 AD 冲击时扩张总需求（增支、减税或扩货币）；正向 AD 冲击时\textbf{压低总需求}（降低政府购买、增加税收或减少货币供给）。
+\end{itemize}
+
+\subsection*{2 冲击二：总供给冲击（负向与正向，区分暂时性与永久性）}
+\begin{figure}[H]
+\centering
+\caption{负向总供给冲击：暂时性滞胀与永久性供给冲击对比}
+\includegraphics[width=0.94\linewidth,height=0.33\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig21.pdf}}
+\end{figure}
+\begin{itemize}
+  \item \textbf{负向总供给冲击（上图）}：
+  \begin{enumerate}
+    \item \textbf{暂时性不利供给冲击（左图，如地缘冲突导致石油价格飙升）}：企业生产成本大涨使 $SRAS_1 \to SRAS_2$ 左移，短期均衡从 $A$ 移至 $B$，出现\textbf{滞胀（Stagflation）}——\textbf{产出下降（失业上升）与物价上涨（通胀）同时发生}。政策陷入两难：（a）若\textbf{不干预}，待冲击消退或高失业压低工资预期后 $SRAS_2$ 自行右移回 $A$ 点，但衰退等待漫长而痛苦；（b）若\textbf{扩张总需求（$AD_1 \to AD_2$）}，可迅速把产出拉回 $Y_n$（至 $C$ 点），但代价是永久锁定更高物价 $P_3$；
+    \item \textbf{永久性不利供给冲击（右图，如长期生产率受损、重大灾害摧毁资本或制度恶化）}：\textbf{$LRAS$ 与 $SRAS$ 同时永久左移}（$Y_{n1} \to Y_{n2}$），均衡由 $A$ 移至 $B$。此时自然产出本身已下降，强行刺激 AD 试图回到旧产出 $Y_{n1}$ 只会引发持续通胀。
+  \end{enumerate}
+  \item \textbf{正向总供给冲击（下图）}：
+  \begin{enumerate}
+    \item \textbf{暂时性有利供给冲击（左图，如国际能源/大宗商品阶段性降价、风调雨顺农业丰收）}：生产成本下降使 $SRAS_1 \to SRAS_2$ 右移，短期均衡从 $A$ 移至 $B$，出现\textbf{产出上升（$Y_B > Y_n$）且物价下降（$P_B < P_A$）}的“高增长、低通胀”良性组合；待暂时成本利好消退或过热推高工资预期后，$SRAS$ 逐步左移回 $A$ 点；
+    \item \textbf{永久性有利供给冲击（右图，如蒸汽机、互联网或人工智能在工业生产中广泛应用、显著提升全要素生产率）}：\textbf{$LRAS_1 \to LRAS_2$ 与 $SRAS_1 \to SRAS_2$ 同时永久向右移动}，均衡从 $A(Y_{n1}, P_1)$ 移至 $B(Y_{n2}, P_2)$——\textbf{自然产出永久提高、物价水平下降}，实现无通胀压力的长期经济增长！
+  \end{enumerate}
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\caption{正向总供给冲击：暂时性成本下降与永久性技术进步对比}
+\includegraphics[width=0.94\linewidth,height=0.33\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig21b.pdf}}
+\end{figure}
+
+\section{经典例题}
+\ex{正向总需求冲击的渐进恢复与政策应对（作业 4 真题改编）} 假设经济初始处于长期均衡状态（$A$ 点）。受乐观经济前景影响，该经济中的家庭大幅增加消费支出。(1) 分析此情景下经济的短期均衡如何变化；(2) 分析该经济在自然状态下如何逐步恢复到长期均衡状态（标明中间点 $C$ 与终点 $D$ 的演变机理）；(3) 政府若想让总产出立即恢复到原本水平，应当出台怎样的经济政策？若想让物价水平立即恢复到原本水平，又应当出台怎样的经济政策？
+\sol
+\begin{enumerate}
+  \item \textbf{短期变动（$A \to B$）}：家庭增加消费构成\textbf{正向总需求冲击}，总需求曲线向右移动（$AD_1 \to AD_2$），短期均衡沿既定 $SRAS_1$ 从 $A$ 点跳跃到 $B$ 点，表现为\textbf{物价水平上升（$P_B > P_A$）且总产出高于自然产出水平（$Y_B > Y_n$）}。
+  \item \textbf{自然状态下的逐步恢复（$B \to C \to D$）}：厂商发现实际物价上升（$P_B > P_A$），于是上调期望物价水平 $EP$，导致短期总供给曲线向左移动至 $SRAS_2$，短期均衡由 $B$ 点移至\textbf{中间点 $C$}——均衡总产出回落，但物价水平进一步上升（$P_C > P_B$）。随后厂商发现实际物价依然高于预期，因此继续上调 $EP$、推动 $SRAS$ 进一步左移。长期中经济不断重复这一过程，直至到达 $LRAS$ 上的\textbf{最终点 $D$}（$SRAS_3$ 与 $AD_2$ 交点）：\textbf{均衡总产出恢复至自然产出水平 $Y_n$，而物价水平永久性地提高了}。
+  \item \textbf{政策应对}：由于经济受到的是一次正向总需求冲击，\textbf{无论是让总产出立即回到原水平，还是让物价水平立即回到原水平，所需政策完全相同}——采取紧缩性总需求政策压低总需求，使 $AD_2$ 左移回 $AD_1$（均衡由 $B$ 回到 $A$）。具体操作包括：\textbf{降低政府购买 $G$}、\textbf{增加政府税收 $T$} 或\textbf{减少货币供给 $M^s$}（任一或其组合均可）。
+\end{enumerate}
+
+% 圣才《笔记和课后习题（含考研真题）详解》第33章，问题与应用第3题，图33-10。
+\FloatBarrier
+\noindent\begin{minipage}{\linewidth}
+\ex{第 33 章问题与应用第 3 题：货币扩张与黏性工资} 假设经济处于长期均衡。
+\begin{enumerate}[label=\alph*.,leftmargin=1.8em]
+  \item 用总需求与总供给模型说明最初的均衡（称为 $A$ 点）。务必包括短期总供给与长期总供给。
+  \item 中央银行增加了 $5\%$ 的货币供给。用图形说明随着经济从最初的均衡转向新的短期均衡（称为 $B$ 点），产量和物价水平会发生怎样的变动。
+  \item 指出新的长期均衡（称为 $C$ 点）。是什么引起经济从 $B$ 点移动到 $C$ 点？
+  \item 根据总供给的黏性工资理论，如何比较 $A$ 点的名义工资与 $B$ 点的名义工资？如何比较 $A$ 点的名义工资与 $C$ 点的名义工资？
+  \item 根据总供给的黏性工资理论，如何比较 $A$ 点的真实工资与 $B$ 点的真实工资？如何比较 $A$ 点的真实工资与 $C$ 点的真实工资？
+  \item 根据货币供给对名义工资与真实工资的影响判断，这种分析与货币在短期中有真实影响而在长期中是中性的观点一致吗？
+\end{enumerate}
+\smallskip
+\noindent\begin{minipage}[c]{.63\linewidth}
+\textbf{解：}本题的 $C$ 点是新的长期均衡，对应上一题的 $D$ 点。图中 $AS_1$、$AS_2$ 表示短期总供给曲线。
+\begin{enumerate}[label=\alph*.,leftmargin=1.8em]
+  \item $AD_1$、$AS_1$ 与 $LRAS$ 相交于 $A$ 点，$Y_A=Y_n$。
+  \item 货币供给增加使总需求曲线从 $AD_1$ 右移至 $AD_2$，与 $AS_1$ 相交于 $B$ 点。短期内，$Y_B>Y_n$，$P_B>P_A$。
+  \item 随着预期物价上调，工人在重新签订合同时要求更高的名义工资。生产成本上升使短期总供给曲线从 $AS_1$ 左移至 $AS_2$。在 $C$ 点，$Y_C=Y_n$，$P_C>P_B$。
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{.35\linewidth}
+\centering
+\includegraphics[width=.94\linewidth]{.assets/mankiw8/A170-1.png}\par
+{\small 图 33-10\quad 总需求与总供给模型\par}
+\end{minipage}
+\begin{enumerate}[label=\alph*.,start=4,leftmargin=1.8em]
+  \item \textbf{名义工资。}短期内工资合同尚未调整，长期中名义工资随物价水平上升，故 $W_A=W_B<W_C$。
+  \item \textbf{真实工资。}从 $A$ 到 $B$，物价上涨而名义工资不变，真实工资下降。到 $C$ 点，名义工资与物价水平相对 $A$ 点同比例上升，真实工资回到初始水平，即 $W_B/P_B<W_A/P_A=W_C/P_C$。
+  \item \textbf{一致。}短期内货币扩张降低了真实工资，提高了产量。长期中，名义工资和物价水平提高，真实工资和产量均回到初始水平，符合货币长期中性的观点。
+\end{enumerate}
+\end{minipage}\par
+
+\begin{table}[!htbp]
+\section*{本章速查}
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.45\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{知识点} & \textbf{核心结论} \\
+\midrule
+AD 曲线 & 向下倾斜（财富效应 $C$、利率效应 $I$、汇率效应 $NX$）；$P$ 变是沿线滑，非 $P$ 改变 $C/I/G/NX$ 是位移 \\
+LRAS 与 SRAS & $LRAS$ 垂直于 $Y_n$（非最大产量）；$SRAS$ 向上（黏性工资、黏性价格、错觉理论），$Y=Y_n+a(P-EP)$ \\
+预期物价 $EP$ & $EP\uparrow \Rightarrow SRAS$ 左移；$EP\downarrow \Rightarrow SRAS$ 右移；长期均衡满足 $P=EP$ 且三线共点 \\
+总需求冲击 & 负 AD 短期 $Y\downarrow P\downarrow$、正 AD 短期 $Y\uparrow P\uparrow$；长期均因 $EP$ 反复调整经 $B\to C\to D$ 回到 $Y_n$（$P$ 永久更低/更高）；稳产出与稳物价政策方向一致 \\
+总供给冲击 & 负 AS 短期滞胀（$Y\downarrow P\uparrow$，政策两难）；正 AS 短期高增长低通胀（$Y\uparrow P\downarrow$）；永久供给冲击同时移动 $LRAS$ 与 $SRAS$ \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+% 第 34 章
+% ============================================================================
+\lecture{第34章}{货币政策和财政政策对总需求的影响}{短期投资波动与利率效应的核心地位，凯恩斯流动性偏好理论（$M^d(P,Y,r)=P\cdot L(Y,r)$、短期由利率出清 vs 第 30 章长期由物价出清），用货币市场严格推导 AD 斜率与货币政策传导（货币注入与紧缩），流动性陷阱与零利率下限（ZLB）及非传统货币政策，财政政策移动 AD：政府购买乘数 $\frac{1}{1-MPC}$、税收乘数 $-\frac{MPC}{1-MPC}$、挤出效应双图传导、IS--LM 模型衔接，稳定政策之争（凯恩斯 vs 新古典、政策时滞与自动稳定器）}{曼昆《经济学原理（第 8 版）》第 34 章；课程课件 \texttt{9-Chapter 34 货币政策和财政政策对总需求的影响.pptx}（29 页）}
+\textbf{本章主线}：第 33 章说明总需求移动会引发短期经济波动，本章专门回答两个深层问题：（1）\textbf{利率效应}究竟如何在货币市场中运作并使 AD 向下倾斜？（2）\textbf{货币政策}与\textbf{财政政策}怎样精准移动 AD 曲线（包括流动性陷阱、乘数效应、挤出效应以及它们在 IS--LM 中的定量统一），政府到底应不应该积极稳定经济？
+
+\par\Needspace{4\baselineskip}\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 短期经济周期中为什么利率效应最重要（$I$ 的波动 $> Y$ 的波动 $>$ 其他分项）
+  \item \textbf{流动性偏好理论}：给定预期通胀 $E\pi$ 时名义与真实利率同变；货币市场短期由\textbf{利率 $r$} 调整出清
+  \item 三组核心双联图：（1）$P\uparrow \to M^d\rightarrow \to r\uparrow \to$ 沿 AD 左上滑（利率效应）；（2）$M^s\rightarrow \to r\downarrow \to AD\rightarrow$（扩张性货币政策）；（3）$G\uparrow \to Y\uparrow \to M^d\rightarrow \to r\uparrow \to I\downarrow$（财政扩张的乘数与挤出）
+  \item \textbf{流动性陷阱 / 零利率下限（ZLB）}下传统货币政策失灵与非传统工具（QE、前瞻指引）
+  \item 政府购买乘数 $\dfrac{1}{1-MPC}$、税收乘数 $-\dfrac{MPC}{1-MPC}$、永久 vs 临时减税的差异，以及凯恩斯与新古典关于稳定政策与时滞的辩论
+\end{itemize}
+
+\section{流动性偏好理论与总需求曲线的利率效应}
+\subsection*{1 为什么重点分析利率效应与“名义/真实利率不做区分”？}
+回顾第 33 章，AD 向右下方倾斜有财富效应（$C$）与利率效应（$I$），其中\textbf{利率效应在短期中最为重要}——实证表明，在经济周期中\textbf{投资 $I$ 的波动幅度远大于产出 $Y$ 的波动，也大于消费与其他分项}。
+
+凯恩斯提出\textbf{流动性偏好理论}来解释短期利率的决定。由费雪方程 $r = i - E\pi$，在短期内假设\textbf{预期通货膨胀率 $E\pi$ 固定不变}，因此名义利率 $i$ 与真实利率 $r$ 必然一对一同步变动，故本章统称为“利率”并记作 $r$。
+
+\subsection*{2 货币市场的供给、需求与短期出清}
+\begin{itemize}
+  \item \textbf{货币需求（流动性需求）$M^d(P, Y, r) = P \cdot L(Y, r)$}：货币是流动性最高的资产，但几乎不付利息，因此\textbf{利率 $r$ 是持有货币的机会成本}。$r$ 越高，人们越倾向于把货币换成生息债券，$M^d$ 越少（关于 $r$ 单调递减，向右下方倾斜）；而物价水平 $P$ 或总收入 $Y$ 越高，日常交易所需现金越多，$M^d$ 曲线向右移动（关于 $P, Y$ 单调递增）。
+  \item \textbf{货币供给 $M^s$}：由央行通过基础货币 $B$ 与货币乘数 $m$（见第 29 章）外生决定，不随利率变化，是一条\textbf{垂直线}。
+  \item \textbf{短期出清 vs 长期出清的本质区别（高频考点！）}：在第 30 章的长期货币数量论中，物价水平 $P$ 自由调整使货币市场出清；而在本章的短期框架中，\textbf{物价水平 $P$ 具有黏性无法立即自由调整}，因此\textbf{在任意给定 $P$ 下，由利率 $r$ 上下调整实现货币市场出清}（$r > r^*$ 时存在超额货币供给，公众买债压低利率；$r < r^*$ 时存在超额货币需求，公众抛债推高利率）。
+\end{itemize}
+
+\subsection*{3 利率效应如何塑造 AD 曲线的负斜率}
+\begin{figure}[!htbp]
+\centering
+\caption{流动性偏好货币市场与总需求曲线的利率效应}
+\includegraphics[width=0.92\linewidth,height=0.35\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig22.pdf}}
+\end{figure}
+传导链条（见图）：当物价水平从 $P_1$ 上升到 $P_2$ $\longrightarrow$ 人们买同样商品需要更多货币，货币需求曲线从 $MD_1$ 右移至 $MD_2$ $\longrightarrow$ 在既定 $M^s$ 下，均衡利率从 $r_1$ 被迫升至 $r_2$ $\longrightarrow$ 高利率抑制企业投资 $I$ 与耐用品消费 $\longrightarrow$ 总需求量从 $Y_1$ 跌至 $Y_2$，形成向右下方倾斜的 $AD(P)$ 曲线。
+
+\section{货币政策如何移动总需求与流动性陷阱}
+\subsection*{1 扩张性与紧缩性货币政策}
+货币供给的变动是\textbf{非物价因素}，因此会导致\textbf{总需求曲线整体平移}：
+\begin{itemize}
+  \item \textbf{扩张性货币政策（央行增发货币，见下图）}：公开市场买债或降准使 $MS_1 \to MS_2$ 右移 $\to$ 均衡利率 $r_1 \to r_2$ 下降 $\to$ 在任意既定物价 $\bar P$ 下企业投资与总需求量扩大（$Y_1 \to Y_2$）$\to$ \textbf{AD 曲线向右移动（$AD_1 \to AD_2$）}；
+  \item \textbf{紧缩性货币政策（央行缩减货币）}：$MS$ 左移 $\to$ 利率上升 $\to$ 投资减少 $\to$ \textbf{AD 曲线向左移动}。
+\end{itemize}
+\textbf{货币政策的终极目标}是\textbf{平稳总需求}——经济过冷（衰退）时扩货币降息，经济过热（高通胀）时缩货币加息。
+
+\begin{figure}[!htbp]
+\centering
+\caption{扩张性货币政策（货币注入）对利率与总需求的影响}
+\includegraphics[width=0.92\linewidth,height=0.35\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig23.pdf}}
+\end{figure}
+
+\subsection*{2 流动性陷阱与零利率下限（ZLB）}
+在现行纸币制度下，因为公众总可以选择持有收益率为 0\% 的现金，\textbf{名义利率几乎不能大幅低于零}——这就是\textbf{零利率下限（Zero Lower Bound, ZLB）}。一旦危机严重、名义利率已经降到 0 附近，央行再增加货币供给也无法继续压低短期利率（人们把新增货币全部当作现金持有而不买债或投资），传统降息手段陷入\textbf{流动性陷阱（Liquidity Trap）}，总需求、产出与就业被“困”在低水平。此时央行必须启用\textbf{非传统货币政策}：
+\begin{itemize}
+  \item \textbf{量化宽松（QE）}：直接大规模购买长期国债和抵押贷款支持证券（MBS）等资产，绕开短期利率压低长期收益率与信贷利差；
+  \item \textbf{预期指导 / 前瞻指引（Forward Guidance）}：向市场可信承诺未来很长一段时期维持超低利率，拉低长期利率预期并抬高通胀预期 $E\pi$，从而压低真实利率 $r = i - E\pi$。
+\end{itemize}
+
+\section{财政政策对总需求的影响：乘数效应与挤出效应}
+政府通过调整\textbf{政府购买 $G$} 和\textbf{税收 $T$} 实施财政政策，移动总需求曲线。与货币政策不同，财政扩张同时触发两股方向相反的叠加力量——\textbf{乘数效应}与\textbf{挤出效应}。
+
+\subsection*{1 乘数效应与支出/税收乘数}
+假设政府增加购买 $\Delta G = 200$ 亿元（如采购基建与设备）。这不仅使 AD 直接右移 200 亿元，而且获得这 200 亿元收入的工程企业、工人与股东会按\textbf{边际消费倾向（$MPC$，额外增加 1 元收入中用于消费的比例）}把一部分收入拿去消费：
+\begin{align*}
+\text{政府购买初始变动} &= 200\text{ 亿元} \\
+\text{第一轮引致消费} &= MPC \times 200\text{ 亿元} \\
+\text{第二轮引致消费} &= MPC^2 \times 200\text{ 亿元} \\
+&\;\;\vdots \\
+\text{总需求总变动} &= \left(1 + MPC + MPC^2 + MPC^3 + \cdots\right)\times 200 = \frac{1}{1 - MPC} \times 200\text{ 亿元}
+\end{align*}
+由此得到两个必考乘数公式（假定利率与物价暂不变）：
+\[
+\textbf{政府购买乘数 } k_G = \frac{1}{1 - MPC},\qquad
+\textbf{税收乘数 } k_T = -\frac{MPC}{1 - MPC}
+\]
+\begin{itemize}
+  \item $MPC$ 越大，消费连锁反应越强烈，乘数越大（如 $MPC = 0.75$ 时，$k_G = 4,\; k_T = -3$）；
+  \item 为什么 $|k_T| < k_G$ 且正好差 1？因为政府增支 1 元直接 100\% 变成第一轮总需求，而减税 1 元进入家庭口袋后，家庭第一轮只花掉 $MPC$ 元（其余 $1-MPC$ 存起来了）。由此还可推出\textbf{平衡预算乘数} $k_G + k_T = \dfrac{1 - MPC}{1 - MPC} = 1$（等额增支并增税仍能使总需求净增加 $\Delta G$）；
+  \item \textbf{永久性减税 vs 临时性减税}：\textbf{永久性减税}显著提高家庭对长期持久收入的预期，消费增幅大，对 AD 刺激强；\textbf{临时性减税}中家庭理性地把大部分退税存起来以平滑未来消费，对 AD 的刺激作用较小。
+\end{itemize}
+
+\subsection*{2 挤出效应与净效果的不确定性}
+财政扩张在推高收入 $Y$ 的同时，会引发货币市场的反向反馈——\textbf{挤出效应（Crowding-Out Effect）}：
+\[
+G\uparrow \,\longrightarrow\, Y\uparrow \,\longrightarrow\, M^d(P, Y, r)\text{ 右移} \,\longrightarrow\, \text{给定 } M^s\text{ 下利率 } r\uparrow \,\longrightarrow\, \text{企业投资 } I\downarrow \,\longrightarrow\, AD\text{ 部分向左回调}
+\]
+
+\begin{figure}[!htbp]
+\centering
+\caption{财政扩张的乘数效应与挤出效应双联图}
+\includegraphics[width=0.92\linewidth,height=0.35\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig24.pdf}}
+\end{figure}
+
+\textbf{总净效果}：乘数效应使 AD 右移幅度\textbf{大于}初始 $\Delta G$，挤出效应使 AD 右移幅度\textbf{缩小}；两者同时存在时，AD 最终右移幅度大于还是小于 $\Delta G$ \textbf{取决于两者的相对强度}。\textbf{更精准的定量分析需要借助 IS--LM 模型}（见下图）：产品市场均衡曲线 IS 水平右移的距离为纯乘数 $\dfrac{\Delta G}{1-MPC}$（$A \to A'$），而沿向上倾斜的 LM 曲线移动导致的利率上升 $r_1 \to r_2$ 挤出了 $Y' - Y_2$ 的产出，净增量为 $Y_2 - Y_1$。
+
+\begin{figure}[!htbp]
+\centering
+\caption{IS--LM 框架中财政扩张的乘数与挤出分解及货币扩张传导}
+\includegraphics[width=0.92\linewidth,height=0.35\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig25.pdf}}
+\end{figure}
+
+\section{运用政策来稳定经济的争论：赞同 vs 反对}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.98\hsize\raggedright\arraybackslash}X>{\hsize=1.02\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{维度} & \textbf{赞同积极稳定政策（凯恩斯主义）} & \textbf{反对积极稳定政策（新古典主义）} \\
+\midrule
+\textbf{核心观点} & 市场波动源于非理性的悲观/乐观（“动物精神”），自我修复太慢；经济低于充分就业时政府应主动扩张 AD，过热时应紧缩 AD，避免不必要的衰退与失业痛苦。 & 政策制定与生效存在严重\textbf{时滞}（货币政策影响滞后约 6—12 个月，财政政策国会立法/审批漫长）。往往等到刺激方案落地时，衰退早已过去，结果把复苏推向过热通胀，反而\textbf{放大了经济波动}！ \\
+\textbf{政策主张} & 相机抉择，财政与货币协同逆周期调节 & 尽量避免微调，为政策工具设定清晰稳定的长期规则，让经济自行修复 \\
+\textbf{折中机制} & \multicolumn{2}{>{\hsize=2.0\hsize\raggedright\arraybackslash}X}{\textbf{自动稳定器（Automatic Stabilizers）}：无需立法审批、在经济衰退时自动刺激总需求的财政制度——主要是\textbf{累进税制}（衰退时收入降、税收自动大减）与\textbf{失业保险/社会救助}（衰退时政府转移支付自动增加），大大缩短了立法与执行时滞。} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{经典例题}
+\ex{乘数计算与挤出效应辨析} 假设某封闭经济体的边际消费倾向 $MPC = 0.8$，且暂不考虑挤出效应与物价变动。(1) 若政府购买增加 $\Delta G = 500$ 亿元，总需求曲线将向右移动多少？(2) 若政府改用减税方式达到完全相同的总需求右移幅度，需要减税多少亿元？(3) 若考虑货币市场存在挤出效应，上述两种政策的实际总需求右移幅度会如何变化？为什么？
+\sol
+\begin{enumerate}
+  \item 政府购买乘数 $k_G = \dfrac{1}{1 - MPC} = \dfrac{1}{1 - 0.8} = 5$，总需求右移 $\Delta Y_{AD} = 5 \times 500 = 2500$ 亿元。
+  \item 税收乘数 $k_T = -\dfrac{MPC}{1 - MPC} = -\dfrac{0.8}{0.2} = -4$。为使 $\Delta Y_{AD} = +2500$ 亿元，需满足 $(-4)\cdot\Delta T = 2500 \Rightarrow \Delta T = -625$ 亿元，即需\textbf{减税 625 亿元}（规模大于 500 亿元增支，因减税首轮有 20\% 被储蓄）。
+  \item 考虑挤出效应时，总需求的实际右移幅度均\textbf{小于 2500 亿元}。原因是财政扩张推高收入 $Y$ 后，交易性货币需求 $M^d(P,Y,r)$ 增加；在货币供给 $M^s$ 固定不变时，货币市场均衡利率 $r$ 上升，抑制了企业的计划投资 $I$，从而部分抵消了财政扩张的乘数拉动。
+\end{enumerate}
+
+\begin{table}[!htbp]
+\section*{本章速查}
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.45\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{知识点} & \textbf{核心结论} \\
+\midrule
+流动性偏好 & 短期 $P$ 黏性、$E\pi$ 给定，货币市场由利率 $r$ 出清；$M^d(P,Y,r)=P\cdot L(Y,r)$，$M^s$ 垂直 \\
+货币政策与 ZLB & $M^s\uparrow \to r\downarrow \to I\uparrow \to AD\rightarrow$；利率触及零下限（流动性陷阱）需用 QE 与前瞻指引 \\
+乘数与挤出 & $k_G=\frac{1}{1-MPC}$，$k_T=-\frac{MPC}{1-MPC}$，平衡预算乘数 $=1$；$G\uparrow \to Y\uparrow \to M^d\rightarrow \to r\uparrow \to I\downarrow$（挤出） \\
+稳定政策之争 & 凯恩斯主张积极逆周期调控；新古典警惕政策时滞放大波动；自动稳定器（税制/失业保险）无立法时滞 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+% 第 35 章
+% ============================================================================
+\lecture{第35章}{通货膨胀与失业率之间的短期权衡取舍}{痛苦指数与菲利普斯曲线的由来，短期菲利普斯曲线与 AD--AS 模型的一一对应（奥肯定律与 2020--2021 数值图解），长期菲利普斯曲线垂直于自然失业率 $u_n$ 及“自然”含义（政策移动 LRAS 与 LRPC 方向相反），预期附加菲利普斯曲线 $u-u_n=-\beta(\pi-E\pi)$ 与通胀预期上升的动态路径，反通货膨胀的代价与牺牲率，适应性预期 vs 卢卡斯理性预期及央行前瞻指引，不利总供给冲击移动菲利普斯曲线（滞胀）}{曼昆《经济学原理（第 8 版）》第 35 章；课程课件 \texttt{10-Chapter 35 通货膨胀与失业率之间的短期权衡取舍.pptx}（25 页）}
+\textbf{本章主线}：全书最后一章把长期货币理论（第 30 章）与短期 AD--AS 波动理论（第 33—34 章）完美统一在一张经典曲线上——\textbf{菲利普斯曲线}！它本质上是总供给曲线 $AS(P)$ 的“镜像变形”：\textbf{短期中}存在“低失业 vs 低通胀”的权衡取舍；\textbf{长期中}由于公众通胀预期最终会追上实际通胀，长期菲利普斯曲线在自然失业率处垂直，权衡取舍彻底消失！
+
+\par\Needspace{4\baselineskip}\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 痛苦指数（$\pi + u$）；短期菲利普斯曲线（SRPC）如何由 AD 移动沿 SRAS 滑动推导而来（掌握 2020—2021 年数值对应例子）
+  \item 长期菲利普斯曲线（LRPC）垂直于自然失业率 $u_n$；影响 $u_n$ 的政策使 LRAS 与 LRPC \textbf{反方向移动}
+  \item \textbf{预期附加菲利普斯曲线方程}：$u - u_n = -\beta(\pi - E\pi)$（与 $Y - Y_n = a(P - EP)$ 对偶！）
+  \item 扩张性政策引发通胀预期上升（$A\to B\to C$）与反通货膨胀紧缩政策（$A\to B\to C$）的三点动态路径
+  \item \textbf{牺牲率}（约 5\%）的含义与计算；\textbf{适应性预期 vs 理性预期}（无代价反通胀与央行可信前瞻指引）
+  \item 不利总供给冲击（如石油涨价）同时使 SRAS 左移、SRPC 右移（滞胀，权衡恶化）
+\end{itemize}
+
+\section{菲利普斯曲线的由来与短期 AD--AS 映射}
+决策者最关注的两大宏观指标是通货膨胀率与失业率，二者之和被称为\textbf{痛苦指数}（$\text{痛苦指数} = \pi + u$）。1958 年英国经济学家 A.~W.~菲利普斯发表研究《1861—1957 年英国失业率和货币工资变动率之间的关系》，发现名义工资涨幅与失业率负相关；1960 年保罗·萨缪尔森与罗伯特·索洛将其推广为美国通货膨胀率与失业率的负相关关系，并命名为\textbf{菲利普斯曲线}。
+
+\par\medskip\textbf{为什么短期菲利普斯曲线向右下方倾斜？}
+菲利普斯曲线并非独立于 AD--AS 的新理论，它就是\textbf{总供给曲线的直接变形}！政策制定者通过货币和财政政策移动 AD 曲线，使经济沿着既定 SRAS 滑动——等价于在短期菲利普斯曲线上挑选一个点：
+\begin{itemize}
+  \item 当\textbf{总需求较高}时：产出高 $\xrightarrow{\text{奥肯定律}}$ 失业率低，同时物价与通胀率高（图中 $B$ 点）；
+  \item 当\textbf{总需求较低}时：产出低 $\xrightarrow{\text{奥肯定律}}$ 失业率高，同时物价与通胀率低（图中 $A$ 点）。
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\caption{短期中 AD--AS 模型与菲利普斯曲线的一一对应（设 2020 年 $P=100$）}
+\includegraphics[width=0.92\linewidth,height=0.35\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig26.pdf}}
+\end{figure}
+
+
+\section{长期菲利普斯曲线与“自然”的含义}
+20 世纪 60 年代末，弗里德曼与费尔普斯提出严厉挑战：这种权衡取舍只在\textbf{短期}存在！在\textbf{长期}中，由于古典二分法与货币中性成立，长期总供给曲线 LRAS 垂直于自然产出 $Y_n$，与之完全对应，\textbf{长期菲利普斯曲线（LRPC）是一条在自然失业率 $u_n$ 处垂直的直线}：
+\begin{itemize}
+  \item 若央行缓慢增发货币 $\to$ 低通胀率 $+$ 自然失业率 $u_n$（$A$ 点）；
+  \item 若央行快速增发货币 $\to$ 高通胀率 $+$ \textbf{依然是自然失业率 $u_n$}（$B$ 点）——\textbf{长期不存在通胀与失业的权衡！}
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\caption{长期 AD--AS 与长期菲利普斯曲线的对应关系}
+\includegraphics[width=0.92\linewidth,height=0.35\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig27.pdf}}
+\end{figure}
+
+\par\medskip\textbf{“自然”的含义：}自然失业率 $u_n$ 并非天注定不可改变，也未必是社会最优水平，它只是长期中不受货币政策影响的正常失业率。劳动市场结构性政策（如完善就业信息平台、降低过高的最低工资、改革失业保险制度）可以降低 $u_n$：
+\begin{itemize}
+  \item 降低自然失业率 $u_n$ $\Longrightarrow$ \textbf{LRAS 右移}（自然产出增加），同时 \textbf{LRPC 左移}；
+  \item 提高自然失业率 $u_n$ $\Longrightarrow$ \textbf{LRAS 左移}（自然产出减少），同时 \textbf{LRPC 右移}。
+\end{itemize}
+
+\section{统一长短期：预期通胀与反通货膨胀的代价}
+\subsection*{1 预期附加菲利普斯曲线方程}
+回想第 33 章短期总供给方程：$Y - Y_n = a(P - EP)$，其中预期物价 $EP$ 决定了 SRAS 的位置。与之完全对偶，\textbf{预期通货膨胀率 $E\pi$} 决定了短期菲利普斯曲线的位置：
+\[
+u - u_n = -\beta \times (\pi - E\pi) \quad\Longleftrightarrow\quad u = u_n - \beta(\pi - E\pi),\qquad \beta > 0
+\]
+其中参数 $\beta > 0$ 衡量失业率对\textbf{未预期通货膨胀}（$\pi - E\pi$）的敏感程度。
+\begin{itemize}
+  \item \textbf{短期中}，$E\pi$ 暂时固定：实际通胀 $\pi > E\pi$ 时，$u < u_n$（沿 SRPC 向左上滑动）；$\pi < E\pi$ 时，$u > u_n$（向右下滑动）；
+  \item \textbf{长期中}，人们看清现实并修正预期，最终必有 $E\pi = \pi$，代入方程立即得 $u = u_n$——\textbf{预期通胀率的调整，使短期菲利普斯曲线与长期垂直菲利普斯曲线彻底达到一致！}
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\caption{预期通胀上升的动态路径与反通货膨胀政策的短期代价}
+\includegraphics[width=0.92\linewidth,height=0.36\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig28.pdf}}
+\end{figure}
+
+\subsection*{2 扩张政策（图 a）vs 反通货膨胀政策（图 b）}
+\begin{itemize}
+  \item \textbf{通胀突然上升（图 a）}：经济始于低通胀长期均衡 $A$（$\pi = E\pi$，$u = u_n$）。央行实施扩张性货币政策，短期内 $E\pi$ 未变，经济沿 $PC_1$ 从 $A$ 移至 $B$（通胀升、失业降）；但长期中工人与企业见到物价高企，逐步上调预期通胀 $E\pi$ 并要求更高名义工资涨幅，推动短期菲利普斯曲线从 $PC_1$ \textbf{向右上方移动至 $PC_2$}，经济最终落到 $C$ 点——\textbf{失业回到 $u_n$，但社会永久背上了高通胀！}
+  \item \textbf{反通货膨胀（Disinflation，图 b）与牺牲率}：\textbf{反通货膨胀}指降低通货膨胀率（注意：不是通货紧缩，而是让 $\pi$ 从高值降到低值，例如从 8\% 降到 2\%）。央行实行紧缩性货币政策压低总需求，短期沿高预期曲线 $PC_1$ 从 $A$ 滑向 $B$（通胀下降，但付出高失业、低产出的衰退代价）；随着时间推移，公众下调 $E\pi$，$PC_1 \to PC_2$ 左下移，最终回到自然失业率与低通胀的 $C$ 点。
+\end{itemize}
+
+\par\medskip\textbf{牺牲率（Sacrifice Ratio）：}每降低 1 个百分点的通货膨胀率，过程中所必须累计损失的年度 GDP 百分点。经验研究一般估算牺牲率约为 \textbf{5 个百分点}（即把通胀率降低 1\%，需牺牲相当于 5\% 年度 GDP 的产出；若要把通胀从 6\% 降至 2\%，总计约需牺牲 $4\times 5\% = 20\%$ 的年度 GDP，既可表现为一年大衰退损失 20\%，也可分 4 年每年温和损失 5\%）。
+
+\subsection*{3 适应性预期 vs 理性预期：无代价反通胀的可能}
+反通胀代价的大小，关键取决于\textbf{公众调整通胀预期 $E\pi$ 的速度}：
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=1.05\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{预期理论} & \textbf{核心假设} & \textbf{对反通胀牺牲率的政策含义} \\
+\midrule
+\textbf{适应性预期}（传统视角） & 人们主要根据\textbf{过去}观察到的通胀率来预测未来（向后看） & 只有先经历真实衰退把实际通胀压低，公众才会缓慢下调 $E\pi$，因此反通胀必然伴随较高牺牲率（$A\to B\to C$） \\
+\textbf{理性预期}（卢卡斯与新古典学派） & 人们充分利用手头\textbf{所有可得信息}（包括对央行新政策的理解）来预测未来（向前看） & 只要政府/央行发布\textbf{高度可信}的低通胀承诺并开展\textbf{前瞻指引（Forward Guidance）}，公众会立刻同步下调 $E\pi$，$PC_1$ 直接左移至 $PC_2$，经济可沿虚线从 $A$ 直降至 $C$，大幅压低牺牲率甚至接近\textbf{无代价反通胀}！关键在于\textbf{民众对央行的信任度（公信力）}。 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{总供给冲击如何移动菲利普斯曲线（滞胀）}
+\textbf{总供给冲击}指直接改变企业生产成本与定价的事件：有利冲击（如重大技术革新）降低成本，不利冲击（如 1970 年代 OPEC 石油大幅涨价）推高成本。
+
+当发生\textbf{不利总供给冲击}时：
+\begin{enumerate}
+  \item 在 \textbf{(a) AD--AS 图}中，$SRAS_1 \to SRAS_2$ 向左移动，均衡由 $A$ 移至 $B$：产出减少（失业率上升）且物价上涨（通胀率上升），出现\textbf{滞胀}；
+  \item 在 \textbf{(b) 菲利普斯曲线图}中，经济从低通胀低失业的 $A$ 点跳到高通胀高失业的 $B$ 点——表现为\textbf{短期菲利普斯曲线从 $PC_1$ 向右（上方）移动至 $PC_2$}，决策者面临的通胀与失业权衡取舍\textbf{全面恶化}！
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\caption{不利总供给冲击在 AD--AS 与菲利普斯曲线中的同步映射}
+\includegraphics[width=0.92\linewidth,height=0.35\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig29.pdf}}
+\end{figure}
+
+\textbf{应对区分}：若不利供给冲击是\textbf{暂时的}，随着冲击消退与预期回稳，曲线可自动恢复原状；若不利供给冲击是\textbf{永久性的}（同时冲击自然产出与自然失业率），则无法依赖自动恢复，需要政府通过结构性改革与适当政策干预加以应对。
+
+\section{经典例题}
+\ex{预期附加菲利普斯曲线与牺牲率综合题} 设某经济体的自然失业率 $u_n = 5\%$，短期菲利普斯曲线方程为 $u = 5\% - 0.5(\pi - E\pi)$。初始经济处于长期均衡，实际通胀率与预期通胀率均为 $\pi = E\pi = 8\%$。(1) 初始实际失业率与痛苦指数各是多少？(2) 央行决定实行紧缩性货币政策，将实际通胀率迅速压低至 $\pi = 4\%$。在适应性预期下（短期 $E\pi$ 仍停留在 8\%），短期失业率将升至多少？长期失业率与通胀率将停留在何处？(3) 若该经济体牺牲率为 4.5，将通胀率从 8\% 降至 4\% 累计大约需要牺牲多少年度 GDP？如果央行通过强有力的前瞻指引建立了极高公信力，在理性预期下结果会有何不同？
+\sol
+\begin{enumerate}
+  \item 初始长期均衡时 $\pi = E\pi = 8\%$，代入方程得 $u = 5\% - 0.5(8\%-8\%) = 5\%$；痛苦指数 $= \pi + u = 8\% + 5\% = 13\%$。
+  \item \textbf{短期}（适应性预期，$E\pi = 8\%, \pi = 4\%$）：$u = 5\% - 0.5(4\% - 8\%) = 5\% + 2\% = 7\%$（失业率上升 2 个百分点，经济沿原 SRPC 从 $A$ 移至 $B$）。\textbf{长期}：公众逐步将预期通胀下调至 $E\pi = 4\%$，SRPC 左移，经济移至 $C$ 点：实际通胀率维持 4\%，失业率回落至自然失业率 $u_n = 5\%$。
+  \item 通胀率需下降 $\Delta\pi = 8\% - 4\% = 4$ 个百分点，牺牲率为 4.5，则累计需损失约 $4 \times 4.5\% = \mathbf{18\%}$ 的年度 GDP。若在\textbf{理性预期}下且央行前瞻指引具有充分公信力，公众在政策宣布时即同步将 $E\pi$ 从 8\% 下调至 4\%，SRPC 立即左移，经济可在几乎不经历高失业（大幅压低牺牲率）的情况下实现低通胀。
+\end{enumerate}
+
+\begin{table}[!htbp]
+\section*{本章速查}
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.45\hsize\raggedright\arraybackslash}X>{\hsize=1.55\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{知识点} & \textbf{核心结论} \\
+\midrule
+短期 vs 长期 PC & 短期向右下方倾斜（AD 沿 SRAS 滑动）；长期在 $u_n$ 处垂直（货币中性，长期无权衡）；劳动政策使 LRAS 与 LRPC 反向移动 \\
+预期附加方程 & $u - u_n = -\beta(\pi - E\pi)$；$E\pi\uparrow \Rightarrow SRPC$ 右上移，$E\pi\downarrow \Rightarrow SRPC$ 左下移 \\
+反通胀与牺牲率 & 牺牲率指通胀每降 1\% 需损失的年度 GDP\%（约 5\%）；理性预期 + 可信前瞻指引可显著降低反通胀代价 \\
+不利供给冲击 & $SRAS$ 左移（滞胀）同步对应 $SRPC$ 右移（通胀与失业双升，权衡恶化） \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+% 附录
+% ============================================================================
+
+\lecture{附录}{四类基本模型图、全书公式总表与考场高频陷阱}{宏观经济学四类核心图形模型的统一对照（AD--AS、IS--LM、可贷资金市场、流动性偏好货币市场），必修 10 章核心公式与结论分章总表，全书 11 大考场高频陷阱与防坑要点}{覆盖全部 11 份必修及拓展课程课件（第 23—26、28—30、33—35 章，共 271 页）}
+
+\section{宏观经济学四类基本模型图横向对照}
+考试中最容易混淆的错误是把四张坐标图张冠李戴（例如把可贷资金市场和货币市场混为一谈，或把 IS--LM 的横轴误写成货币量）。下面将四类基本模型并排展示并逐项对照其横纵轴、给定条件与均衡含义。
+
+\begin{figure}[!htbp]
+\centering
+\caption{宏观经济学四类基本模型总览（AD--AS、IS--LM、可贷资金市场、流动性偏好货币市场）}
+\includegraphics[width=0.92\linewidth,height=0.42\textheight,keepaspectratio]{\detokenize{.assets/latex_figs/pdf/macro-fig30.pdf}}
+\end{figure}
+
+\FloatBarrier
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.58\hsize\raggedright\arraybackslash}X>{\hsize=0.48\hsize\raggedright\arraybackslash}X>{\hsize=1.94\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{模型图} & \textbf{横轴} & \textbf{纵轴} & \textbf{曲线含义、时间维度与交点 $E$ 的经济意义} \\
+\midrule
+\textbf{AD--AS 模型}（第 33 章） & 真实产出 $Y$ & 物价水平 $P$ & AD 向下、SRAS 向上、LRAS 垂直于 $Y_n$。短期交点（AD 与 SRAS）决定短期 $(Y,P)$；三线共点为长期均衡（$P=EP,\;Y=Y_n$）。 \\
+\textbf{IS--LM 模型}（第 34 章拓展） & 真实产出 $Y$ & 利率 $r$ & 短期、给定物价 $P$。IS 向下（产品市场均衡 $Y=C+I+G$），LM 向上（货币市场均衡 $M/P=L(Y,r)$）；交点同时出清两市场，精确刻画财政乘数与挤出。 \\
+\textbf{可贷资金市场}（第 26 章） & 可贷资金量 $Q$ & \textbf{真实利率 $r$} & 长期真实经济。供给 $S(r)$ 向上（国民储蓄），需求 $I(r)$ 向下（计划投资）；交点使计划储蓄等于计划投资，决定长期真实利率。 \\
+\textbf{流动性偏好货币市场}（第 34 章） & 名义货币量 $M$（或 $M/P$） & 利率 $r$ & 短期、给定 $P, Y, E\pi$。$M^s$ 垂直（央行外生决定），$M^d$ 向下；交点由利率调整出清货币供求，连接货币政策/财政挤出与 AD 移动。 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{全书核心公式与结论分章总表（必修 10 章）}
+
+
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{xltabular}{\linewidth}{@{}l>{\hsize=0.82\hsize\raggedright\arraybackslash}X>{\hsize=1.18\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{章节} & \textbf{核心公式} & \textbf{核心结论 / 备注} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{第 23—24 章} 宏观数据 & $Y = C+I+G+NX$；$\text{平减指数}=\frac{\text{NGDP}}{\text{RGDP}}\times 100$；$\text{CPI}=\frac{E_t}{E_b}\times 100$；$\pi_t=\frac{P_t-P_{t-1}}{P_{t-1}}$ & 平减指数：国内生产、动态权重（帕氏）；CPI：消费者购买（含进口）、固定篮子（拉氏），存在替代/新物品/质量三大高估偏差 \\
+\textbf{第 25 章} 生产与增长 & $Y=A\,F(L,K,H,N)$；$\frac{Y}{L}=A\,F(1,\frac{K}{L},\frac{H}{L},\frac{N}{L})$；70 法则：$\approx 70/x$ 年翻番 & 资本边际收益递减 $\Rightarrow$ 高储蓄提高长期收入\textbf{水平}而非永久\textbf{增速}；穷国具追赶效应；长期持续增长靠 TFP（研发创新） \\
+\textbf{第 26 章} 储蓄与投资 & $S=Y-C-G=(Y-T-C)+(T-G)=I$；$r=\frac{i-\pi}{1+\pi}\approx i-\pi$ & 储蓄激励 $S\rightarrow(r\downarrow,I\uparrow)$；投资激励 $I\rightarrow(r\uparrow,I\uparrow)$；预算赤字 $S\leftarrow(r\uparrow,I\downarrow$ 挤出$)$；公共投资 $G_I$ 可伴随挤入效应 \\
+\textbf{第 28 章} 失业 & $L=E+U$；$u=\frac{U}{L}$；稳态 $fU=dE \Rightarrow u^*=\frac{d}{d+f}$ & 自然失业率 $=$ 摩擦性（工作搜寻）$+$ 结构性（最低工资、工会、效率工资导致 $W>W_E$）；丧失信心工人压低官方失业率 \\
+\textbf{第 29 章} 货币制度 & $B=C+R$；简单 $m=\frac{1}{rr}$；含现金 $m=\frac{1+cr}{rr+cr}$；杠杆率 $=\frac{\text{资产}}{\text{资本}}$ & 中国 2025 新规 M1 含个人活期与支付备付金；$cr\uparrow$ 或 $rr\uparrow$ 使 $m\downarrow$；四大工具分调 $B$（公开市场/贴现）与 $m$（法准/准备金利率） \\
+\textbf{第 30 章} 货币与通胀 & $MV=PY$；$g_M+g_V\approx\pi+g_Y$；费雪 $i=r+\pi$；税后真实利率 $=i(1-t)-\pi$ & 长期货币中性（古典二分法）；长期 $\pi\approx g_M-g_Y$；通胀六大成本；未预期通胀利债务人、未预期通缩利债权人且易致需求推迟 \\
+\textbf{第 33 章} AD--AS & $Y - Y_n = a(P - EP)$ & AD 向下（财富/利率/汇率效应）；LRAS 垂直于 $Y_n$；SRAS 向上（黏性工资/黏性价格/错觉）；负 AD 短期衰退、负 AS 短期滞胀 \\
+\textbf{第 34 章} 宏观政策 & $M^d=P\cdot L(Y,r)$；$k_G=\frac{1}{1-MPC}$；$k_T=-\frac{MPC}{1-MPC}$ & 短期货币市场由 $r$ 出清；ZLB 流动性陷阱需用 QE 与前瞻指引；财政扩张兼具乘数与挤出；凯恩斯（干预）vs 新古典（时滞） \\
+\textbf{第 35 章} 菲利普斯曲线 & $\text{痛苦指数}=\pi+u$；$u - u_n = -\beta(\pi - E\pi)$ & 短期向下（沿 SRAS 滑动），长期垂直于 $u_n$；$E\pi$ 调整统一长短期；牺牲率约 5\%；理性预期+可信前瞻指引降低反通胀成本；不利供给冲击致 SRPC 右移 \\
+\end{xltabular}}
+
+
+
+\section{全书 11 大考场高频陷阱与防坑要点}
+\begin{enumerate}[itemsep=.5em,before={\interlinepenalty=10000}]
+  \item \textbf{购买新住房计入投资 $I$，而不是消费 $C$}；二手房交易本身不计入 GDP，但中介佣金计入消费 $C$；政府转移支付不计入 $G$；进口商品先包含在 $C/I/G$ 中，随后在 $NX=EX-IM$ 中扣除，净效应为 0。
+  \item \textbf{CPI 与 GDP 平减指数对进口消费品和企业资本品的反应相反}：进口石油或进口汽车涨价直接推高 CPI，但\textbf{不影响}本国 GDP 平减指数；国产工业机床或军工设备涨价推高 GDP 平减指数，但\textbf{不影响} CPI。
+  \item \textbf{高储蓄率不能永久提高经济增长率}：受资本边际收益递减约束，提高储蓄率只带来过渡期的加速增长，在长期稳态中提高的是\textbf{人均收入水平}而非\textbf{长期增长率}；唯有技术进步（TFP 提升）才能带来永续人均增长。
+  \item \textbf{减税 $T\downarrow$ 同样减少国民储蓄（使可贷资金供给 $S(r)$ 左移）}：因为居民 $MPC>0$，会把减税收入的一部分用于消费，私人储蓄的增量严格小于公共储蓄的减量。
+  \item \textbf{丧失信心的工人放弃找工作，会让官方失业率“下降”而非上升}：因为他们从失业者 $U$ 变为非劳动力 $nL$，分子分母同减且分子比例降得更快，所以判断就业冷暖必须联看失业率与劳动参与率。
+  \item \textbf{现金--存款比 $cr$ 上升会降低货币乘数 $m$}：虽然分子分母都含 $cr$，但因 $rr<1$，$\dfrac{\partial m}{\partial cr}=-\dfrac{1-rr}{(rr+cr)^2}<0$；把钱留在口袋里当现金会截断银行“吸储—放贷”的多倍存款创造链条。
+  \item \textbf{部分准备金银行创造货币，但没有创造净财富}；同时高杠杆（如杠杆率 20）是双刃剑，资产价格只需下跌 5\% 就会将银行资本全部亏光而陷入破产。
+  \item \textbf{第 30 章货币市场（长期）与第 34 章货币市场（短期）的出清变量截然不同}：第 30 章纵轴是货币价值 $1/P$，由\textbf{物价水平 $P$} 调整出清；第 34 章纵轴是利率 $r$，短期物价黏性，由\textbf{利率 $r$} 调整出清！
+  \item \textbf{物价水平 $P$ 变动在货币市场图与 AD--AS 图中的表现不同}：$P$ 上升在流动性偏好货币市场中表现为\textbf{$M^d$ 右移（利率 $r$ 上升）}，而在 AD--AS 图中表现为\textbf{沿着既定 AD 曲线向左上方滑动}，绝不是 AD 曲线移动！
+  \item \textbf{自然产出 $Y_n$ 不是经济的“最大产量”}：短期过热时产出可以暂时超过 $Y_n$（失业率低于 $u_n$），但随后工资与物价预期上调（$SRAS$ 左移 / $SRPC$ 右移）会把经济拉回 $Y_n$ 与 $u_n$。
+  \item \textbf{反通货膨胀（Disinflation）$\neq$ 通货紧缩（Deflation）}：反通货膨胀是把正的通胀率从高位降到低位（如 8\% $\to$ 2\%，物价仍在缓慢上涨），而通货紧缩是物价总水平绝对下降（$\pi < 0$）。
+\end{enumerate}
+
+\end{document}

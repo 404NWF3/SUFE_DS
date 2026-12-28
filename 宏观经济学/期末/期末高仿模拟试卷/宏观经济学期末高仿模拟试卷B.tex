@@ -1,0 +1,379 @@
+% !TEX program = xelatex
+% 上海财经大学《宏观经济学》课程考试卷（期末）—— 高仿模拟试卷（B 卷）
+% 排版严格仿照上海财经大学官方课程考试卷规范，题型结构严格仿照期末完整整理卷
+\documentclass[10.5pt,a4paper,fontset=none]{ctexart}
+\usepackage[top=20mm,bottom=20mm,left=26mm,right=26mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,array,tabularx,enumitem,needspace}
+
+% 仿官方 Word 试卷字体配置（macOS 系统字库：Times New Roman + 宋体 + 黑体 + 楷体 + 隶书）
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setCJKmainfont{Songti SC}[BoldFont=Songti SC Bold,ItalicFont=Kaiti SC]
+\setCJKsansfont{Heiti SC Medium}[AutoFakeBold=1.4]
+\newCJKfontfamily\kaiti{Kaiti SC}[BoldFont=Kaiti SC Bold]
+\newCJKfontfamily\lishu{Baoli SC}[AutoFakeBold=1.6]
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\linespread{1.22}\selectfont
+\pagestyle{plain}
+
+\makeatletter
+\renewcommand{\@oddfoot}{\hfil{\fontsize{9.5pt}{11pt}\selectfont\thepage}\hfil}
+\makeatother
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\sufesect}[1]{%
+  \par\Needspace{7\baselineskip}\vspace{0.85em}%
+  \noindent\begin{tabular}{|>{\centering\arraybackslash}m{1.15cm}|m{1.05cm}|}
+    \hline
+    \rule{0pt}{0.66cm}{\sffamily\bfseries 得分}\rule[-0.22cm]{0pt}{0pt} & \\
+    \hline
+  \end{tabular}%
+  \hspace{0.75em}{\fontsize{11.5pt}{14pt}\selectfont\sffamily\bfseries #1}\par\vspace{0.65em}%
+}
+
+\newcommand{\tfbox}{\nobreak\hfill\mbox{（\hspace{1.8em}）}}
+
+\newcommand{\vchoices}[4]{%
+  \par\nopagebreak\vspace{0.08em}%
+  {\leftskip=1.35em\setlength{\parskip}{0.04em}%
+    A．#1\par
+    B．#2\par
+    C．#3\par
+    D．#4\par}%
+}
+\newcommand{\hchoices}[4]{%
+  \par\nopagebreak\vspace{0.12em}%
+  \hspace*{1.35em}A．#1\hfill B．#2\hfill C．#3\hfill D．#4\hspace*{0.8em}\par
+}
+\newcommand{\tchoices}[4]{%
+  \par\nopagebreak\vspace{0.12em}%
+  \hspace*{1.35em}\begin{tabularx}{\dimexpr\linewidth-1.35em\relax}{@{}XX@{}}
+    A．#1 & B．#2 \\
+    C．#3 & D．#4
+  \end{tabularx}\par
+}
+
+\newcommand{\bigq}[1]{\par\Needspace{5\baselineskip}\vspace{0.25em}{\sffamily\bfseries #1}\enspace}
+
+\begin{document}
+
+% ============================================================================
+% 首页抬头与诚信承诺书（严格复刻上海财经大学官方试卷版式）
+% ============================================================================
+\begin{center}
+  {\lishu\bfseries\fontsize{10.5pt}{15pt}\selectfont
+    诚实考试吾心不虚 ，公平竞争方显实力，\\
+    考试失败尚有机会 ，考试舞弊前功尽弃。\par}
+  \vspace{-0.25em}
+  \rule{\linewidth}{0.9pt}\par
+  \vspace{0.45em}
+  {\fontsize{14pt}{18pt}\selectfont\bfseries
+    上海财经大学《宏观经济学》课程考试卷（期末）\quad 闭卷（模拟 B 卷）\par}
+  \vspace{0.35em}
+  {\fontsize{11pt}{15pt}\selectfont\bfseries
+    课程代码\underline{\makebox[2.2cm][c]{100096}}\quad
+    课程序号\underline{\makebox[3.4cm]{}}\hspace{2.8cm}\par}
+  \vspace{0.35em}
+  {\fontsize{12pt}{16pt}\selectfont\bfseries
+    2026 —— 2027 学年第 1 学期\par}
+  \vspace{0.45em}
+  {\fontsize{12.5pt}{16pt}\selectfont\bfseries
+    姓名\rule[-2.5pt]{2.9cm}{1.25pt}\hspace{0.25em}%
+    学号\rule[-2.5pt]{3.1cm}{1.25pt}\hspace{0.25em}%
+    班级\rule[-2.5pt]{3.2cm}{1.25pt}\par}
+\end{center}
+
+\vspace{0.15em}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{0.84\linewidth}{|>{\centering\arraybackslash}p{1.25cm}|Y|Y|Y|Y|Y|}
+  \hline
+  \textbf{题号} & 一 & 二 & 三 & 四 & \textbf{总分} \\
+  \hline
+  \rule{0pt}{0.95cm}\textbf{得分}\rule[-0.32cm]{0pt}{0pt} & & & & & \\
+  \hline
+\end{tabularx}
+\end{center}
+
+\vspace{0.35em}
+{\kaiti\bfseries\fontsize{10.5pt}{16.5pt}\selectfont
+\hspace*{2em}请仔细阅读以下内容，并签名承诺。一旦您签名，将作为诚信承诺的依据，若您在考试过程中出现舞弊行为，将按照学校有关规定严肃处理；若您拒绝进行诚信承诺，将取消考试资格。\par
+\hspace*{2em}考试结束后，考卷必须与答题纸同时上交。未上交考卷，或没有诚信签字的考卷将计以零分。\par}
+
+\vspace{0.55em}
+\begin{center}
+  {\fontsize{13.5pt}{17pt}\selectfont\bfseries 诚信承诺书\par}
+\end{center}
+\vspace{0.2em}
+{\kaiti\bfseries\fontsize{10.5pt}{16.5pt}\selectfont
+\hspace*{2em}我谨以至诚承诺，在此次考试过程中，我绝无任何舞弊行为，也绝不帮助他人舞弊。\par
+\vspace{0.45em}
+\hfill 学生签名：\makebox[4.2cm]{}\par
+\vspace{0.6em}
+\hfill 年\hspace{1.8em}月\hspace{1.8em}日\hspace{1.2cm}\par}
+
+% ============================================================================
+% 一、判断题（每小题 1 分，共计 20 分）
+% ============================================================================
+\sufesect{一、判断题（每小题 1 分，共计 20 分，正确填$\surd$，错误填$\times$）}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{|*{10}{L|}}
+  \hline
+  1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+  \hline
+  \rule{0pt}{0.72cm} & & & & & & & & & \\
+  \hline
+  11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+  \hline
+  \rule{0pt}{0.72cm} & & & & & & & & & \\
+  \hline
+\end{tabularx}
+\end{center}
+
+\vspace{0.25em}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=0.78em,topsep=0.25em]
+  \item 如果某国当年生产的所有最终物品与服务的实际产量均不变，而所有商品价格都翻了一番，那么该国的名义 GDP 与真实 GDP 都会翻一番。\tfbox
+
+  \item 衡量本国生产的所有最终物品与服务价格的 GDP 平减指数不直接包含进口消费品，而衡量典型消费者生活费用的 CPI 包含进口消费品。\tfbox
+
+  \item 在技术水平与其他投入不变的条件下，资本边际收益递减规律意味着随着人均资本存量不断增加，每额外增加一单位资本所带来的产出增量越来越小。\tfbox
+
+  \item 在封闭经济的国民收入账户中，国民总储蓄在事后恒等于总投资，因此私人储蓄也必然恒等于总投资。\tfbox
+
+  \item 摩擦性失业源于劳动者需要时间寻找最匹配自身技能与偏好的工作，因此即使宏观经济处于充分就业状态，摩擦性失业也不会完全消失。\tfbox
+
+  \item 当商业银行在法定准备金之外选择持有更多的超额准备金时，银行体系的实际准备金率上升，货币乘数也随之增大。\tfbox
+
+  \item 若经济发生未预期到的通货紧缩，长期固定名义利率借款合同的实际偿还负担加重，由此产生的财富再分配有利于债权人、不利于债务人。\tfbox
+
+  \item 弗里德曼法则指出，在理论上温和且完全可预期的通货紧缩（使名义利率接近于零）能够把持有货币的机会成本降为零，从而消除皮鞋成本。\tfbox
+
+  \item 根据总需求曲线的财富效应，总体物价水平上升会提高家庭持有货币的实际购买力，从而刺激家庭增加消费支出。\tfbox
+
+  \item 如果所有企业都能够每天无成本地瞬间调整产品售价，且价格黏性是短期总供给曲线向上倾斜的唯一原因，那么短期总供给曲线将是一条水平线。\tfbox
+
+  \item 每当宏观经济因总需求不足陷入衰退时，长期总供给曲线 LRAS 必然随之向左移动。\tfbox
+
+  \item 在短期分析中，由于假设预期通货膨胀率保持不变，根据费雪方程，名义利率与真实利率近似同方向一对一变动。\tfbox
+
+  \item 在流动性偏好模型中，当国民收入 $Y$ 下降时，公众日常交易所需的货币量减少，货币需求曲线向左移动；若货币供给不变，均衡利率将下降。\tfbox
+
+  \item 只要减税总金额相同，仅持续一年的临时性减税与预期为永久性的减税在第一年对居民消费和总需求的刺激作用必然完全相同。\tfbox
+
+  \item 平衡预算乘数等于 1 意味着政府在增加 100 亿元政府购买的同时增加 100 亿元定量税收，在不考虑挤出效应时对总需求的净拉动为零。\tfbox
+
+  \item 在短期货币市场中，若当前市场利率高于均衡利率，则存在超额货币供给，公众将多余货币用于购买生息债券，进而压低市场利率直至恢复均衡。\tfbox
+
+  \item 短期菲利普斯曲线实质上是短期总供给曲线的另一种等价表现形式，两者反映了经济中相同的短期价格与产出/就业调整机制。\tfbox
+
+  \item 牺牲率是指在反通货膨胀过程中，为了使通货膨胀率降低 1 个百分点所必须累计损失的年度 GDP 百分点。\tfbox
+
+  \item 如果公众很少相信中央银行降低通货膨胀率的决心，那么央行实施紧缩性货币政策引起的经济衰退反而会有所缓和。\tfbox
+
+  \item 长期菲利普斯曲线所对应的自然失业率 $u_n$ 之所以被称为“自然”，意味着任何政府劳动力市场政策都绝对无法改变自然失业率的水平。\tfbox
+\end{enumerate}
+
+% ============================================================================
+% 二、单选题（每小题 2 分，共计 30 分）
+% ============================================================================
+\newpage
+\sufesect{二、单选题（每小题 2 分，共计 30 分）}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{0.88\linewidth}{|*{8}{L|}}
+  \hline
+  1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+  \hline
+  \rule{0pt}{0.60cm} & & & & & & & \\
+  \hline
+  9 & 10 & 11 & 12 & 13 & 14 & 15 & \\
+  \hline
+  \rule{0pt}{0.60cm} & & & & & & & \\
+  \hline
+\end{tabularx}
+\end{center}
+
+\vspace{0.15em}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=0.45em,topsep=0.2em]
+  \item 某国名义 GDP 由 1000 亿元增至 1210 亿元，同期 GDP 平减指数由 100 上升至 110。按精确公式计算，该国当年的真实 GDP 增长率为（\quad）
+  \hchoices{$10\%$}{$11\%$}{$21\%$}{$9.1\%$}
+
+  \item 某员工 2015 年月薪为 5000 元，2025 年月薪涨至 7500 元。已知 2015 年 CPI 为 100，2025 年 CPI 为 125。按实际购买力衡量，该员工 2025 年的真实工资相比 2015 年（\quad）
+  \hchoices{下降了 $20\%$}{保持不变}{上升了 $20\%$}{上升了 $50\%$}
+
+  \item 在封闭经济的可贷资金市场中，如果政府一方面扩大预算赤字（减少公共储蓄），另一方面推出强有力的企业投资税收抵免（刺激投资需求），那么均衡真实利率与均衡投资量的变动分别为：（\quad）
+  \vchoices
+    {真实利率确定上升，均衡投资量确定上升}
+    {真实利率确定上升，均衡投资量变化不确定}
+    {真实利率变化不确定，均衡投资量确定上升}
+    {真实利率确定下降，均衡投资量变化不确定}
+
+  \item 假设某经济体劳动力总量保持不变，每期就业者失去工作的比例为 $d = 2\%$，失业者找到工作的比例为 $f = 23\%$，则该经济的稳态自然失业率为（\quad）
+  \hchoices{$2\%$}{$8\%$}{$8.7\%$}{$10\%$}
+
+  \item 以下哪一项最能解释中央银行无法\textbf{完全精确}控制经济中货币供给总量的原因？（\quad）
+  \vchoices
+    {中央银行不能在公开市场上自由买卖政府债券}
+    {中央银行无权调整商业银行的法定存款准备金率}
+    {中央银行无法直接控制公众持有现金与存款的比例，也无法强制商业银行放贷的规模}
+    {商业银行不受中央银行的任何金融监管}
+
+  \item 某经济体货币流通速度 $V$ 恒定且真实 GDP 保持不变。若中央银行突然将货币供给量翻倍（增长 $100\%$），根据古典货币数量论，长期中将会出现：（\quad）
+  \vchoices
+    {物价水平翻倍，货币价值减半，真实 GDP 保持不变}
+    {物价水平翻倍，真实 GDP 翻倍，货币价值保持不变}
+    {货币价值翻倍，物价水平减半，真实 GDP 保持不变}
+    {长期真实利率减半，名义利率翻倍}
+
+  \item 某国政府对储蓄者的\textbf{名义利息收入}征收税率为 $25\%$ 的所得税，长期税前真实利率恒为 $4\%$。若费雪效应成立，当长期通货膨胀率从 $0\%$ 永久上升至 $8\%$ 时，储蓄者的税后真实利率将（\quad）
+  \tchoices
+    {保持在 $3\%$ 不变}
+    {从 $3\%$ 上升至 $5\%$}
+    {从 $3\%$ 下降至 $1\%$}
+    {从 $4\%$ 下降至 $0\%$}
+
+  \Needspace{7\baselineskip}\item 假设经济初始处于长期均衡，随后一场特大自然灾害永久性地摧毁了大量厂房与生产设备，且总需求曲线保持不变。根据 AD--AS 模型，长期中物价水平与总产出相较初始状态将：（\quad）
+  \vchoices
+    {物价水平上升，产出永久低于初始自然产出水平}
+    {物价水平上升，产出最终恢复至初始自然产出水平}
+    {物价水平下降，产出永久低于初始自然产出水平}
+    {物价水平与产出均恢复至初始值不变}
+
+  \item 下列哪一事件会同时导致\textbf{总需求曲线 AD 与短期总供给曲线 SRAS 向左移动}？（\quad）
+  \vchoices
+    {家庭担忧经济前景而大幅提高储蓄率、削减消费支出}
+    {国际原油价格大幅上涨推高国内能源成本}
+    {海外高薪就业机会吸引大批本国劳动力移民国外，同时减少了国内劳动供给与消费支出}
+    {中央银行大幅降低法定存款准备金率}
+
+  \item 根据流动性偏好理论，如果节假日前居民集中增加现金持有以备购物（增加了货币需求），而中央银行维持货币供给不变，短期内市场利率与总需求将（\quad）
+  \tchoices
+    {利率下降，总需求增加}
+    {利率下降，总需求减少}
+    {利率上升，总需求增加}
+    {利率上升，总需求减少}
+
+  \item 在下列哪一种情形下，扩张性财政政策（增加政府购买）的挤出效应最小、对总需求的净拉动效果最大？（\quad）
+  \vchoices
+    {企业投资对利率的敏感度极高，且中央银行严格固定货币供给}
+    {企业投资对利率的敏感度极低，且中央银行配合保持市场利率不变}
+    {居民的边际消费倾向接近于零}
+    {经济处于长期充分就业的垂直总供给区间}
+
+  \item 假设短期物价固定且中央银行维持利率不变（无挤出效应），居民边际消费倾向 $MPC = 0.8$。若政府在增加 $500$ 亿元政府购买的同时增加 $500$ 亿元定量税收（维持预算平衡），总需求曲线将（\quad）
+  \tchoices
+    {不发生移动}
+    {向右移动 $2500$ 亿元}
+    {向右移动 $400$ 亿元}
+    {向右移动 $500$ 亿元}
+
+  \item 当短期名义利率触及零利率下限（ZLB）、经济陷入流动性陷阱时，中央银行通过向市场可信承诺“未来相当长时期内维持超低利率”，借以压低长期利率预期并抬高预期通胀 $E\pi$ 的非传统货币政策称为（\quad）
+  \tchoices
+    {公开市场正回购}
+    {前瞻指引（Forward Guidance）}
+    {提高法定准备金率}
+    {紧缩性财政整顿}
+
+  \item 20 世纪 70 年代石油输出国组织（OPEC）大幅提高石油价格，使主要西方国家同时陷入高通货膨胀与高失业（滞胀）。这一冲击在菲利普斯曲线图上表现为：（\quad）
+  \vchoices
+    {经济沿着既定短期菲利普斯曲线向左上方移动}
+    {经济沿着既定短期菲利普斯曲线向右下方移动}
+    {短期菲利普斯曲线整体向左下方移动}
+    {短期菲利普斯曲线整体向右上方移动}
+
+  \item 从长期均衡出发，若政府实施扩张性财政政策刺激总需求（且随后不再逆转政策），在菲利普斯曲线框架下，经济的短期结果与长期结果依次为：（\quad）
+  \vchoices
+    {短期失业率下降、通胀率上升；长期失业率回到自然失业率、通胀率稳定在更高水平}
+    {短期与长期失业率均永久维持在自然失业率之下}
+    {短期失业率上升、通胀率下降；长期通胀率回到初始水平}
+    {短期与长期的通胀率与失业率均不发生变化}
+\end{enumerate}
+
+% ============================================================================
+% 三、计算题（共 20 分）
+% ============================================================================
+\newpage
+\sufesect{三、计算题（共 20 分，计算结果以分数或两位小数表示均可）}
+
+\bigq{1.（本题 8 分）}考虑以下方程式描述的三部门封闭经济（单位：亿元；短期内物价水平固定，利率 $r$ 以百分点计，例如 $r = 5$ 表示 $5\%$）：
+\[
+Y = C + I + G,\qquad C = 150 + 0.75(Y - T),\qquad I = 600 - 60r,\qquad G = 200,\qquad T = 200
+\]
+已知该经济体的充分就业（自然）产出水平为 $Y_n = 2600$ 亿元。请回答：
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=0.35em,topsep=0.3em]
+  \item 指出该经济体的边际消费倾向 $MPC$，并计算不考虑挤出效应时的政府购买乘数 $k_G$。（2 分）
+  \item 假设中央银行调整货币供给以保持市场利率为 $5\%$（即 $r = 5$），求解当前短期均衡产出 $Y$；与充分就业产出水平相比，它是更高还是更低？缺口为多少？（2 分）
+  \item 假设货币政策保持利率 $r = 5$ 不变，为了恢复充分就业，政府购买 $G$ 应当向什么方向变动？变动多少亿元？（2 分）
+  \item 假设财政政策保持初始状态不变（$G = 200,\; T = 200$），为了恢复充分就业，中央银行应当将利率 $r$ 调整至多少？（2 分）
+\end{enumerate}
+\vfill
+
+\newpage
+\bigq{2.（本题 12 分）}考虑如下某经济体商业银行体系的初始合并资产负债表（单位：亿元，假设初始状态下公众不持有现金，一般性债务不计入货币总量）：
+
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{0.94\linewidth}{|>{\centering\arraybackslash}p{2.9cm}|>{\centering\arraybackslash}p{1.8cm}|Y|>{\centering\arraybackslash}p{1.8cm}|}
+  \hline
+  \multicolumn{2}{|c|}{资产} & \multicolumn{2}{c|}{负债和所有者权益} \\
+  \hline
+  存款准备金 & 200 & 活期存款 & 800 \\
+  \hline
+  商业贷款 & 700 & 一般性债务 & 120 \\
+  \hline
+  有价证券 & 100 & 资本（所有者权益） & 80 \\
+  \hline
+\end{tabularx}
+\end{center}
+
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=0.35em,topsep=0.3em]
+  \item 计算该商业银行体系当前的实际存款准备金率 $rr$ 与当前总货币供给 $M$。（2 分）
+  \item 若中央银行规定的法定存款准备金率为 $20\%$，计算该银行体系当前的法定准备金与超额准备金各为多少亿元。（2 分）
+  \item 若银行体系决定将全部超额准备金贷出、直至整个银行体系实际准备金率恰好等于 $20\%$（公众仍不持有现金、基础货币总量不变），求此时的简单货币乘数、最终总货币供给以及相比初始新增的货币量。（2 分）
+  \item 计算该银行的初始杠杆率；若商业贷款发生 $10\%$ 的坏账损失（其他资产与全部负债不变），计算新的总资产与所有者权益，判断银行是否资不抵债。（2 分）
+  \item 若商业贷款坏账损失扩大至 $15\%$（其他项目不变），计算新账面所有者权益以及相对初始资本的变化百分比；并指出在初始杠杆率下，银行总资产下跌超过百分之几即会耗尽全部初始资本？（2 分）
+  \item 若央行提高准备金利率（IOER）促使银行将实际准备金率维持在 $rr = 25\%$，同时市场担忧促使公众将现金--存款比率提高至 $cr = 0.25$，计算此时的完整货币乘数 $m = \dfrac{1+cr}{rr+cr}$，并简述为何它显著小于问题（3）中的简单货币乘数。（2 分）
+\end{enumerate}
+\textbf{\sffamily 注：第（4）、（5）、（6）问中的假设情景互相独立，均从初始资产负债表出发。}
+\vfill
+
+% ============================================================================
+% 四、作图分析题（共 30 分）
+% ============================================================================
+\newpage
+\sufesect{四、作图分析题（共 30 分）}
+
+\bigq{1.（本题 8 分）}假设新型信用卡与无现金数字支付方式在全国迅速普及，使家庭和企业日常消费结算不再需要持有大量现金与活期存款，从而显著减少了货币需求。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=0.35em,topsep=0.3em]
+  \item 如果中央银行没有改变货币供给，根据流动性偏好理论，市场利率会发生怎样的变化？总需求会发生怎样的变动？请作货币市场图说明。（4 分）
+  \item 假设经济原本处于充分就业状态，如果中央银行希望稳定总需求、防止经济过热，它应当如何改变货币供给？（请在（1）所画图中标出调整过程。）（2 分）
+  \item 如果中央银行希望通过公开市场操作来完成（2）中的货币供给调整，具体应当买入还是卖出政府债券？简述传导路径。（2 分）
+\end{enumerate}
+\vfill
+
+\newpage
+\bigq{2.（本题 10 分）}假设经济初始处于长期均衡状态（记为 $A$ 点）。某日，政府任命了一位新的中央银行行长，该行长素以“通货膨胀不是经济的主要问题、应不惜一切代价追求高增长”的观点而闻名。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=0.35em,topsep=0.3em]
+  \item 用 AD--AS 图形画出经济初始的长期均衡状态（务必标出 AD、SRAS、LRAS 与 $A$ 点）；并解释这一任命新闻如何影响公众的预期物价水平 $EP$ 以及工人和企业在协商新劳动合同时确定的名义工资。（3 分）
+  \item 名义工资的上述变动会如何影响企业在任意既定物价水平下的生产盈利性与短期总供给曲线？假定总需求曲线暂未变动，在（1）图中标出新的短期均衡点 $B$，说明短期内物价水平、总产出和失业率分别发生怎样的变化。（4 分）
+  \item 如果这位新行长为了兑现保增长承诺、随后强行实施扩张性货币政策试图将产出拉回自然产出水平 $Y_n$，请在图中标出新的均衡点 $C$，并结合结果评价对这位行长的任命及其后续政策为何会带来严重的不良后果。（3 分）
+\end{enumerate}
+\vfill
+
+\newpage
+\bigq{3.（本题 12 分）}假设某经济体初始处于高通货膨胀的长期均衡状态（记为 $A$ 点）：自然失业率 $u_n = 5\%$，初始实际通货膨胀率与预期通货膨胀率均为 $10\%$。中央银行决心实施紧缩性货币政策，将通货膨胀率永久降低至 $4\%$。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=0.35em,topsep=0.3em]
+  \item 画出该经济的长期菲利普斯曲线（LRPC）和初始短期菲利普斯曲线（$SRPC_1$），标出初始均衡点 $A$。（2 分）
+  \item 在\textbf{适应性预期}下，用图形说明央行实施紧缩性货币政策后的短期均衡点 $B$ 以及公众预期逐步修正后到达的新长期均衡点 $C$；解释从 $A \to B \to C$ 过程中失业率、实际通胀率与预期通胀率的演变机理，并解释什么是“牺牲率”。（5 分）
+  \item 假设经济学家甲相信公众按\textbf{理性预期}迅速根据可信的新政策调整通胀预期，而经济学家乙认为公众预期调整极为缓慢。请在图中用虚线标出央行可信承诺下理性预期对应的反通胀路径，并说明哪位经济学家更可能支持迅速实施紧缩反通胀政策？此外，若在反通胀期间政府意外颁布大幅提高最低工资的法规（使自然失业率升至 $6\%$），LRPC 与 SRPC 将发生怎样的移动？（5 分）
+\end{enumerate}
+\vfill
+
+\end{document}

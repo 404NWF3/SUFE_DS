@@ -1,0 +1,3249 @@
+% !TEX program = xelatex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[UTF8,fontset=fandol,scheme=plain,heading=false]{ctex}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]
+\usepackage{amsmath,amssymb}
+\usepackage[hmargin=0.9in,top=0.78in,bottom=0.86in]{geometry}
+\usepackage{float,caption,enumitem,booktabs,tabularx,array,graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[hidelinks,bookmarksnumbered,pdftitle={货币银行学完整考点讲义（全7讲）}]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.32em plus 0.1em minus 0.08em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.10}
+\allowdisplaybreaks
+\raggedbottom
+\setlist{itemsep=0.16em,topsep=0.2em,parsep=0pt}
+\setlist[enumerate,1]{label=\arabic*),leftmargin=3em}
+\setlist[itemize,1]{leftmargin=3em}
+\captionsetup{labelsep=colon,font=normalsize}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-1em plus -.2em minus -.2em}{.35em}{\normalfont\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-.75em plus -.2em minus -.15em}{.2em}{\normalfont\large\bfseries}}
+\makeatother
+\usepackage[section]{placeins}
+% 无编号小节仍保留 PDF 书签，标题只需维护一次。
+\NewCommandCopy{\originalsubsection}{\subsection}
+\RenewDocumentCommand{\subsection}{s m}{%
+  \IfBooleanTF{#1}{\originalsubsection*{#2}\addcontentsline{toc}{subsection}{#2}}%
+                 {\originalsubsection{#2}}}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\captionsetup{skip=5pt}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.72}
+\renewcommand{\textfraction}{.12}
+\pdfstringdefDisableCommands{\def\enspace{ }}
+\newcounter{lec}
+\renewcommand{\theHsection}{\arabic{lec}.\arabic{section}}
+\renewcommand{\theHequation}{\arabic{lec}.\arabic{equation}}
+\renewcommand{\theHfigure}{\arabic{lec}.\arabic{figure}}
+\renewcommand{\theHtable}{\arabic{lec}.\arabic{table}}
+
+% #1 讲次，#2 标题，#3 内容概要，#4 课本与课件
+\newcommand{\lecture}[4]{%
+  \par\FloatBarrier\Needspace{14\baselineskip}%
+  \stepcounter{lec}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{figure}{0}\setcounter{table}{0}%
+  \pdfbookmark[0]{#1\ #2}{lec\arabic{lec}}%
+  \addvspace{1em}%
+  {\centering\Large\bfseries #1\quad #2\par}
+  \nobreak\smallskip
+  \textbf{内容概要：}#3\par
+  \textbf{课本与课件：}#4\par\smallskip}
+
+\newcommand{\ex}[1]{\par\medskip\textbf{例（#1）}\quad}
+\newcommand{\sol}{\par 解：}
+
+\begin{document}
+
+% 开篇总览与全书逻辑地图（简洁无花哨封面，直接进入学习）
+% \begin{center}
+%   {\LARGE 货币银行学完整考点讲义\par}
+%   \vspace{0.4em}
+%   {\normalsize 米什金《货币金融学》第 14、15、19—23 章\quad|\quad 覆盖全部 7 讲课件（288 页）\par}
+% \end{center}
+% \vspace{1.0em}
+
+% 本讲义逐页依据课程全部 7 讲 PPT（\texttt{Lesson1.第14章.pdf} 至 \texttt{Lesson7.第23章.pdf}）整理，覆盖所有定义、公式推导、图形分析、现实案例与随堂/课后思考题，并附全书公式总表与 10 大考场高频陷阱。全书七章的逻辑联系见图 1。
+
+
+% \begin{figure}[!htbp]
+% \centering
+% \caption{全书七章知识逻辑地图}
+% \begin{adjustbox}{max width=\linewidth}
+% \begin{tikzpicture}[
+%     font=\small,
+%     box/.style={rectangle, draw, line width=0.6pt, align=center, inner sep=4.5pt, minimum height=10.5mm},
+%     arr/.style={-{Stealth[length=2.2mm]}, line width=0.65pt},
+%     lbl/.style={font=\footnotesize}
+% ]
+% \node[box, text width=35mm] (ch14) {\textbf{第 14 章 货币供给过程}\\{\footnotesize $M = m \times MB$，多倍存款创造}};
+% \node[box, text width=37mm, right=8mm of ch14] (ch15) {\textbf{第 15 章 货币政策工具}\\{\footnotesize 准备金市场 $\to i_{ff}$，走廊 $[i_{er}, i_d]$}};
+
+% \node[box, text width=35mm, below=7mm of ch14] (ch19) {\textbf{第 19 章 货币需求}\\{\footnotesize $MV=PY$，流动性偏好 $f(i,Y)$}};
+% \node[box, text width=37mm, right=8mm of ch19] (lm) {\textbf{第 20 章 LM 曲线}\\{\footnotesize 货币市场均衡 $M/P = f(i,Y)$}};
+
+% \node[box, text width=35mm, below=7mm of ch19] (is) {\textbf{第 20 章 IS 曲线}\\{\footnotesize 产品市场均衡 $Y = C+I+G+NX$}};
+% \node[box, text width=37mm, right=8mm of is] (islm) {\textbf{第 20--21 章 IS-LM 框架}\\{\footnotesize 政策有效性、挤出效应、长期中性}};
+
+% \node[box, text width=37mm, right=12mm of lm, yshift=-5mm] (ch22) {\textbf{第 22 章 AD-AS 模型}\\{\footnotesize 推导 AD、SRAS/LRAS、历史案例}};
+% \node[box, text width=37mm, below=8mm of ch22] (ch23) {\textbf{第 23 章 货币政策理论}\\{\footnotesize 神作之合、滞胀两难、时滞、ZLB}};
+
+% \draw[arr] (ch14) -- (ch15);
+% \draw[arr] (ch15) -- (lm);
+% \draw[arr] (ch19) -- (lm);
+% \draw[arr] (lm) -- (islm);
+% \draw[arr] (is) -- (islm);
+% \draw[arr] (islm.east) -- ++(5mm,0) |- node[pos=0.25, right, font=\scriptsize, align=left] {放松价格固定\\$P$ 变 $\to$ LM 移} (ch22.west);
+% \draw[arr] (ch22) -- (ch23);
+
+% \begin{scope}[on background layer]
+%     \node[draw, dashed, line width=0.45pt, inner sep=4pt, fit=(ch14)(ch15),
+%           label={[font=\footnotesize]above:货币供给侧（央行与银行体系）}] {};
+% \end{scope}
+% \end{tikzpicture}
+% \end{adjustbox}
+% \end{figure}
+
+
+% \begin{table}[H]
+% \centering
+% \caption{全书七讲结构与核心考点导览}
+% {\small\renewcommand{\arraystretch}{1.22}
+% \begin{tabularx}{\linewidth}{@{} l >{\hsize=1.05\hsize\raggedright\arraybackslash}X >{\hsize=0.95\hsize\raggedright\arraybackslash}X @{}}
+% \toprule
+% \textbf{讲次与章节} & \textbf{核心问题} & \textbf{核心公式 / 分析工具} \\
+% \midrule
+% 第一讲 · 第 14 章 & 央行、银行、公众怎样共同决定货币量？ & $MB=C+R$，$m=\dfrac{1+c}{rr+e+c}$ \\
+% 第二讲 · 第 15 章 & 央行怎样把联邦基金利率控制在目标附近？ & 准备金市场供求图、利率走廊 $[i_{er},i_d]$ \\
+% 第三讲 · 第 19 章 & 人们为什么持有货币？利率是否影响货币需求？ & $MV=PY$，流动性偏好 $M^d/P=f(i,Y)$ \\
+% 第四讲 · 第 20 章 & 产品市场与货币市场怎样同时决定 $Y$ 和 $i$？ & 凯恩斯交叉、乘数 $\dfrac{1}{1-mpc}$ \\
+% 第五讲 · 第 21 章 & 财政政策与货币政策哪个更有效？ & 挤出效应、IS/LM 斜率、长期中性 \\
+% 第六讲 · 第 22 章 & 产出和物价怎样同时决定？冲击如何传导？ & AD-AS、自我修正机制、四大历史案例 \\
+% 第七讲 · 第 23 章 & 面对冲击该“作为”还是“不作为”？通胀如何演变？ & 神作之合、滞胀两难、时滞、卢卡斯批判、ZLB \\
+% 附录 & 全书核心公式、结论与考场易错点速查 & 七章公式总表（A--F）与 10 大防坑要点 \\
+% \bottomrule
+% \end{tabularx}}
+% \end{table}
+
+% \clearpage
+
+\lecture{第14章}{货币供给过程}{货币供给参与者与央行职能，美联储资产负债表与基础货币 $MB=C+R=MB_n+BR$，公开市场操作与贴现贷款，多倍存款创造与简单存款乘数，完整货币乘数 $m=\frac{1+c}{rr+e+c}$，QE 与降准，中国信贷管理体制四阶段}{米什金《货币金融学》第 14 章；课程课件 \texttt{Lesson1.第14章.pdf}（73 页）}
+\textbf{本章主线}：央行能直接控制的是\textbf{基础货币} $MB$，社会上的\textbf{货币供给} $M$ 是基础货币经银行体系“放大”后的结果：$M = m \times MB$。本章先讲 $MB$ 如何被央行操作改变，再讲银行如何把准备金放大成存款（多倍存款创造），最后得到完整的货币乘数 $m$，并补充中国信贷管理体制的演变。
+
+
+\par\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 基础货币的定义：$MB = C + R$，及其来源 $MB = MB_n + BR$
+  \item 公开市场购买/出售、存款转换为通货、贴现贷款对 $C$、$R$、$MB$ 的影响（T 账户）
+  \item 多倍存款创造的过程与\textbf{简单存款乘数} $\Delta D = \frac{1}{rr}\Delta R$（两种推导）
+  \item \textbf{货币乘数} $m=\dfrac{1+c}{rr+e+c}$ 的推导与计算；货币供给的五个决定因素
+  \item 降准释放流动性的计算；中国信贷管理体制四阶段的特点
+\end{itemize}
+
+\section{货币供给过程中的参与者与中央银行}
+\subsection*{1 三个参与者}
+货币供给过程有三个参与者：\textbf{中央银行}（发行通货、管理准备金、实施货币政策）、\textbf{银行}（存款机构：吸收存款、发放贷款）、\textbf{非银行公众}（个人和企业，以现金或存款形式持有货币，也是借款人）。三者的行为共同决定货币供给。
+
+\begin{figure}[!htbp]
+\centering
+\caption{货币供给过程中的三个参与者}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig08.pdf}}
+\end{figure}
+\subsection*{2 世界主要中央银行}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.11\hsize\raggedright\arraybackslash}X>{\hsize=0.88\hsize\raggedright\arraybackslash}X>{\hsize=1.02\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{亚洲} & \textbf{欧洲} & \textbf{美洲} \\
+\midrule
+中国人民银行、香港金融管理局、韩国银行、日本银行 & 欧洲中央银行、英格兰银行、瑞士中央银行 & 美国联邦储备委员会（美联储）、加拿大中央银行 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\subsection*{3 什么是中央银行？}
+
+\par\medskip\textbf{定义：}\textbf{中央银行}：专门制定和实施货币政策、统一管理金融活动并代表政府协调对外金融关系的金融管理机构。
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{职能} & \textbf{含义} \\
+\midrule
+\textbf{发行的银行} & 垄断货币发行权，保证货币流通正常运行，维护币值稳定 \\
+\textbf{银行的银行} & 保管商业银行的存款准备金，充当“最后贷款人” \\
+\textbf{国家的银行} & 实施金融监督管理，代表政府参与国际金融事务，为政府提供融资、经理国库收支 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\subsection*{4 中央银行的目标}
+一般而言，央行的目标包括六项：\textbf{物价稳定、高就业、经济增长、金融市场稳定、利率稳定、外汇市场稳定}。
+
+我国货币政策目标的演变：
+
+\begin{itemize}
+  \item \textbf{1986 年}：国务院确定中央银行、专业银行和其他金融机构都要以“\textbf{发展经济、稳定货币、提高社会经济效益}”为目标（多重目标）。
+  \item \textbf{1995 年 3 月}：《中华人民共和国中国人民银行法》确定货币政策最终目标是“\textbf{保持货币币值的稳定，并以此促进经济增长}”。
+\end{itemize}
+\subsection*{5 货币政策为什么重要？}
+\begin{itemize}
+  \item \textbf{工具}：公开市场操作、存款准备金率、贴现率/利率政策等。
+  \item \textbf{何时宽松}：经济下行、失业上升、通货紧缩或通胀过低。
+  \item \textbf{为什么能影响经济}（传导链）：
+\end{itemize}
+\begin{center}
+货币供给与利率 $\rightarrow$ 投资、消费 $\rightarrow$ 总需求 $\rightarrow$ 产出、就业和价格水平
+\end{center}
+
+\textbf{美联储如何调控货币供给？} 2008 年 11 月 25 日，美联储启动量化宽松（QE），通过购买巨额国债与抵押贷款支持证券（MBS）向市场注入流动性，挽救当时急剧恶化的金融体系：QE1（2008–2010）、QE2（2010–2011）、QE3（2012–2014，进入常态化扩表）。QE 的机制：央行购买国债/MBS $\rightarrow$ 资金注入市场 $\rightarrow$ 借款给企业、消费者 $\rightarrow$ 刺激经济增长。从下图可以看到，2008 年后美国基础货币出现了“台阶式”跃升。
+
+\begin{figure}[!htbp]
+\centering
+\caption{美国（经调整）基础货币，1985–2019 年（单位：十亿美元）课件第 12 页，数据来源：FRED}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/mb-fig01.jpg}}
+\end{figure}
+2020 年新冠疫情冲击下，美联储的主要措施：
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{日期} & \textbf{举措} \\
+\midrule
+3 月 3 日 & 紧急降息至 1.00\%–1.25\% \\
+3 月 15 日 & 再次降息至 0.00\%–0.25\%；宣布 7000 亿美元 QE（购买 5000 亿美元国债和 2000 亿美元 MBS） \\
+3 月 16 日 & 将一级信贷利率下调 150 个基点至 0.25\% \\
+3 月 23 日 & 推出“无限量 QE”；设立多个贷款与购买工具（PMCCF、SMCCF、TALF 等） \\
+3 月 26 日 & 将存款准备金率下调至零 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\textbf{中国人民银行如何调控货币供给？} 常用工具是\textbf{降准}（下调存款准备金率）和\textbf{逆回购}。例如课件第 15 页给出的 2025 年 5 月 7 日人民银行公告：(1) 自 2025 年 5 月 15 日起下调金融机构存款准备金率 \textbf{0.5 个百分点}（不含已执行 5\% 准备金率的机构），并下调汽车金融公司与金融租赁公司存款准备金率 5 个百分点；(2) 自 2025 年 5 月 8 日起，公开市场 \textbf{7 天期逆回购操作利率由 1.50\% 下调至 1.40\%}。
+
+
+\par\medskip\textbf{逆回购（Reverse Repo）：}央行在公开市场上\textbf{买入}银行的债券/票据，同时约定 7 天（或其他期限）后再\textbf{卖回}给银行。逆回购期间央行向银行体系投放流动性，到期时收回——是一种短期、可逆的“放水”。（注意：与中国“央行买入叫逆回购”相反，美联储的“回购 Repo”才是向市场投放流动性，考试遇中国情景记牢“中国逆回购 = 央行放钱”！）
+
+\textbf{QE 与降准有何不同？}
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.89\hsize\raggedright\arraybackslash}X>{\hsize=1.11\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{} & \textbf{量化宽松（QE）} & \textbf{降准} \\
+\midrule
+作用对象 & 直接扩大央行资产负债表，增加\textbf{基础货币} $MB$ & 不改变 $MB$ 总量，释放法定准备金，提高\textbf{货币乘数} $m$ \\
+形象说法 & “央行直接放水” & “松绑银行贷款” \\
+影响范围 & 美元是国际货币，容易造成\textbf{全球流动性泛滥} & 更多是\textbf{国内信贷环境}的调整 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\par\medskip\textbf{为什么？：}用本章最后的公式 $M = m\times MB$ 来看：QE 改变的是 $MB$（央行资产负债表规模），降准改变的是 $m$（银行体系的放大能力）。QE 买入的是长期国债、MBS，还直接压低长期利率；而美元作为国际储备和结算货币，美联储扩表释放的美元会通过资本流动外溢到全球。降准只是允许银行把原本冻结在央行的法定准备金拿出来放贷，最终能否扩张信贷还取决于银行意愿和贷款需求。
+
+\section{美联储的资产负债表}
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.60\linewidth}
+\centering\small
+\textbf{联邦储备体系（简化）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券（国债） & 流通中的通货（纸币） \\
+向金融机构发放的贷款（贴现贷款） & 准备金（法定 + 超额） \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+\begin{itemize}
+  \item \textbf{证券（国债）}：国债是\textbf{政府端}的负债、\textbf{央行端}的资产。央行买卖证券就是公开市场操作。
+  \item \textbf{贴现贷款}：央行向银行发放的贷款，是央行的资产。
+  \item \textbf{流通中的通货}：从金本位到信用本位，纸币不再兑换黄金，它是\textbf{央行的承诺}，记为央行负债。
+  \item \textbf{准备金}：银行在央行的存款加上银行库存现金，包括法定准备金和超额准备金。准备金是央行的负债、银行的资产——体现了“\textbf{央行是银行的银行}”。
+\end{itemize}
+\section{控制基础货币}
+\subsection*{1 什么是基础货币？}
+
+\par\medskip\textbf{基础货币：}\textbf{基础货币}（高能货币）= 流通中的通货 + 准备金：
+
+\[
+MB = C + R
+\]
+$C$ 在公众手里（现金），$R$ 在银行手里（准备金）。二者可以\textbf{相互转换}：公众提现，$R$ 变成 $C$；公众存入现金，$C$ 变成 $R$。
+
+\begin{figure}[!htbp]
+\centering
+\caption{基础货币的来源与去向}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig09.pdf}}
+\end{figure}
+央行控制基础货币的主要手段是\textbf{公开市场操作}（公开市场购买、公开市场出售）。公开市场操作的交易对象：\textbf{银行（大多数）} 和 \textbf{非银行公众}。
+
+\subsection*{2 公开市场购买：向银行购买}
+假定美联储从银行购买 100 美元债券，并支付 100 美元支票。
+
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.47\linewidth}
+\centering\small
+\textbf{银行体系}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券 $-$100 美元 &  \\
+准备金 +100 美元 &  \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\centering\small
+\textbf{联邦储备体系}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券 +100 美元 & 准备金 +100 美元 \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+\textbf{结果}：$R+100$，$C$ 不变 $\rightarrow$ \textbf{基础货币 +100 美元}。
+
+\subsection*{3 公开市场购买：向非银行公众购买，所得存入银行}
+投资者卖出债券、获得美联储支票后存入银行，换取支票存款。
+
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{非银行公众}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券 $-$100 美元 &  \\
+支票存款 +100 美元 &  \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{银行体系}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+准备金 +100 美元 & 支票存款 +100 美元 \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{联邦储备体系}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券 +100 美元 & 准备金 +100 美元 \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+\textbf{结果}：$R+100$ $\rightarrow$ \textbf{基础货币 +100 美元}（与向银行购买相同）。
+
+\subsection*{4 公开市场购买：向非银行公众购买，所得持有现金}
+投资者把支票兑成现金，\textbf{未存入}银行。
+
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.47\linewidth}
+\centering\small
+\textbf{非银行公众}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券 $-$100 美元 &  \\
+现金 +100 美元 &  \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\centering\small
+\textbf{联邦储备体系}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券 +100 美元 & 流通中的现金 +100 美元 \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+\textbf{结果}：$R$ 不变，$C+100$ $\rightarrow$ \textbf{基础货币 +100 美元}。
+
+
+\par\medskip\textbf{结论（需掌握）：}
+\begin{itemize}
+  \item 无论债券出售方以存款还是现金形式持有所得，公开市场购买对\textbf{基础货币}的影响都相同：\textbf{基础货币的增加 = 公开市场购买的金额}。
+  \item 但对\textbf{准备金}的影响取决于持有形式：以\textbf{现金}持有 $\rightarrow$ 准备金不变；以\textbf{存款}持有 $\rightarrow$ 准备金增加的金额等于购买规模。
+  \item 因此央行对 $MB$ 的控制比对 $R$ 的控制更精确。
+\end{itemize}
+
+\subsection*{5 公开市场出售}
+美联储向非银行公众卖出 100 美元国债，购买人用现金支付：
+
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.47\linewidth}
+\centering\small
+\textbf{非银行公众}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券 +100 美元 &  \\
+现金 $-$100 美元 &  \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\centering\small
+\textbf{联邦储备体系}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券 $-$100 美元 & 流通中的现金 $-$100 美元 \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+\textbf{结果}：$R$ 不变，$C-100$ $\rightarrow$ \textbf{基础货币 $-$100 美元}。
+
+\subsection*{6 存款转换为通货}
+公众从支票存款中提取 100 美元现金购物：
+
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{非银行公众}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+支票存款 $-$100 美元 &  \\
+现金 +100 美元 &  \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{银行体系}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+准备金 $-$100 美元 & 支票存款 $-$100 美元 \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{联邦储备体系}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+ & 流通中的现金 +100 美元 \\
+ & 准备金 $-$100 美元 \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+\textbf{结果}：$R-100$，$C+100$ $\rightarrow$ \textbf{基础货币不变}。这说明公众的现金持有决策会改变 $MB$ 的\textbf{构成}（$C$ 与 $R$ 的比例），但不改变 $MB$ 的\textbf{总量}；而准备金是会被公众行为影响的，这正是央行更倾向于控制 $MB$ 的原因。
+
+\subsection*{7 贴现贷款}
+美联储向银行发放 100 美元贴现贷款，以及银行归还贷款：
+
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{银行体系（发放）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+准备金 +100 美元 & 贴现贷款（向美联储借款） +100 美元 \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{联邦储备体系（发放）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+贴现贷款 +100 美元 & 准备金 +100 美元 \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{银行体系（归还）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+准备金 $-$100 美元 & 贴现贷款（向美联储借款） $-$100 美元 \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{联邦储备体系（归还）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+贴现贷款 $-$100 美元 & 准备金 $-$100 美元 \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+\textbf{结论}：基础货币的变动与银行向美联储借款的变动\textbf{一一对应}。
+
+\subsection*{8 概述：央行能完全控制基础货币吗？}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+\textbf{交易} & \textbf{$\Delta C$} & \textbf{$\Delta R$} & \textbf{$\Delta MB$} \\
+\midrule
+向银行公开市场购买 100 & 0 & +100 & +100 \\
+向公众购买，所得存入银行 & 0 & +100 & +100 \\
+向公众购买，所得持有现金 & +100 & 0 & +100 \\
+向公众公开市场出售（现金支付） & $-$100 & 0 & $-$100 \\
+存款转换为通货 & +100 & $-$100 & \textbf{0} \\
+发放贴现贷款 100 & 0 & +100 & +100 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\[
+MB_n = MB - BR \qquad\Longleftrightarrow\qquad MB_n + BR = MB = C + R
+\]
+\begin{itemize}
+  \item $MB_n$：\textbf{非借入基础货币}，由公开市场操作主动创造，央行\textbf{完全控制}；
+  \item $BR$：\textbf{借入准备金}，是商业银行自发的临时融资行为，央行\textbf{无法完全控制}，只能通过\textbf{调整贴现率}间接影响。
+\end{itemize}
+
+\textbf{为什么要区分借入与非借入？} 因为央行并不能完全控制基础货币：$MB$ 的一部分（$BR$）取决于银行是否、以及借多少贴现贷款。把 $MB$ 拆开，就把“央行说了算的部分”和“银行说了算的部分”分开了。等式左边是基础货币的\textbf{来源}（$MB_n$ + $BR$），右边是基础货币的\textbf{去向}（要么在公众手里变成现金 $C$，要么在银行手里变成准备金 $R$）。
+
+\section{多倍存款创造：简化模型}
+\subsection*{1 问题的提出}
+既然央行能控制基础货币，为什么社会上的货币供给量（M1、M2）远远大于央行直接投放的基础货币？答案是：\textbf{当美联储向银行体系供给 1 美元新增准备金时，存款会增加这个金额的数倍}——这就是\textbf{多倍存款创造}。
+
+\subsection*{2 两个假设}
+\begin{enumerate}
+  \item 所有银行都\textbf{不持有超额准备金}（除法定准备金外，银行不多留钱，能贷出去的额度正好等于新增超额准备金）；
+  \item 银行发放的贷款不能超过它原有的超额准备金。
+\end{enumerate}
+另外隐含假设：借款人和收款人都把钱以存款形式留在银行体系（\textbf{没有现金漏损}）。
+
+\subsection*{3 存款创造的过程（法定准备金率 \texorpdfstring{$rr = 10\%$}{rr = 10\%}）}
+\textbf{第一步}：美联储从第一国民银行买入 100 美元国债。第一国民银行准备金 +100，这 100 全是\textbf{超额准备金}（存款没变，法定准备金不变）。
+
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{第一国民银行（(1)）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券 $-$100 美元 &  \\
+准备金 +100 美元 &  \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{第一国民银行（(2)放贷）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券 $-$100 美元 & 支票存款 +100 美元 \\
+准备金 +100 美元 &  \\
+贷款 +100 美元 &  \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{第一国民银行（(3)支票被兑付）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券 $-$100 美元 &  \\
+贷款 +100 美元 &  \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+第一国民银行把 100 美元超额准备金全部贷出，在借款人账户上记入 100 美元存款——\textbf{此时货币就被创造出来了}。借款人签发支票完成购买，资金流入其他银行（A 银行），第一国民银行的准备金又回到原状、只剩下贷款。
+
+\textbf{第二步}：A 银行收到 100 美元存款，准备金 +100，其中法定准备金 10、超额准备金 90；A 银行把 90 贷出，这 90 又存入 B 银行……
+
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{A 银行（收到存款）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+准备金 +100 美元 & 支票存款 +100 美元 \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{A 银行（放贷后）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+准备金（法定） +10 美元 & 支票存款 +100 美元 \\
+贷款 +90 美元 &  \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\centering\small
+\textbf{B 银行（放贷后）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+准备金（法定） +9 美元 & 支票存款 +90 美元 \\
+贷款 +81 美元 &  \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+\begin{table}[H]
+\centering
+\caption{存款创造（法定准备金率 10\%，准备金增加 100 美元）}
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.77\hsize\raggedright\arraybackslash}X>{\hsize=1.03\hsize\raggedright\arraybackslash}X>{\hsize=1.03\hsize\raggedright\arraybackslash}X>{\hsize=1.16\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{银行} & \textbf{存款增加（美元）} & \textbf{贷款增加（美元）} & \textbf{准备金增加（美元）} \\
+\midrule
+第一国民银行 & 0.00 & 100.00 & 0.00 \\
+A 银行 & 100.00 & 90.00 & 10.00 \\
+B 银行 & 90.00 & 81.00 & 9.00 \\
+C 银行 & 81.00 & 72.90 & 8.10 \\
+D 银行 & 72.90 & 65.61 & 7.29 \\
+E 银行 & 65.61 & 59.05 & 6.56 \\
+F 银行 & 59.05 & 53.14 & 5.91 \\
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ \\
+\textbf{所有银行总计} & \textbf{1000.00} & \textbf{1000.00} & \textbf{100.00} \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\begin{figure}[!htbp]
+\centering
+\caption{每一轮新增存款按 0.9 的比例递减，累计为 1000 美元}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig10.pdf}}
+\end{figure}
+\[
+1000 = 10 \times 100 = \frac{1}{10\%}\times 100
+\]
+注意：最后 100 美元新增准备金全部变成了\textbf{法定准备金}（$1000\times10\%=100$），超额准备金被“用完”，创造过程才停止。
+
+
+\par\medskip\textbf{单家银行与银行体系的区别。}在简化模型中，借款人向其他银行的客户付款后，贷款银行的准备金随清算转入收款银行，银行体系的准备金总额保持不变。若公众不持有通货、银行不保留超额准备金，且法定准备金率为 $10\%$，新增的 100 美元准备金最终可支持 $100/10\%=1000$ 美元的新增存款。
+
+\subsection*{4 简单存款乘数}
+
+\par\medskip\textbf{简单存款乘数：}由银行体系准备金增加所引起的存款多倍增加的倍数，称为\textbf{简单存款乘数}：
+
+\[
+\Delta D = \frac{1}{rr}\times \Delta R
+\]
+$\Delta D$：银行体系支票存款总额的变动；$rr$：法定准备金率（本例 0.10）；$\Delta R$：银行体系准备金的变动（本例 100 美元）。\textbf{需掌握如何利用该公式计算存款的变动。}
+
+\textbf{推导法一：等比数列求和（（$\ast$））}
+
+\[
+\Delta D = \Delta R + (1-rr)\Delta R + (1-rr)^2\Delta R + \cdots = \Delta R\cdot\frac{1}{1-(1-rr)} = \frac{1}{rr}\Delta R
+\]
+（等比数列求和公式 $S_n = \dfrac{a_1(1-q^n)}{1-q}$，$|q|<1$ 且 $n\to\infty$ 时 $S=\dfrac{a_1}{1-q}$，这里 $q = 1-rr$。）
+
+\textbf{推导法二：准备金约束}
+
+不持有超额准备金时，全部准备金都是法定准备金：
+
+\[
+RR = R,\quad RR = rr\times D \;\Longrightarrow\; rr\times D = R \;\Longrightarrow\; D = \frac{1}{rr}\times R \;\Longrightarrow\; \Delta D = \frac{1}{rr}\times\Delta R
+\]
+从整个银行体系看，新增 100 美元准备金最终能支撑的存款是 $100/0.1 = 1000$ 美元，此时银行体系的资产负债表为：准备金 +100、贷款 +1000（资产，扣除证券 $-$100），支票存款 +1000（负债）。
+
+
+\ex{例题} 法定准备金率 $rr = 20\%$，美联储公开市场购买使银行体系准备金增加 50 亿美元。按简化模型，支票存款增加多少？
+
+
+\sol $\Delta D = \dfrac{1}{0.2}\times 50 = 250$ 亿美元。
+
+\subsection*{5 对简化模型的批判}
+简化模型忽略了两类行为：
+
+\begin{enumerate}
+  \item \textbf{储户对现金持有量的决定}：只有存款才会引发多倍存款扩张。如果借款人把一部分贷款以现金形式持有（现金漏损），这部分就退出了存款创造过程。
+  \item \textbf{银行对超额准备金的政策}：银行不会把全部超额准备金都用于放贷。例如 A 银行如果决定保留全部 90 美元超额准备金，B 银行就不会收到新存款，存款创造过程就此停止。
+\end{enumerate}
+因此，公众和银行的行为\textbf{都会引起货币供给的变动}。
+
+\section{货币供给的决定因素}
+\begin{table}[H]
+\centering
+\caption{货币供给的反应（只列出变量上升的情况，下降时方向相反）}
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.68\hsize\raggedright\arraybackslash}X>{\hsize=1.07\hsize\raggedright\arraybackslash}Xc>{\hsize=0.79\hsize\raggedright\arraybackslash}X>{\hsize=1.46\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{参与者} & \textbf{变量} & \textbf{变量的变动} & \textbf{货币供给的反应} & \textbf{原因} \\
+\midrule
+联邦储备体系 & 非借入基础货币 $MB_n$ & $\uparrow$ & $\uparrow$ & 支持存款创造的基础货币增加 \\
+联邦储备体系 & 借入准备金 $BR$ & $\uparrow$ & $\uparrow$ & 支持存款创造的基础货币增加 \\
+联邦储备体系 & 法定准备金率 $rr$ & $\uparrow$ & $\downarrow$ & 存款扩张倍数减小 \\
+储户 & 现金持有水平 & $\uparrow$ & $\downarrow$ & 存款扩张倍数减小 \\
+储户和银行 & 超额准备金 & $\uparrow$ & $\downarrow$ & 贷款收缩，存款创造倍数减小 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+一句话：货币供给与 $MB_n$、$BR$ \textbf{正相关}，与 $rr$、现金持有水平、超额准备金规模\textbf{负相关}。
+
+\section{货币乘数}
+\subsection*{1 货币供给、货币乘数与基础货币}
+
+\par\medskip\textbf{核心公式：}
+\[
+M = m\times MB,\qquad m=\frac{1+c}{rr+e+c}
+\]
+\textbf{货币乘数} $m$：基础货币转化为货币供给的倍数。
+
+记号：
+
+\begin{itemize}
+  \item $M = D + C$：货币供给 = 存款 + 流通中的现金；$MB = R + C$：基础货币 = 准备金 + 流通中的现金
+  \item $R = RR + ER$：准备金 = 法定准备金 + 超额准备金
+  \item $c = C/D$：\textbf{通货比率}；$e = ER/D$：\textbf{超额准备金率}；$rr = RR/D$：\textbf{法定存款准备金率}
+\end{itemize}
+\subsection*{2 推导（（\texorpdfstring{$\ast$}{*}））}
+\[
+R = RR + ER = rr\cdot D + e\cdot D = (rr+e)D
+\]
+\[
+MB = R + C = (rr+e)D + c\cdot D = (rr+e+c)\,D \;\Longrightarrow\; D = \frac{1}{rr+e+c}\,MB
+\]
+\[
+M = D + C = (1+c)\,D = \frac{1+c}{rr+e+c}\,MB
+\]
+与简单存款乘数相比，$m$ 的分母多了 $e$ 和 $c$：超额准备金和现金漏损都会\textbf{削弱}放大作用；分子的 $1+c$ 则是因为货币供给本身也包含现金。
+
+对各参数求偏导可验证第 4 节的结论（$rr + e < 1$ 时）：
+
+\[
+\frac{\partial m}{\partial rr}<0,\quad \frac{\partial m}{\partial e}<0,\quad \frac{\partial m}{\partial c}=\frac{(rr+e+c)-(1+c)}{(rr+e+c)^2}=\frac{rr+e-1}{(rr+e+c)^2}<0
+\]
+\subsection*{3 例题（需掌握）}
+
+\ex{如何利用公式求货币乘数} 已知：法定准备金率 $rr = 0.10$；流通中的现金 $C = 4000$ 亿美元；支票存款 $D = 8000$ 亿美元；超额准备金 $ER = 8$ 亿美元。求货币乘数、基础货币和货币供给。
+
+
+\sol $c = \dfrac{4000}{8000} = 0.5$，$e = \dfrac{8}{8000} = 0.001$
+
+\[
+m = \frac{1+0.5}{0.1+0.001+0.5} = \frac{1.5}{0.601}\approx 2.5
+\]
+$R = RR + ER = 0.1\times 8000 + 8 = 808$ 亿美元，$MB = R + C = 808 + 4000 = 4808$ 亿美元，
+
+$M = D + C = 12000$ 亿美元。验算：$m\times MB = 2.496\times4808\approx 12000$ $\checkmark$。
+
+可见，现实中现金漏损（$c=0.5$）使货币乘数远小于简单存款乘数 $1/rr = 10$。
+
+\section{本章总结}
+
+\par\medskip\textbf{三个公式：}
+\[
+M = m\times MB \qquad MB = C + R = MB_n + BR \qquad m = \frac{1+c}{rr+e+c}
+\]
+合在一起：
+
+\[
+M = m\times MB = \frac{1+c}{rr+e+c}\times(MB_n + BR)
+\]
+五个决定因素一目了然：分子上的 $MB_n$、$BR$ 正相关；分母上的 $rr$、$e$、$c$ 负相关。
+
+\section{课后思考（P.317：11、15）}
+
+\ex{第 11 题} “货币乘数必然大于 1。”这个观点正确、错误还是不确定？解释你的答案。
+
+
+\sol \textbf{错误}。$m = \dfrac{1+c}{rr+e+c} > 1 \iff 1+c > rr+e+c \iff rr + e < 1$。通常 $rr+e$ 远小于 1，所以 $m>1$；但如果银行大量囤积超额准备金（$e$ 很大，如 2008 年金融危机后），使 $rr+e>1$，货币乘数就会小于 1。所以“必然”不成立。
+
+
+\ex{第 15 题} 货币乘数在 1930—1933 年与 2008—2010 年金融危机期间都显著下降。然而 M1 在大萧条期间下降了 25\%，却在最近的金融危机期间增加了超过 20\%。用什么解释这种结果差异？
+
+
+\sol 用 $M = m\times MB$ 分析，不能只看 $m$。两次危机中，公众对银行失去信心、多持现金（$c$$\uparrow$），银行出于谨慎多持超额准备金（$e$$\uparrow$），因而 $m$ 都下降——这是共同点。
+
+差异在于\textbf{基础货币}：大萧条期间美联储没有大规模扩张基础货币，$m$ 的下降主导，M1 收缩；2008—2010 年美联储通过 QE 等大规模扩张基础货币，$MB$ 的增幅超过了 $m$ 的降幅，所以 M1 仍然上升。
+
+\section{现实应用}
+\textbf{美联储}（2020 年）：增加基础货币，\textbf{扩大资产负债表}——直接向体系注入流动性，压低长期利率。
+
+\textbf{中国人民银行}：降准，\textbf{增加货币乘数}——释放银行信贷能力，释放银行可贷资金，通过银行信贷扩张刺激经济。
+
+
+\ex{降准 0.5 个百分点能释放多少货币？} 假设全社会的活期存款 $D = 100$ 万亿元，原来法定准备金率 $rr = 0.10$，降准后 $rr = 0.095$。用简单存款乘数估算。
+
+
+\sol 存款乘数 $=\dfrac{1}{rr}$：原来 $1/0.10 = 10$，现在 $1/0.095\approx 10.53$。
+
+央行释放的准备金：$100\text{ 万亿}\times(0.10-0.095) = 0.5$ 万亿元；
+
+在新乘数下，货币供给扩张 $\approx 0.5\text{ 万亿}\times 10.53\approx 5.26$ 万亿元。
+
+\textbf{注意}：这是简化模型的\textbf{上限}估计。若银行把释放的准备金继续留作超额准备金（$e$ 上升），或公众多持现金，实际扩张会小得多——降准只是“松绑”，并不保证信贷一定扩张。
+
+\section{补充：中国的货币供给}
+我国货币供给机制随\textbf{信贷资金管理体制}演变，大致分为四个阶段：
+
+\begin{figure}[!htbp]
+\centering
+\caption{我国信贷资金管理体制的四个阶段}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig11.pdf}}
+\end{figure}
+\subsection*{1 “统存统贷”（1950s–1979）}
+\textbf{体制核心}：高度集中统一，信贷配额管理。
+
+\begin{itemize}
+  \item 所有银行（当时主要是中国人民银行一家）分行的存款\textbf{全部上缴}总行（统存）；
+  \item 分行的贷款额度由总行\textbf{统一核定、下达指标}（统贷）；
+  \item 基层行“放贷”只是执行指标，与自身存款多少无关。
+\end{itemize}
+\textbf{对货币供给的影响}：
+
+\begin{itemize}
+  \item \textbf{外生性极强}：货币供给完全由中央计划决定，像一个“水龙头”，央行开多大，货币就流出多少；商业银行没有自主权，存款准备金制度形同虚设。
+  \item \textbf{控制简单直接}：央行通过信贷现金计划直接控制全国贷款总规模，从而控制货币投放。
+  \item \textbf{缺乏弹性与效率}：货币供给无法反映经济的真实需求，常出现“有指标没企业”或“有企业没指标”的结构性矛盾。
+\end{itemize}
+分支行的贷款额度与当地吸收的存款无关，因此缺乏主动吸收存款的激励。
+
+主要问题：
+
+\begin{enumerate}
+  \item \textbf{严重抑制激励（微观无效率）}：对银行，存款全部上缴、贷款指标分配，“干好干坏一个样”，既无吸收存款的积极性，也无谨慎审批贷款的动力；对企业，获得贷款取决于能否争取到计划指标而非项目优劣和还款能力，形成“预算软约束”、“重贷款、轻还款”，信贷资金财政化。
+  \item \textbf{资源配置效率低下（宏观无效率）}：资金按行政计划而非市场效率配置，常出现“有资金的项目没指标，有指标的项目没资金”。
+  \item \textbf{央行责任与能力不匹配}：央行要为全国每一个地区的信贷需求做出精确计划，实际上不可能，计划不是过松（引发通胀）就是过紧（抑制经济），调控粗糙且僵化。
+\end{enumerate}
+
+\ex{例题} 假设 1975 年央行制定当年全国贷款总规模为 200 亿元，要求各地分行严格执行。(1) 如果当年全国企业的实际信贷需求是 250 亿元，最终货币供给是多少？(2) 存在什么样的“供需缺口”，会对企业和宏观经济带来什么影响？
+
+
+\sol (1) 货币供给 = 200 亿元（完全外生，由计划决定）。(2) 缺口 50 亿元，表现为资金短缺和“有企业没指标”，部分有效益的项目无法开工，经济增长受抑制。
+
+\subsection*{2 “存贷差额控制”（1980–1984）}
+\textbf{体制核心}：统一计划、分级管理、存贷挂钩、差额包干。
+
+\begin{itemize}
+  \item 央行给商业银行总行、总行再给分支行核定一个“存贷差额”指标（例如存差 80 亿，或贷差 50 亿）；
+  \item 核定“存差”（存款 $>$ 贷款）的，差额必须上缴；核定“贷差”（贷款 $>$ 存款）的，差额由上级行弥补；
+  \item 在核定的差额包干计划内，\textbf{多吸收的存款可以多发放贷款}。
+\end{itemize}
+\textbf{对货币供给的影响}：
+
+\begin{itemize}
+  \item \textbf{引入激励，货币供给开始具有内生性}：存款成为贷款的资金来源，银行有了吸收存款的积极性，货币供给开始与经济活动的需求产生联系。
+  \item \textbf{控制重点转移}：从控制贷款绝对额转向控制存贷差额。理论上控制住全国存贷总差额就控制住了现金发行（贷款 $-$ 存款 $\approx$ 现金投放）。
+  \item \textbf{漏洞出现}：商业银行可以通过“\textbf{派生存款}”虚增存款基数、扩大放贷能力，导致“一女二嫁”和货币超控，差额控制对信贷规模的约束依然偏软。
+\end{itemize}
+派生存款的“自我循环”：
+
+\begin{center}
+(1) 先发放一笔贷款（如 1 亿元） $\rightarrow$ (2) 贷款记入企业账户，存款基数瞬间 +1 亿（派生存款） $\rightarrow$ (3) 依据“多存可以多贷”申请新额度 $\rightarrow$ 创造更多派生存款，形成信用膨胀螺旋
+\end{center}
+
+
+
+\ex{例题} 某分行存贷差额指标是 +10 亿元（存款必须比贷款多 10 亿元）。(1) 初始存款 80 亿元、贷款 70 亿元，是否符合指标？(2) 如果新增吸收存款 20 亿元，在符合指标约束下最多能新增贷款多少？
+
+
+\sol (1) $80-70=+10$，正好符合指标。(2) 新增存款 20 $\rightarrow$ 存款 = 100；为保持存贷差额 +10，贷款最大 = 90，即\textbf{新增贷款最多 20 亿元}。可见在存贷差额体制下，银行有了吸存积极性。
+
+\subsection*{3 “实贷实存”（1985–1993）}
+\textbf{体制核心}：统一计划、划分资金、实贷实存、相互融通。
+
+\begin{itemize}
+  \item 央行与商业银行、商业银行上下级之间的资金关系从“计划分配”变为\textbf{借贷关系}；
+  \item 商业银行必须在央行开立账户，信贷资金全部纳入央行账户管理；
+  \item 央行对商业银行的贷款（\textbf{再贷款}）是商业银行获得基础货币的主要渠道：商业银行需要资金时必须“实贷”一笔，这笔钱“实存”到其在央行的账户上，才能用于放贷或清算。
+\end{itemize}
+\textbf{对货币供给的影响}：
+
+\begin{itemize}
+  \item \textbf{确立了存款准备金制度的地位}：商业银行必须按比例缴纳存款准备金，央行开始真正运用法定准备金率这一工具；
+  \item \textbf{央行控制基础货币的能力增强}：通过控制再贷款（再贴现）调控基础货币的“闸门”；
+  \item \textbf{货币调控间接化的开端}：从直接控制贷款规模转向调控基础货币，是向现代货币政策转型的关键一步；
+  \item \textbf{商业银行成为真正的经营实体}：有了一定资金自主权，“大锅饭”被打破。
+\end{itemize}
+
+主要问题：
+
+\begin{enumerate}
+  \item \textbf{央行货币政策被动化（再贷款倒逼机制）}——最核心的缺陷。商业银行在地方政府和企业压力下有强烈的信贷扩张冲动，用尽资本和存款后就向央行申请再贷款；央行作为“最后贷款人”，在支持发展和维护稳定的多重目标下很难拒绝，导致再贷款被动扩大，货币供给被商业银行的贷款需求所“倒逼”。
+  \item \textbf{利益主体多元化与调控目标冲突}：商业银行追求利润最大化（多放贷）与央行稳定货币的目标直接矛盾，单一的再贷款工具难以约束众多银行。
+  \item \textbf{缺乏有效的间接调控工具和市场环境}：准备金制度功能尚不完善；国债市场规模小且不成熟，央行无法进行大规模、高频次的公开市场操作。
+\end{enumerate}
+再贷款倒逼与信贷扩张冲动，是 1980 年代后期到 1990 年代中期两轮高通胀的重要背景（见下图 1988 年前后和 1994 年前后的两个高峰）：
+
+\begin{figure}[!htbp]
+\centering
+\caption{改革开放以来中国历年 CPI 增长率（\%）课件第 67 页，资料来源：国家统计局、Wind}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/mb-fig02.jpg}}
+\end{figure}
+
+\ex{例题} 某商业银行计划向企业发放贷款 5 亿元，但其在央行账户的存款余额只有 1 亿元。(1) 它需要向央行申请多少再贷款？(2) 若央行批准，基础货币将增加多少？(3) 如果央行只批准 3 亿元，会出现什么情况？
+
+
+\sol (1) 需要额外 4 亿元再贷款；(2) 基础货币相应增加 4 亿元；(3) 银行只能放贷 4 亿元（1 + 3），剩余需求受限——说明央行通过再贷款“闸门”控制货币供给。
+
+\subsection*{4 “比例管理”（1994 年至今，并不断演进）}
+\textbf{体制核心}：取消贷款规模限制，转向\textbf{资产负债比例管理}和\textbf{风险管理}。
+
+\begin{itemize}
+  \item 最核心的比例是\textbf{资本充足率}（巴塞尔协议核心）和存贷比（后期取消）；
+  \item 1998 年，我国正式取消贷款规模控制，标志着信贷直接管理的终结；
+  \item 央行主要依靠\textbf{存款准备金率、公开市场操作、再贴现（再贷款）} 等间接工具调控基础货币和市场利率，进而影响商业银行的信贷行为和货币派生能力。
+\end{itemize}
+\textbf{对货币供给的影响}：
+
+\begin{itemize}
+  \item \textbf{内生性达到最强}：货币供给主要由贷款需求、银行风险偏好和盈利能力共同决定，央行不再直接命令“贷多少”；
+  \item \textbf{央行调控更加市场化、精细化}：通过调整政策利率（MLF、LPR 等）和准备金率影响银行资金成本和可得性，“引导”而非“命令”；
+  \item \textbf{风险控制成为货币创造的核心约束}：银行能创造多少货币，不仅取决于准备金，更取决于\textbf{资本金}，建立了货币创造与银行资本之间的硬约束；
+  \item \textbf{传导机制变得复杂而关键}：
+\end{itemize}
+\begin{center}
+央行 $\rightarrow$ 基础货币 $\rightarrow$ 市场利率 $\rightarrow$ 商业银行 $\rightarrow$ 信贷投放 $\rightarrow$ 货币供给
+\end{center}
+
+
+
+\ex{例题} 某银行资本金 100 亿元，资本充足率最低要求 8\%，风险加权资产主要是贷款。(1) 该银行理论上最多能支持多少贷款？(2) 若央行把存款准备金率从 10\% 降到 9\%，在资本约束不变时对其可贷资金有何影响？
+
+
+\sol (1) 最大贷款 = 资本金 $\div$ 8\% = 100 $\div$ 0.08 = \textbf{1250 亿元}。(2) 降准释放了流动性，但由于资本金约束，银行不能无限放贷——资本成为“\textbf{硬约束}”。
+
+\section*{本章速查}
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.43\hsize\raggedright\arraybackslash}X>{\hsize=1.57\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{概念} & \textbf{公式/要点} \\
+\midrule
+基础货币 & $MB = C + R = MB_n + BR$ \\
+公开市场购买 & $\Delta MB$ = 购买额；$\Delta R$ 取决于所得以现金还是存款持有 \\
+存款转为通货 & $C$$\uparrow$ $R$$\downarrow$，$MB$ 不变 \\
+简单存款乘数 & $\Delta D = \frac{1}{rr}\Delta R$（无现金漏损、无超额准备金） \\
+货币乘数 & $m = \frac{1+c}{rr+e+c}$，$c=C/D$，$e=ER/D$ \\
+货币供给 & $M = \frac{1+c}{rr+e+c}(MB_n+BR)$；与 $MB_n$、$BR$ 正相关，与 $rr$、$c$、$e$ 负相关 \\
+QE vs 降准 & QE 扩大 $MB$；降准提高 $m$ \\
+中国四阶段 & 统存统贷（外生）$\rightarrow$ 存贷差额（派生存款）$\rightarrow$ 实贷实存（再贷款倒逼）$\rightarrow$ 比例管理（资本约束、内生性最强） \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\clearpage
+\lecture{第 15 章}{货币政策工具}{准备金市场（联邦基金市场）供给与需求曲线，2008 年前后超额准备金付息与利率走廊 $[i_{er}, i_d]$，公开市场操作、贴现贷款、法定准备金率与超额准备金利率四种工具分析，利率与准备金总量不兼容，三种传统工具优缺点}{米什金《货币金融学》第 15 章；课程课件 \texttt{Lesson2.第15章.pdf}（37 页）}
+\textbf{本章主线}：第 14 章说明央行通过基础货币影响货币供给；本章转向\textbf{价格}——央行如何通过\textbf{准备金市场}（美国的联邦基金市场）影响短期利率。用一张“准备金供求图”，分析公开市场操作、贴现贷款、法定准备金率、超额准备金利率四种工具如何改变\textbf{联邦基金利率}，再讨论央行为什么不能同时盯住利率和准备金数量。
+
+
+\par\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 准备金市场的供给方（央行：$R^s = NBR + BR$）与需求方（银行体系）
+  \item 需求曲线的形状：向下倾斜 + 在 $i_{er}$ 处水平；供给曲线：在 $NBR$ 处垂直 + 在 $i_d$ 处水平
+  \item 均衡联邦基金利率的决定；$i_d$ 是上限、$i_{er}$ 是下限
+  \item 四种工具如何移动供求曲线、如何影响 $i_{ff}$（画图！）
+  \item 利率指标与准备金总量指标不兼容；工具 $\rightarrow$ 政策手段 $\rightarrow$ 中介指标 $\rightarrow$ 目标
+  \item 三种工具的优缺点
+\end{itemize}
+
+\section{准备金市场}
+\subsection*{1 回顾：美联储的资产负债表}
+\par\medskip\noindent\begin{center}
+\begin{minipage}[t]{0.60\linewidth}
+\centering\small
+\textbf{联邦储备体系（简化）}\\[2pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} | >{\raggedright\arraybackslash}p{\dimexpr 0.5\linewidth-\tabcolsep-0.5pt\relax} @{}}
+\multicolumn{1}{c|}{\textbf{资产}} & \multicolumn{1}{c}{\textbf{负债}} \\
+\hline
+证券（国债） & 流通中的通货（纸币） \\
+向金融机构发放的贷款（贴现贷款） & 准备金（法定 + 超额） \\
+\end{tabular}
+\end{minipage}
+\end{center}\par\medskip
+准备金在美联储的\textbf{负债}方——银行在央行的存款，体现了央行是“银行的银行”。
+
+\subsection*{2 准备金是什么？}
+
+\par\medskip\textbf{准备金：}\textbf{准备金是商业银行在央行账户上的存款}（加上库存现金）。其主要功能：
+
+\begin{enumerate}
+  \item \textbf{满足法定准备金率要求}；
+  \item \textbf{用于银行之间的清算}（转账、跨行支付）。
+\end{enumerate}
+准备金 $R$ = 法定准备金 $RR$ + 超额准备金 $ER$。
+
+如果某家银行有多余的准备金，它只有两种去处，需要\textbf{比较二者大小}：
+
+\begin{itemize}
+  \item 放在央行 $\rightarrow$ 赚\textbf{超额准备金利率}（IOER，记为 $i_{er}$）；
+  \item 借给其他银行 $\rightarrow$ 赚\textbf{联邦基金利率}（FFR，记为 $i_{ff}$）。
+\end{itemize}
+2008 年以前，美联储不对准备金支付利息；\textbf{自 2008 年秋天起}，美联储开始对准备金付息，利率通常设定在接近联邦基金利率目标的水平，随目标利率一起变动。
+
+银行每天的业务（客户存取款、转账、发放贷款）会使其准备金余额波动，可能低于法定要求，因此银行之间需要相互借钱来调剂余缺。
+
+
+\par\medskip\textbf{思考：为什么美联储要对准备金付息？如果不付，会发生什么？：}
+\begin{itemize}
+  \item \textbf{付息的作用}：$i_{er}$ 成为联邦基金利率的\textbf{下限}（地板）——银行不会以低于 $i_{er}$ 的利率把钱借给别的银行。这样即使准备金数量很多（如 QE 之后），央行仍能通过调整 $i_{er}$ 控制短期利率；同时也减少了“持有准备金不付息”对银行的隐性税负。
+  \item \textbf{如果不付息}：在准备金极其充裕时，联邦基金利率会跌到接近 0，央行一旦大规模扩表，就很难再引导利率上升，“扩表”和“加息”无法兼顾；银行也会想方设法少持有准备金。
+\end{itemize}
+
+\subsection*{3 什么是准备金市场？}
+
+\par\medskip\textbf{准备金市场：}银行之间相互借贷短期资金（主要是准备金）的交易市场，是\textbf{银行间市场}、“同业拆借市场”的重要组成部分，在美国特指\textbf{联邦基金市场}。
+
+\begin{itemize}
+  \item \textbf{借款人}：准备金暂时不足、需要借钱来满足法定要求的银行；
+  \item \textbf{贷款人}：准备金有盈余、愿意把闲置资金借出去赚取利息的银行。
+\end{itemize}
+
+\textbf{借贷的动力}：对贷款方（有盈余的银行 A）——出借以赚取收益；对借款方（有缺口的银行 B）——必须借钱满足监管要求，避免处罚。
+
+\textbf{价格如何决定？} 这个市场的供求关系决定了隔夜拆借的价格——\textbf{联邦基金利率}（Federal Funds Rate，FFR）。它是整个金融体系中最重要的短期基准利率，直接影响各类贷款利率（房贷、车贷、企业贷）。
+
+\textbf{2008 年前后的运行机制}（课件流程图概括）：
+
+\begin{itemize}
+  \item \textbf{2008 年之前}：美联储不对超额准备金付息。银行 A 准备金盈余、银行 B 准备金不足，双方在银行间拆借市场成交，利率（FFR）由市场供求共同决定；美联储通过公开市场操作调节准备金供给量，引导 FFR 达到目标。
+  \item \textbf{2008 年之后}：美联储对超额准备金付息。银行有了“把钱放在央行也能赚 $i_{er}$”的选择：若 $i_{ff} > i_{er}$，银行愿意拆出；若 $i_{ff}$ 低于 $i_{er}$，银行宁可把钱存在央行，于是 $i_{er}$ 构成 FFR 的下限。
+\end{itemize}
+
+\par\medskip\textbf{注意：准备金市场只看银行体系内的资金：}准备金市场只研究\textbf{银行间清算用的资金}。现金在公众手里时脱离了银行体系，不参与银行间拆借；只有当公众把现金存回银行，它才重新进入 $R$，才与准备金市场相关。分析时\textbf{假定公众的现金持有行为已“外生化”}。
+
+\section{需求曲线}
+\begin{itemize}
+  \item \textbf{供给方 = 央行}：$R^s$ = 非借入准备金（$NBR$）+ 借入准备金（$BR$），总量是央行货币政策操作的结果；
+  \item \textbf{需求方 = 商业银行体系整体}。
+\end{itemize}
+准备金需求 = 法定准备金需求 + 超额准备金需求。法定准备金 $=rr\times D$，与利率无关；超额准备金的需求则取决于持有它的\textbf{机会成本}。
+
+
+\par\medskip\textbf{需求曲线的形状：}
+\begin{itemize}
+  \item \textbf{$i_{ff} > i_{er}$ 时向下倾斜}：持有超额准备金的机会成本是 $i_{ff}-i_{er}$。联邦基金利率下降 $\rightarrow$ 机会成本下降 $\rightarrow$ 超额准备金需求量增加。
+  \item \textbf{$i_{ff}$ 降到 $i_{er}$ 时变为水平}：银行不会以低于 $i_{er}$ 的利率去隔夜市场放贷，而是无限增加超额准备金的持有，需求曲线在 $i_{er}$ 处变为水平线。
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\caption{准备金需求曲线：2008 年前后}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig12.pdf}}
+\end{figure}
+\textbf{（$\ast$） 需求曲线会不会和纵轴相交？} 不会。即使联邦基金利率极高、银行不愿持有任何超额准备金，它们仍必须持有\textbf{法定准备金} $RR = rr\times D > 0$。所以需求曲线向上趋近于 $R = RR$ 的竖线，而不会与纵轴（$R=0$）相交。
+
+\textbf{（$\ast$） 2008 年之前需求曲线是什么样的？} 当时 $i_{er} = 0$，没有正的“地板”：需求曲线一直向下倾斜到 $i_{ff}=0$ 处（只有当联邦基金利率为零，持有超额准备金的机会成本才为零，这时需求才变得无限）。
+
+\section{供给曲线}
+
+\par\medskip\textbf{供给的两部分：}
+\[
+R^s = NBR + BR
+\]
+\begin{itemize}
+  \item \textbf{非借入准备金 $NBR$}：央行通过公开市场操作直接投放的准备金，\textbf{完全由央行控制}，是政策的常规工具——央行“主动给的”准备金。
+  \item \textbf{借入准备金 $BR$}：商业银行从央行“贴现窗口”借到的准备金（贴现贷款，利率为\textbf{贴现率} $i_d$）。是否发生、规模多少取决于\textbf{银行的选择}——银行“临时向央行借的”，央行不能完全控制。
+\end{itemize}
+
+供给曲线的形状：
+
+\begin{itemize}
+  \item \textbf{$i_{ff} < i_d$}：在联邦基金市场借钱更便宜，银行不会向美联储借款，$BR = 0$，供给 = $NBR$，曲线在 $NBR$ 处\textbf{垂直}；
+  \item \textbf{$i_{ff}$ 升到 $i_d$}：银行可以按 $i_d$ 向美联储无限借款，不会再以更高利率在联邦基金市场借款，供给曲线在 $i_d$ 处变为\textbf{水平}（无限弹性）。
+\end{itemize}
+\section{市场均衡}
+均衡条件：$R^s = R^d$。
+
+\begin{figure}[!htbp]
+\centering
+\caption{准备金市场均衡}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig13.pdf}}
+\end{figure}
+\begin{itemize}
+  \item 若联邦基金利率为 $i_{ff}^2$，高于均衡利率：准备金\textbf{供给大于需求}，联邦基金利率下跌；
+  \item 若联邦基金利率为 $i_{ff}^1$，低于均衡利率：准备金\textbf{需求大于供给}，联邦基金利率上升。
+\end{itemize}
+
+\par\medskip\textbf{利率走廊（通俗理解）：}均衡 $i_{ff}$ 被牢牢限制在 $[i_{er},\, i_d]$ 之间：
+
+\begin{itemize}
+  \item \textbf{贴现率 $i_d$ 是“天花板”（上限）}：央行承诺随时按 $i_d$ 借钱给银行，那没有哪家银行会傻到在同业市场上花比 $i_d$ 更高的利息借钱；
+  \item \textbf{超额准备金利率 $i_{er}$ 是“地板”（下限）}：把钱存央行就能稳赚 $i_{er}$ 的无风险利息，那没有哪家银行会傻到以比 $i_{er}$ 更低的利率把钱借给同行。
+  \item 于是联邦基金利率就像被关在一条走廊里，上不破顶、下不穿底！
+\end{itemize}
+
+\section{中国人民银行对超额准备金利率的调整}
+中国人民银行近年来对超额准备金利率进行了两次调整：
+
+\begin{itemize}
+  \item \textbf{2008 年}：为应对全球金融危机，将超额准备金利率从 \textbf{0.99\% 下调至 0.72\%}，此后长达 12 年未再调整；
+  \item \textbf{2020 年 4 月}：自 4 月 7 日起，将超额准备金利率从 \textbf{0.72\% 下调至 0.35\%}，这是 2008 年以来的首次调整，旨在推动银行提高资金使用效率，更好地服务实体经济，特别是中小微企业。
+\end{itemize}
+\section{货币政策工具变动如何影响联邦基金利率}
+\subsection*{1 公开市场操作 \texorpdfstring{$\rightarrow$}{→} 供给曲线}
+公开市场购买增加 $NBR$，\textbf{供给曲线右移}。
+
+\begin{figure}[!htbp]
+\centering
+\caption{公开市场购买的效果}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig14.pdf}}
+\end{figure}
+\begin{itemize}
+  \item (a) 交点在需求曲线向下倾斜部分：公开市场购买导致联邦基金利率\textbf{下跌}；公开市场出售导致\textbf{上升}。
+  \item (b) 交点已在需求曲线的水平部分：继续公开市场购买，$i_{ff}$ 不再下降，停留在 $i_{er}$——\textbf{超额准备金利率 $i_{er}$ 是联邦基金利率的下限}。
+\end{itemize}
+\subsection*{2 贴现贷款 \texorpdfstring{$\rightarrow$}{→} 供给曲线}
+贴现率变动改变供给曲线\textbf{水平部分的高度}。供给曲线的变动有两种情况（（$\ast$））：
+
+\begin{figure}[!htbp]
+\centering
+\caption{贴现率变动的效果}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig15.pdf}}
+\end{figure}
+\begin{itemize}
+  \item (a) \textbf{无贴现贷款}（$BR = 0$，均衡在供给曲线垂直部分）：贴现率从 $i_d^1$ 降到 $i_d^2$，只要仍高于均衡利率，交点不变，$i_{ff}$ 不变。
+  \item (b) \textbf{有贴现贷款}（$BR > 0$，均衡在供给曲线水平部分，$i_{ff} = i_d$）：贴现率下降使 $i_{ff}$ 同步下降，借入准备金从 $BR_1$ 增加到 $BR_2$。
+\end{itemize}
+
+\par\medskip\textbf{结论：}\textbf{大部分贴现率的变动不会影响联邦基金利率}。因为美联储通常把 $i_d$ 设在目标利率之上，常规状态下 $BR\approx 0$，均衡位于供给曲线的垂直部分。
+
+\subsection*{3 法定准备金要求 \texorpdfstring{$\rightarrow$}{→} 需求曲线}
+\begin{center}
+法定准备金率提高 $\rightarrow$ 每一利率水平下需要的法定准备金增加 $\rightarrow$ \textbf{需求曲线右移}。
+\end{center}
+
+\begin{figure}[!htbp]
+\centering
+\caption{提高法定准备金率的效果}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig16.pdf}}
+\end{figure}
+\begin{itemize}
+  \item 美联储\textbf{提高}法定准备金率，联邦基金利率\textbf{上升}；
+  \item 美联储\textbf{降低}法定准备金率，联邦基金利率\textbf{下跌}。
+\end{itemize}
+\subsection*{4 超额准备金利率 \texorpdfstring{$\rightarrow$}{→} 需求曲线的水平段}
+调整 $i_{er}$ 改变需求曲线\textbf{水平部分的高度}（（$\ast$）下调 $i_{er}$ 使需求曲线的水平段下移，供给曲线不变）。
+
+\begin{figure}[!htbp]
+\centering
+\caption{超额准备金利率变动的效果（以上调为例）}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig17.pdf}}
+\end{figure}
+\begin{itemize}
+  \item (a) 当交点位于需求曲线\textbf{向下倾斜部分}时（$i_{ff} > i_{er}$），调整 $i_{er}$（只要不越过 $i_{ff}$）不影响均衡，联邦基金利率\textbf{保持不变}；
+  \item (b) 当联邦基金利率\textbf{等于}超额准备金利率时（交点在水平段），$i_{ff}$ 随 $i_{er}$ 同步变动——\textbf{下调超额准备金利率会降低联邦基金利率}。
+\end{itemize}
+把它套用到中国：2020 年人民银行把超额准备金利率从 0.72\% 下调到 0.35\%，相当于把“地板”往下压，降低银行把钱闲置在央行的收益，鼓励其把资金拆出或放贷。
+
+\subsection*{5 四种工具对照}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.91\hsize\raggedright\arraybackslash}X>{\hsize=0.91\hsize\raggedright\arraybackslash}X>{\hsize=1.19\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{工具} & \textbf{移动哪条曲线} & \textbf{对 $i_{ff}$ 的影响} \\
+\midrule
+公开市场购买（出售） & 供给曲线右移（左移） & 下降（上升）；若已在地板上则不变 \\
+贴现率下调 & 供给曲线水平段下移 & 通常不变；仅当 $BR>0$ 时下降 \\
+法定准备金率提高（降低） & 需求曲线右移（左移） & 上升（下降） \\
+超额准备金利率上调（下调） & 需求曲线水平段上移（下移） & 若 $i_{ff}>i_{er}$ 则不变；若 $i_{ff}=i_{er}$ 则同步变动 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{战术：选择货币政策手段}
+
+\par\medskip\textbf{利率指标与准备金总量指标是不兼容的。中央银行可以实现其中一个，但两者不能同时实现。}
+
+\begin{figure}[!htbp]
+\centering
+\caption{钉住准备金与钉住利率不可兼得}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig18.pdf}}
+\end{figure}
+\begin{itemize}
+  \item \textbf{钉住准备金总量}（如 $NBR^*$）：当准备金需求意外波动（$R^{d\prime}$ 与 $R^{d\prime\prime}$ 之间），联邦基金利率就会在 $i_{ff}'$ 与 $i_{ff}''$ 之间波动；
+  \item \textbf{钉住利率}（如 $i_{ff}^*$）：需求波动时，央行必须相应增减 $NBR$（在 $NBR'$ 与 $NBR''$ 之间）来维持利率，准备金总量就无法稳定。
+\end{itemize}
+从工具到最终目标的传导链条：
+
+
+\begin{figure}[!htbp]
+\centering
+\caption{从中央银行工具到货币政策最终目标的传导链条}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+    font=\small,
+    cbox/.style={rectangle, draw, line width=0.6pt, align=left, inner sep=5pt, text width=33mm, minimum height=24mm, anchor=north west},
+    arr/.style={-{Stealth[length=2.2mm]}, line width=0.65pt}
+]
+\node[cbox] (b1) {
+    \textbf{1. 中央银行工具}\\[2pt]
+    {\footnotesize$\cdot$ 公开市场操作\\$\cdot$ 贴现政策\\$\cdot$ 法定准备金率\\[3pt]（央行直接操作）}
+};
+\node[cbox, right=5mm of b1] (b2) {
+    \textbf{2. 政策手段（操作指标）}\\[2pt]
+    {\footnotesize$\cdot$ 准备金总量（$R, NBR,$\\ \quad $MB, MB_n$）\\$\cdot$ 短期利率（如 $i_{ff}$）\\[3pt]（最先影响、直接盯住）}
+};
+\node[cbox, right=5mm of b2] (b3) {
+    \textbf{3. 中介指标}\\[2pt]
+    {\footnotesize$\cdot$ 货币总量（M1、M2）\\$\cdot$ 利率（短期与长期）\\[11pt]（金融体系传导环节）}
+};
+\node[cbox, right=5mm of b3] (b4) {
+    \textbf{4. 最终目标}\\[2pt]
+    {\footnotesize$\cdot$ 物价稳定、高就业\\$\cdot$ 经济增长\\$\cdot$ 金融/利率/外汇稳定\\[3pt]（宏观经济最终目的）}
+};
+\draw[arr] (b1.east) -- (b2.west);
+\draw[arr] (b2.east) -- (b3.west);
+\draw[arr] (b3.east) -- (b4.west);
+\end{tikzpicture}
+\end{adjustbox}
+\end{figure}
+
+\textbf{中央银行工具}
+
+\begin{itemize}
+  \item 公开市场操作
+  \item 贴现政策
+  \item 法定准备金率
+\end{itemize}
+\textit{央行手里可以直接操作的手段}
+
+\textbf{政策手段（操作指标）}
+
+\begin{itemize}
+  \item 准备金总量：准备金、非借入准备金、基础货币、非借入基础货币
+  \item 利率：短期利率，如联邦基金利率
+\end{itemize}
+\textit{工具操作时最先影响、央行直接盯住的变量}
+
+\textbf{中介指标}
+
+\begin{itemize}
+  \item 货币总量（M1、M2）
+  \item 利率（短期与长期）
+\end{itemize}
+\textit{经由金融体系传导、受操作指标影响的中间环节}
+
+\textbf{目标}
+
+\begin{itemize}
+  \item 物价稳定 · 高就业
+  \item 经济增长 · 金融市场稳定
+  \item 利率稳定 · 外汇市场稳定
+\end{itemize}
+\textit{央行真正想实现的宏观经济目标}
+
+\section{延伸与思考：三种工具的优缺点}
+\textbf{公开市场操作的优点}（P.358）：
+
+\begin{enumerate}
+  \item \textbf{主动性}：由美联储主动进行，能够完全控制交易规模；而贴现贷款只能通过贴现率鼓励或限制银行借款，不能直接控制借入准备金的规模。
+  \item \textbf{灵活且精确}：可用于各种规模，无论准备金或基础货币需要多小的变动，都可以通过少量买卖证券实现；需要大幅变动时，也足够强大。
+  \item \textbf{容易对冲}：如果操作出现错误（例如购买规模太大使联邦基金利率过低），可以立即进行反向操作修正。
+  \item \textbf{可以立即执行，没有管理时滞}：交易室决定变动基础货币或准备金后，可以立即向证券交易商发出指令。
+\end{enumerate}
+\textbf{贴现政策的优点与缺点}（P.363）：
+
+\begin{itemize}
+  \item \textbf{优点}：美联储可以借此履行\textbf{最后贷款人}职责。“黑色星期一”股市崩盘、2001 年“9·11”事件以及 2007 年开始的次贷危机都说明，这一职责越来越重要。
+  \item \textbf{缺点}：申请贴现贷款的决策由银行做出，美联储无法完全控制，因此贴现政策作为常规货币政策工具的作用受到质疑。2003 年 1 月美联储调整贴现政策：贴现政策不再用来设定联邦基金利率水平，而是防止联邦基金利率过度偏离目标的\textbf{后备设施}，在金融危机期间还可以用来提供流动性。
+\end{itemize}
+\textbf{法定准备金率作为政策工具的缺点}（P.364）：
+
+\begin{enumerate}
+  \item 对大多数银行已经不具约束力，工具效力下降；
+  \item 提高法定准备金率会立即引发超额准备金较少的银行的\textbf{流动性问题}。过去美联储提高法定准备金率时，往往同时进行公开市场购买或放宽贴现窗口为有需求的银行提供准备金，从而削弱了政策力度；
+  \item 频繁变动会加大银行经营的\textbf{不确定性}，使流动性管理更困难。因此这一工具很少使用。
+\end{enumerate}
+\section{思考题（P.366：6、7、8、11）}
+
+\ex{第 6 题} “美联储能够影响借入准备金的唯一途径是调整贴现率。”这种表述正确、错误还是不确定？
+
+
+\sol \textbf{错误}。$BR$ 取决于 $i_{ff}$ 与 $i_d$ 的相对高低。公开市场操作改变 $NBR$，从而改变均衡 $i_{ff}$：若使 $i_{ff}$ 升到 $i_d$，银行就会去贴现窗口借款，$BR$ 增加；若使 $i_{ff}$ 低于 $i_d$，$BR$ 降为 0。此外，美联储还可以通过窗口管理（借款资格、审批松紧）影响 $BR$。贴现率不是唯一途径。
+
+
+\ex{第 7 题} 利用准备金市场供求分析，说明在其他变量不变时，若经济出乎意料地强劲，导致支票存款扩张，联邦基金利率如何变化。
+
+
+\sol 存款 $D$ 增加 $\rightarrow$ 法定准备金 $RR = rr\times D$ 增加 $\rightarrow$ \textbf{准备金需求曲线右移}；供给（$NBR$）不变 $\rightarrow$ 交点沿垂直的供给曲线上移，\textbf{联邦基金利率上升}（直到碰到上限 $i_d$）。若美联储想维持利率目标，就必须进行公开市场购买、增加 $NBR$。
+
+
+\ex{第 8 题} 如果将存款转换为现金，联邦基金利率会发生怎样的变化？
+
+
+\sol 存款转为现金时，$C$ 增加、$R$ 等额减少（第 14 章 T 账户），银行体系可用的\textbf{准备金供给减少}（供给曲线左移）；同时存款减少使法定准备金需求略有下降（需求曲线小幅左移，幅度为 $rr$ 倍，远小于供给的减少）。净效应：准备金相对稀缺，\textbf{联邦基金利率上升}。
+
+
+\ex{第 11 题} 你可能经常在报纸上读到：“美联储刚刚调低了贴现率。”这是否意味着美联储将采取更为扩张的货币政策？为什么？
+
+
+\sol \textbf{不一定}。常规状态下 $i_{ff} < i_d$、$BR = 0$，下调贴现率只是降低了供给曲线水平段（天花板），交点不变，准备金和联邦基金利率都不变，谈不上扩张。贴现率下调往往只是跟随已经下调的联邦基金利率目标、维持利率走廊的宽度，或为了降低贴现窗口的“污名”、提供流动性支持。判断政策是否扩张，要看联邦基金利率目标、公开市场操作和超额准备金利率。
+
+\section*{本章速查}
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.44\hsize\raggedright\arraybackslash}X>{\hsize=1.56\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{概念} & \textbf{要点} \\
+\midrule
+准备金 & 银行在央行的存款；$R = RR + ER$；功能：满足法定要求、银行间清算 \\
+需求 $R^d$ & $i_{ff} > i_{er}$ 时向下倾斜；在 $i_{er}$ 处水平；不与纵轴相交（$RR>0$） \\
+供给 $R^s$ & $R^s = NBR + BR$；$i_{ff}<i_d$ 时在 $NBR$ 处垂直；在 $i_d$ 处水平 \\
+利率走廊 & $i_{er} \le i_{ff} \le i_d$ \\
+公开市场购买 & 供给右移 $\rightarrow$ $i_{ff}$$\downarrow$（地板上不变） \\
+贴现率 & 多数情况不影响 $i_{ff}$ \\
+法定准备金率$\uparrow$ & 需求右移 $\rightarrow$ $i_{ff}$$\uparrow$ \\
+超额准备金利率 & $i_{ff}>i_{er}$ 时无影响；$i_{ff}=i_{er}$ 时同步变动 \\
+战术 & 利率与准备金总量不能同时钉住 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\clearpage
+\lecture{第 19 章}{货币需求}{“中国货币失踪”之谜与美国 QE，货币流通速度 $V=PY/M$ 与交易方程式 $MV=PY$，费雪货币数量论，凯恩斯流动性偏好理论（三大动机与 $M^d/P=f(i,Y)$），鲍莫尔--托宾交易需求利率敏感性，分期费率与实际利率计算}{米什金《货币金融学》第 19 章；课程课件 \texttt{Lesson3.第19章.pdf}（29 页）}
+\textbf{本章主线}：货币增加了，名义支出（名义 GDP）会同比例增加吗？答案取决于\textbf{货币需求}是否稳定、\textbf{货币流通速度}是否不变。本章从交易方程式 $MV=PY$ 出发，比较两种货币需求理论：古典的\textbf{货币数量论}（货币需求只取决于收入，$V$ 不变）与凯恩斯的\textbf{流动性偏好理论}（货币需求还取决于利率，$V$ 会变），并用“现金余额”例子说明交易性货币需求也对利率敏感。
+
+
+\par\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 货币流通速度 $V = \dfrac{PY}{M}$ 与交易方程式 $MV = PY$ 的计算
+  \item 费雪货币数量论的两个假设与结论；隐含的货币需求函数 $M^d = k\cdot PY$
+  \item 凯恩斯的三个持币动机与流动性偏好函数 $\dfrac{M^d}{P}=f(\underset{-}{i},\underset{+}{Y})$
+  \item 为什么在凯恩斯理论中 $V$ 不是常数、且随利率上升而上升
+  \item 交易性货币需求与利率负相关（现金余额例子）
+\end{itemize}
+
+\section{引子：中国“货币失踪”之谜}
+1993 年，经济学家\textbf{麦金农}（Ronald McKinnon）提出“中国货币失踪”之谜：改革开放以来，中国货币供应量增速远高于经济增速与通胀之和，按数量论应当出现严重通胀，但实际通胀并不高——多发的货币“去哪了”？
+
+\begin{figure}[!htbp]
+\centering
+\caption{中国历年 M2 及 M2/GDP课件第 3 页}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/mb-fig03.jpg}}
+\end{figure}
+中国货币供应量在最近 30 年持续攀升，M2/GDP 从 1990 年的约 81\% 升至 2020 年末的 2 倍以上（2008 年应对国际金融危机推出“4 万亿”刺激后，M2/GDP 从 149\% 跃升至 2009 年的 175\%）。
+
+\begin{figure}[!htbp]
+\centering
+\caption{中国历年 CPI/PPI（上年 = 100）课件第 3 页}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/mb-fig04.jpg}}
+\end{figure}
+除个别年份（1993—1996）外，中国通胀大致处于温和区间，并未出现持续失控的局面。课件引用了 2009 年温家宝总理关于管理好通胀预期、保护中低收入群体利益的讲话，强调物价稳定对民生的重要性。
+
+\textbf{美国的“量化宽松”}：为应对 2008 年国际金融危机，美国等国家推出多轮 QE，基础货币与广义货币供应量大幅飙升——\textbf{这是否导致名义产出（或物价）同等增加？} 现实中并没有！2008—2014 年美国通胀一直很温和。原因正是银行把大量新增准备金囤作超额准备金、企业和居民谨慎持币，导致\textbf{货币流通速度 $V$ 断崖式下跌}。
+
+中国“货币失踪”和美国“QE 未引发恶性通胀”这两个谜题，都指向同一个核心变量：\textbf{货币流通速度 $V$}。
+
+\section{货币流通速度与交易方程式}
+
+\par\medskip\textbf{货币流通速度：}
+\[
+V = \frac{P\times Y}{M}
+\]
+即 1 单位货币在一年内被用于购买最终产品和服务的平均次数。$P\times Y$ 为名义 GDP（名义收入）。
+
+
+\ex{例题} 某年名义 GDP 为 5 万亿美元，货币数量为 1 万亿美元，货币流通速度是多少？
+
+
+\sol $V = 5/1 = 5$，表示购买经济体中的最终产品和劳务时，每 1 美元钞票平均被使用 5 次。
+
+把定义两边同乘 $M$，得到\textbf{交易方程式}：
+
+\[
+M\times V = P\times Y
+\]
+这只是一个\textbf{恒等式}（由 $V$ 的定义直接得到），要变成理论，还需要关于 $V$ 和 $Y$ 的假设。
+
+
+\par\medskip\textbf{增长率形式（做题常用）：}对 $MV = PY$ 取对数再求变化率，近似有：
+
+\[
+\%\Delta M + \%\Delta V \approx \%\Delta P + \%\Delta Y
+\]
+若 $V$ 不变，则\textbf{通胀率 $\pi \approx \%\Delta M - \%\Delta Y$}。
+
+\section{货币需求的数量论（费雪）}
+\subsection*{1 从恒等式到物价理论}
+费雪与古典经济学家的两个假设：
+
+\begin{enumerate}
+  \item \textbf{$V$ 固定}：货币流通速度取决于经济中影响个人交易、支付方式的\textbf{制度因素}（如支付技术、信用卡普及程度），短期内变化很慢，可视为常数；
+  \item \textbf{$Y$ 固定}：工资和价格完全弹性，实际产出 $Y$ 维持在\textbf{充分就业水平}。
+\end{enumerate}
+\begin{center}
+$MV=PY$（$V$ 固定） $\rightarrow$ $M$ 增加 1 倍 $\rightarrow$ $PY$（名义收入）增加 1 倍 $\rightarrow$ 古典经济学家认为 $Y$ 维持在充分就业水平 $\rightarrow$ $P$ 增加 1 倍
+\end{center}
+
+
+\par\medskip\textbf{结论：}\textbf{货币数量论}提供了对物价水平变动的一种解释：\textbf{物价水平的变动仅仅源于货币数量的变动}——货币供应量的增加是导致通胀的原因。
+
+\subsection*{2 数量论隐含的货币需求函数}
+\[
+MV = PY \;\Longrightarrow\; M = \frac{1}{V}\,PY
+\]
+货币市场均衡时，货币需求 = 货币供给，即 $M = M^d$。令 $\dfrac{1}{V} = k$（$k$ 为常量），得到：
+
+\[
+M^d = k\times PY
+\]
+
+\par\medskip\textbf{数量论的货币需求：}货币需求\textbf{仅仅是收入的函数}，\textbf{利率对货币需求没有影响}。
+
+\section{美国的货币流通速度}
+\begin{figure}[!htbp]
+\centering
+\caption{美国货币流通速度的变化率（\%）：M1 与 M2，1915—2010 年课件第 10 页；阴影为经济衰退期}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/mb-fig05.jpg}}
+\end{figure}
+从数据看，货币流通速度并不是常数，波动相当剧烈，而且呈现\textbf{顺周期现象}：在经济衰退期（阴影部分）流通速度往往下降。这对“$V$ 固定”的假设构成挑战——至少在短期内，$V$ 并不稳定。
+
+\section{延伸拓展：中国货币流通速度计算（1978—2003）}
+
+\ex{随堂思考} 统计数据显示：2003 年中国\textbf{实际 GDP} 是 1978 年的 9.35 倍；\textbf{消费者零售价格指数}是 1978 年的 3.44 倍；\textbf{M0} 是 1978 年的 93 倍；\textbf{M1} 是 1978 年的 149 倍。1978—2003 年间中国货币流通速度是上升还是下降？请结合交易方程式解释。
+
+
+\sol \textit{(注：课件第 12 页公式印刷中把基期下标误写成了 1998，题干实际基期为 1978 年，计算数值完全一致。)}
+
+\[
+\frac{V_{2003}}{V_{1978}} = \frac{P_{2003}Y_{2003}/M_{2003}}{P_{1978}Y_{1978}/M_{1978}} = \frac{\dfrac{P_{2003}}{P_{1978}}\times\dfrac{Y_{2003}}{Y_{1978}}}{\dfrac{M_{2003}}{M_{1978}}} = \frac{3.44\times 9.35}{93}\approx 0.346 < 1
+\]
+以 M0 计，流通速度下降到 1978 年的约 1/3；以 M1 计更明显（$3.44\times9.35/149\approx0.216$）。
+
+\textbf{流通速度大幅下降}。这正是“货币失踪”的答案之一：改革开放后经济\textbf{货币化}（原来大量计划调拨、实物交换的交易开始用货币完成）和\textbf{金融深化}，大量新增货币被交易需求与居民储蓄所吸收，并没有全部转化为物价上涨。数量论假设 $V$ 不变，在这里显然不成立。
+
+\section{凯恩斯的流动性偏好理论}
+\subsection*{1 三个持币动机}
+
+\par\medskip\textbf{流动性偏好理论：}货币需求背后有三个动机：
+
+\begin{enumerate}
+  \item \textbf{交易动机}：为日常交易持有货币，与收入正相关；
+  \item \textbf{预防动机}：为应付意外支出持有货币，也与收入正相关；
+  \item \textbf{投机动机}：货币是一种价值贮藏手段，与债券竞争。利率越高，持有货币放弃的利息（机会成本）越大，且利率高时预期利率会下降、债券价格会上升，人们越愿意持有债券而非货币 $\rightarrow$ 货币需求与利率\textbf{负相关}。
+\end{enumerate}
+
+\subsection*{2 流动性偏好函数}
+\[
+\frac{M^d}{P} = f(\underset{-}{i},\;\underset{+}{Y})
+\]
+实际货币需求与利率 $i$ 负相关、与实际收入 $Y$ 正相关。
+
+\begin{figure}[!htbp]
+\centering
+\caption{货币需求曲线：利率变动沿曲线移动，收入变动使曲线移动}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig19.pdf}}
+\end{figure}
+\subsection*{3 流通速度因此成为变量}
+\begin{center}
+$\dfrac{M^d}{P}=f(i,Y)$ $\rightarrow$ $M^d = P\,f(i,Y)$ $\rightarrow$ 货币市场均衡 $M = M^d$：$M = P\,f(i,Y)$ $\rightarrow$ 代入 $V=\dfrac{PY}{M}$
+\end{center}
+
+\[
+V = \frac{PY}{M} = \frac{PY}{P\,f(i,Y)} = \frac{Y}{f(i,Y)}
+\]
+
+\par\medskip\textbf{结论：}
+\begin{enumerate}
+  \item 货币流通速度\textbf{不是常数}；
+  \item 假定 $Y$ 不变，\textbf{利率上升} $\rightarrow$ $f$ 下降（人们减少持有的货币）$\rightarrow$ \textbf{$V$ 上升}，货币周转率上升。
+\end{enumerate}
+由于利率是顺周期的（繁荣时上升、衰退时下降），凯恩斯理论还能解释流通速度的\textbf{顺周期}现象。
+
+\section{中国的利率调整}
+\begin{figure}[!htbp]
+\centering
+\caption{人民币贷款基准利率（一年期）走势图课件第 15 页}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/mb-fig06.jpg}}
+\end{figure}
+图中可以读出几次重要的利率调整：
+
+\begin{itemize}
+  \item \textbf{1997—1998 年}：东南亚金融危机，央行四次下调贷款基准利率；
+  \item \textbf{2006 年 4 月 28 日}：为抑制经济局部过热，上调贷款基准利率（一年期由 5.58\% 上调至 5.85\%），此后进入加息周期；
+  \item \textbf{2008 年}：国际金融危机，央行五次下调贷款基准利率；
+  \item \textbf{2014 年 11 月 21 日}：为应对经济下行压力，下调贷款基准利率（一年期由 6\% 下调至 5.6\%），此后继续下调。
+\end{itemize}
+2020 年以来，面对新冠疫情冲击和复杂严峻的外部环境：2020 年中国人民银行全面下调存款准备金率一次，并对中小银行进行了两次定向降准；2021 年两次全面降准。2020 年中国 GDP 实际增长 2.3\%，是全球主要经济体中唯一实现正增长的国家，也是少数实施正常货币政策的主要经济体之一。
+
+\section{凯恩斯理论的进一步发展：交易需求也受利率影响}
+凯恩斯原来认为交易性货币需求只取决于收入。后来的经济学家（鲍莫尔、托宾）指出：\textbf{交易性货币需求同样对利率敏感}。看一个例子。
+
+\textbf{情形 (a)}：史密斯每月初收到 3000 美元，并在一个月内以固定速度用于交易。若他把 3000 美元全部以现金持有，货币余额从 3000 线性降到 0，平均持有 1500 美元，利息收入为 0。
+
+\textbf{情形 (b)}：月初只持有 1500 美元现金，其余 1500 美元购买国债（每月利率 1\%）；半个月后现金用完，卖出国债换成现金。国债持有半个月，利息：
+
+\[
+1500\times\frac{15}{30}\times 1\% = 7.5 \text{ 美元}
+\]
+\textbf{情形 (c)}：月初持有 1000 美元现金、2000 美元国债；每过 10 天卖出 1000 美元国债。利息：
+
+\[
+2000\times\frac{10}{30}\times1\% + 1000\times\frac{10}{30}\times1\% = 10 > 7.5
+\]
+\begin{figure}[!htbp]
+\centering
+\caption{史密斯的现金余额：持有国债越多、变现越频繁，平均货币持有越少}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig20.pdf}}
+\end{figure}
+
+\par\medskip\textbf{结论：}持有现金的机会成本是放弃的利息。\textbf{利率越高}，把钱先放在国债上、分次变现带来的利息收益越大，人们越愿意\textbf{减少平均现金持有}（承担更多交易成本、更频繁地变现）。因此：
+
+\begin{itemize}
+  \item 货币需求的\textbf{交易部分}与利率水平\textbf{负相关}；
+  \item 货币的\textbf{预防需求}同样与利率\textbf{负相关}（持有预防性现金的机会成本也是利息）。
+\end{itemize}
+
+
+\par\medskip\textbf{为什么不会无限频繁地变现？：}每次买卖国债都有交易成本（手续费、时间、精力）。人们在“多赚利息”和“多付交易成本”之间权衡：利率越高，越值得多跑几次；利率很低时，干脆持有现金。这就是交易性货币需求对利率敏感的微观基础。
+
+\section{现实中的应用：分期“费率”不等于利率}
+课件第 21—26 页用\textbf{人民币贷款基准利率表（表 1）}与\textbf{工商银行房屋装修分期广告}做了一个极易踩坑的理财对照：
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}Xc@{}}
+\toprule
+\textbf{贷款项目（人民币贷款基准利率表）} & \textbf{年利率（\%）} \\
+\midrule
+一、短期贷款：一年以内（含一年） & \textbf{4.35} \\
+二、中长期贷款：一年至五年（含五年） & 4.75 \\
+二、中长期贷款：五年以上 & 4.90 \\
+三、个人住房公积金贷款：五年以下（含五年） & 2.75 \\
+三、个人住房公积金贷款：五年以上 & 3.25 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+工商银行“房屋装修分期”宣传“\textbf{费率低：每月每万元仅需 25 元}”（最长可分 8 年 96 期，最高 100 万），以 10 万元、12 期为例：
+
+\begin{itemize}
+  \item 每月手续费：$100000\times 3\%\div 12 = 250$ 元（表面年“费率” 3\%）
+  \item 每月还本：$100000\div 12\approx 8333$ 元
+  \item 每月需偿还：$8333 + 250 = 8583$ 元
+\end{itemize}
+对比表 1 中一年期短期贷款基准利率 \textbf{4.35\%}，3\% 的“费率”看起来便宜一大截。但真相在于：\textbf{手续费始终按 10 万元（矩形面积）全额计收，而你实际占用的本金逐月递减，最后只剩最后一个月的 8333 元（三角形面积，大约只有矩形的一半！）}。
+
+\begin{figure}[!htbp]
+\centering
+\caption{分期贷款每月尚欠本金逐月递减，但手续费始终按 10 万元计}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig21.pdf}}
+\end{figure}
+
+\par\medskip\textbf{补充计算：实际资金成本：}全年平均实际占用资金约为 $\dfrac{100000 + 8333}{2}\approx 5.4$ 万元，而全年手续费为 3000 元，粗算实际年利率 $\approx 3000/54167\approx 5.5\%$。用内部收益率精确计算（现值 10 万元、每月还款 8583.33 元、12 期），月利率约 0.458\%，\textbf{名义年利率约 5.5\%}，高于 4.35\% 的基准利率，约为宣传“费率”的 1.8 倍。
+
+这与史密斯的现金余额图是同一个道理：\textbf{资金是随时间逐渐减少的}，计算成本或收益时必须看平均余额（图中三角形面积），而不是期初金额。
+
+\section{随堂练习}
+
+\ex{选择题}
+\begin{enumerate}
+  \item 假设货币流通速度不变，$M$ 每年增长 6\%，$Y$ 每年增长 2\%，通货膨胀率为（ ）。A. 1\%　B. 2\%　C. 3\%　D. 4\%
+  \item 在费雪的货币数量论中，货币流通速度决定于（ ）。A. 经济体中影响个人交易、支付的制度因素　B. 实际 GDP　C. 利率　D. 价格水平
+  \item 古典经济学家相信，若货币数量翻番，则（ ）。A. 货币流通速度将会下降　B. 价格将会翻番　C. 价格将会保持不变　D. 实际产出将会翻番
+\end{enumerate}
+
+
+\sol
+\begin{enumerate}
+  \item \textbf{D}：$\pi \approx \%\Delta M - \%\Delta Y = 6\% - 2\% = 4\%$。
+  \item \textbf{A}：费雪认为 $V$ 由制度和技术因素决定，短期内稳定。
+  \item \textbf{B}：$V$、$Y$ 不变，$M$ 翻番则 $P$ 翻番。
+\end{enumerate}
+
+
+\ex{计算题}
+\begin{enumerate}
+  \item 货币供给 $M$ 一直以每年 10\% 的速度增长，名义 GDP 即 $PY$ 一直以每年 20\% 的速度增长。数据（单位：十亿美元）：2010 年 $M=100$、$PY=1000$；2011 年 $M=110$、$PY=1200$；2012 年 $M=121$、$PY=1440$。计算每年的货币流通速度。流通速度按什么比率增长？
+  \item 当货币流通速度为常量 5，且货币供给从 2000 亿美元增至 3000 亿美元时，名义 GDP 如何变化？
+  \item 当货币供给按 20\% 的速度增长，且货币流通速度下降 30\% 时，名义 GDP 将发生什么变化？
+\end{enumerate}
+
+
+\sol
+\begin{enumerate}
+  \item $V_{2010}=1000/100=10$；$V_{2011}=1200/110\approx 10.91$；$V_{2012}=1440/121\approx 11.90$。增长率 $=\dfrac{1.20}{1.10}-1\approx 9.09\%$（近似为 $20\%-10\%=10\%$）。
+  \item $PY = MV$：由 $2000\times5 = 10000$ 亿美元增至 $3000\times5 = 15000$ 亿美元，名义 GDP \textbf{增加 5000 亿美元（+50\%）}。
+  \item $PY' = (1.2M)(0.7V) = 0.84\,MV$，名义 GDP \textbf{下降 16\%}（近似算法 $20\%-30\% = -10\%$ 误差较大，变动幅度大时应精确计算）。
+\end{enumerate}
+
+\section*{本章速查}
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.95\hsize\raggedright\arraybackslash}X>{\hsize=1.25\hsize\raggedright\arraybackslash}X>{\hsize=0.62\hsize\raggedright\arraybackslash}X>{\hsize=1.17\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{理论} & \textbf{货币需求函数} & \textbf{利率是否影响 $M^d$} & \textbf{流通速度 $V$} \\
+\midrule
+费雪货币数量论 & $M^d = k\,PY$，$k = 1/V$ & 否 & 常数（制度决定） \\
+凯恩斯流动性偏好 & $\dfrac{M^d}{P}=f(\underset{-}{i},\underset{+}{Y})$ & 是（负相关） & $V=\dfrac{Y}{f(i,Y)}$，随 $i$ 上升而上升，顺周期 \\
+鲍莫尔–托宾（进一步发展） & 交易性、预防性需求也与 $i$ 负相关 & 是 & — \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\begin{itemize}
+  \item 交易方程式：$MV = PY$；增长率形式：$\%\Delta M + \%\Delta V \approx \%\Delta P + \%\Delta Y$
+  \item 中国 1978—2003：$V$ 下降至约 0.35 倍（M0），经济货币化吸收了大量货币
+  \item 美国数据：$V$ 波动大、顺周期，数量论“$V$ 不变”短期不成立
+\end{itemize}
+
+\clearpage
+
+\lecture{第 20 章}{ IS-LM 模型}{计划支出与总需求四要素（消费、投资、政府购买、净出口），金融摩擦与动物精神，利率--汇率--净出口机制，凯恩斯交叉图与支出/税收/平衡预算乘数，IS 曲线与 LM 曲线推导，两市场同时均衡与失衡调整}{米什金《货币金融学》第 20 章；课程课件 \texttt{Lesson4.第20章.pdf}（41 页）}
+\textbf{本章主线}：在\textbf{价格水平固定}的短期中，总产出 $Y$ 和利率 $i$ 是怎样同时决定的？\textbf{IS 曲线}描述产品市场均衡（总产出 = 计划支出）时利率与产出的组合；\textbf{LM 曲线}描述货币市场均衡（货币需求 = 货币供给）时的组合；两线交点给出均衡的 $(Y^*, i^*)$。本章先用凯恩斯交叉图讲清产品市场均衡与乘数，再推导 IS 和 LM。
+
+
+\par\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 总需求（计划支出）的四个组成部分及其函数形式
+  \item 产品市场均衡 $Y = Y^{ad}$；凯恩斯交叉图；非计划存货如何推动调整
+  \item 支出乘数 $\dfrac{1}{1-mpc}$、税收乘数 $-\dfrac{mpc}{1-mpc}$、平衡预算乘数 = 1
+  \item IS 曲线方程的推导、为什么向下倾斜、哪些因素使其移动（数值例题 $Y=12-i$）
+  \item LM 曲线为什么向上倾斜；IS-LM 均衡及失衡点的调整方向
+\end{itemize}
+
+\section{计划支出与总需求}
+\textbf{引入：中国的居民消费率}。消费是总需求最大的组成部分，但中国居民消费率明显低于世界平均水平，且 2000 年后持续下降：
+
+\begin{table}[H]
+\centering
+\caption{中国与世界主要国家、经济体的居民消费率（\%，居民消费占 GDP 比重；数据来源：世界银行《世界发展指标》）}
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{} & \textbf{2000} & \textbf{2001} & \textbf{2002} & \textbf{2003} & \textbf{2004} & \textbf{2005} & \textbf{2006} & \textbf{2007} & \textbf{2008} & \textbf{平均} \\
+\midrule
+中国 & 46.69 & 45.66 & 43.97 & 41.85 & 40.22 & 38.10 & 35.21 & 35.96 & 34.94 & 40.29 \\
+美国 & 69.00 & 69.85 & 70.25 & 70.37 & 70.14 & 70.10 & 69.91 & 70.21 & 70.82 & 70.07 \\
+世界 & 61.37 & 61.96 & 61.93 & 61.74 & 61.23 & 61.08 & 60.61 & 60.49 & 61.06 & 61.27 \\
+OECD 国家 & 62.11 & 62.70 & 62.88 & 62.86 & 62.52 & 62.53 & 62.21 & 62.03 & 62.56 & 62.49 \\
+中低收入国家 & 60.60 & 61.04 & 59.93 & 59.14 & 57.84 & 57.19 & 55.72 & 55.91 & 56.08 & 58.16 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+}
+\end{table}
+\begin{figure}[!htbp]
+\centering
+\caption{1960—2000 年中国居民平均消费倾向（三角，左轴）与储蓄率（圆点，右轴）课件第 3 页，数据来源：Modigliani 和 Cao（2004）}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/mb-fig07.jpg}}
+\end{figure}
+
+\par\medskip\textbf{计划支出与总需求：}\textbf{计划支出}：家庭、企业、政府以及外国人\textbf{希望}用于本国生产的产品和服务的支出。凯恩斯认为，\textbf{总需求}（在给定价格水平下对本国产品和服务的总需求量）等于计划支出，是四类支出之和：
+
+\[
+Y^{ad} = C + I + G + NX
+\]
+\begin{itemize}
+  \item \textbf{消费支出 $C$}：消费者对产品和服务的总需求；
+  \item \textbf{计划投资支出 $I$}：企业对新的实物资本以及新住宅的计划支出；
+  \item \textbf{政府购买 $G$}：各级政府对产品和服务的支出，\textbf{不包括转移支付}（易错提醒：政府发的养老金、失业救济金等转移支付没有直接购买任何产品和服务，它们通过增加居民可支配收入 $Y_D = Y - T$ 间接影响消费 $C$，而不计入 $G$）；
+  \item \textbf{净出口 $NX$}：外国对本国产品和服务的净支出 = 出口 $-$ 进口。
+\end{itemize}
+
+\section{总需求的组成部分}
+\subsection*{1 消费支出}
+收入可能是决定消费的最重要因素：收入增加，用于消费的钱更多。\textbf{可支配收入} $Y_D = Y - T$。
+
+
+\par\medskip\textbf{消费函数：}
+\[
+C = \bar C + mpc\times Y_D = \bar C + mpc\times(Y - T)
+\]
+\begin{itemize}
+  \item $\bar C$：\textbf{自主性消费支出}，外生变量，与消费者对未来收入和家庭财富的乐观程度有关；
+  \item $mpc$：\textbf{边际消费倾向}，可支配收入每增加 1 美元引起的消费变动，凯恩斯假定 $0<mpc<1$ 且为常量。
+\end{itemize}
+
+\subsection*{2 计划投资支出}
+计划投资包括两类：
+
+\begin{itemize}
+  \item \textbf{固定资产投资}：企业对设备（机器、计算机、飞机等）、建筑物（工厂、办公楼、购物中心等）的计划支出，以及对新居民住宅的计划支出；
+  \item \textbf{存货投资}：企业增加原材料、零部件和最终产品持有量的支出，按一定时期内持有量的变动计算。
+\end{itemize}
+\textbf{投资与利率}：只有预期实物资本的投资收益高于为投资举债的利息成本，企业才会投资。
+
+\begin{itemize}
+  \item 实际利率较高（如 10\%）时，很少有项目的收益能超过借款成本，计划投资较低；
+  \item 实际利率较低（如 1\%）时，许多项目都有利可图，计划投资提高。
+\end{itemize}
+\begin{center}
+融资利率上升 $\rightarrow$ 投资减少 $\rightarrow$ 总需求下降
+\end{center}
+
+这就是凯恩斯模型中“\textbf{投资函数向下倾斜}”的原因，也是货币政策通过利率影响总需求、产出和就业的重要机制。
+
+\textbf{动物精神}：凯恩斯认为计划投资还受到对未来经营前景预期的显著影响。乐观的企业增加支出，悲观的企业削减支出。因此投资中有一部分是\textbf{自主性投资} $\bar I$，完全外生，无法用模型中的产出、利率解释；它受时而乐观、时而悲观的情绪影响，凯恩斯称之为“\textbf{动物精神}”，并认为这是总需求波动的主要来源。
+
+
+\par\medskip\textbf{投资函数：}
+\[
+I = \bar I - d\,r_i,\qquad r_i = i + \bar f \;\Longrightarrow\; I = \bar I - d\,(i+\bar f)
+\]
+\begin{itemize}
+  \item $d$：投资对实际利率的敏感程度；
+  \item $r_i$：投资的实际借款成本，不仅包括央行控制的安全短期利率 $i$，还包括\textbf{金融摩擦} $\bar f$——由逆向选择、道德风险等阻碍金融市场有效运转的因素造成的额外成本。金融摩擦使贷款人更难判断借款人的信誉，需要收取更高利率以弥补违约风险。
+\end{itemize}
+
+\subsection*{3 政府购买和税收}
+假定二者都是外生变量：$G = \bar G$，$T = \bar T$。
+
+\subsection*{4 净出口}
+\textbf{实际利率与净出口}：利率通过\textbf{汇率}影响净出口。
+
+\begin{center}
+本国利率$\uparrow$ $\rightarrow$ 本币资产更具吸引力，对本币需求增加 $\rightarrow$ 本币升值 $\rightarrow$ 本国产品对外国人更贵、外国产品对本国人更便宜 $\rightarrow$ 出口$\downarrow$ 进口$\uparrow$，$NX$$\downarrow$
+\end{center}
+
+\begin{center}
+以中国为例：中国利率上升 $\rightarrow$ 人民币相对外币更具吸引力 $\rightarrow$ 对人民币需求增加 $\rightarrow$ 人民币汇率上升 $\rightarrow$ 本国产品更贵、外国产品更便宜 $\rightarrow$ 净出口下降。所以\textbf{利率与净出口负相关}。
+\end{center}
+
+\textbf{自主性净出口}：出口还受外国人对本国商品需求的影响，进口受本国居民对外国商品需求的影响。例如中国收成不好、希望买更多美国小麦，美国出口增加；巴西经济繁荣，巴西人有更多钱买美国商品，美国出口增加。这部分视为外生的 $\overline{NX}$。
+
+
+\par\medskip\textbf{净出口函数：}
+\[
+NX = \overline{NX} - x\,i
+\]
+$x$：净出口对利率的敏感程度。净出口与自主性净出口正相关，与利率负相关。
+
+\section{产品市场均衡}
+\subsection*{1 均衡条件}
+凯恩斯认为，当总产出等于总需求（计划支出）时实现均衡：
+
+\[
+Y = Y^{ad}
+\]
+此时生产者能卖出全部产出，\textbf{没有计划外的存货投资}，不需要调整生产。
+
+\begin{itemize}
+  \item 若 $Y > Y^{ad}$：生产的比人们想买的多 $\rightarrow$ 库存积压（非计划存货增加）$\rightarrow$ 企业减产 $\rightarrow$ 产出下降；
+  \item 若 $Y < Y^{ad}$：人们想买的比生产的多 $\rightarrow$ 供不应求（存货意外减少）$\rightarrow$ 企业扩大生产 $\rightarrow$ 产出上升；
+  \item 只有 $Y = Y^{ad}$：没有计划外的库存变动，经济才处于均衡。
+\end{itemize}
+\subsection*{2 无政府的封闭经济：凯恩斯交叉图}
+假定 $Y^{ad} = C + I$，$C = \bar C + mpc\times Y$。设 $\bar C = 200$、$mpc = 0.5$，投资固定为 300：
+
+\[
+C = 200 + 0.5Y,\qquad Y^{ad} = C + I = 500 + 0.5Y
+\]
+均衡：$Y = 500 + 0.5Y \Rightarrow Y^* = 1000$。
+
+\begin{figure}[!htbp]
+\centering
+\caption{凯恩斯交叉图：总需求线与 45$^\circ$ 线的交点决定均衡产出}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig22.pdf}}
+\end{figure}
+\subsection*{3 投资增加的乘数效应}
+\textbf{投资从 300 增至 400，产出增加多少？} $Y^{ad} = 600 + 0.5Y \Rightarrow Y = 1200$，产出增加 \textbf{200}，是投资增量的 2 倍。
+
+\textbf{为什么？}
+
+\begin{center}
+$I$$\uparrow$ $\rightarrow$ 等量的产出 $Y$$\uparrow$ $\rightarrow$ 收入增加使消费 $C$$\uparrow$（$C=\bar C+mpc\times Y$） $\rightarrow$ $Y$ 再$\uparrow$ …… $\rightarrow$ 最终产出增加更多
+\end{center}
+
+一般地：
+
+\[
+Y = C + I = \bar C + mpc\times Y + I \;\Longrightarrow\; Y = (\bar C + I)\times\frac{1}{1-mpc} = A\times\frac{1}{1-mpc}
+\]
+$A = \bar C + I$ 为\textbf{自主性支出}，$\dfrac{1}{1-mpc}$ 为\textbf{支出乘数}。本例 $mpc = 0.5$，乘数为 2，$\Delta Y = 2\times100 = 200$。
+
+\subsection*{4 政府的作用}
+
+\ex{思考题（5 分钟）} 政府增加了 4 万亿的支出，同时为了弥补财政支出，也增收了 4 万亿的税收。这个刺激方案是否有效？请结合图形以及公式推演进行分析。
+
+\[
+\begin{aligned}
+Y = Y^{ad} &= C + I + G = [\bar C + mpc\times Y_D] + I + G\\
+&= [\bar C + mpc\times(Y-T)] + I + G = \bar C + mpc\times Y - mpc\times T + I + G
+\end{aligned}
+\]
+\[
+Y = \frac{1}{1-mpc}\,[\bar C + I + G] - \frac{mpc}{1-mpc}\,T
+\]
+
+\par\medskip\textbf{两个乘数：}
+\begin{itemize}
+  \item \textbf{政府购买乘数}：$\dfrac{\Delta Y}{\Delta G} = \dfrac{1}{1-mpc}$
+  \item \textbf{税收乘数}：$\dfrac{\Delta Y}{\Delta T} = -\dfrac{mpc}{1-mpc}$
+\end{itemize}
+由于 $\dfrac{1}{1-mpc} > \dfrac{mpc}{1-mpc}$，等额增支增税的\textbf{净效应为正}：
+
+\[
+\Delta Y = \frac{1}{1-mpc}\Delta G - \frac{mpc}{1-mpc}\Delta T = \frac{1-mpc}{1-mpc}\times 4 = 4 \text{ 万亿}
+\]
+\textbf{平衡预算乘数 = 1}，刺激方案是\textbf{有效的}。原因：政府购买的 4 万亿全部直接成为总需求，而增税 4 万亿只使消费减少 $mpc\times4$，有一部分本来是储蓄。
+
+\begin{figure}[!htbp]
+\centering
+\caption{投资增加与政府购买、税收的效果（mpc = 0.5）}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig23.pdf}}
+\end{figure}
+图 20-3(b)：$G = 400$ 使总需求线上移 400，产出从 1000 增至 1800（乘数 2）；再征税 $T = 400$，总需求线下移 $mpc\times T = 200$，产出降至 1400。合计：等额增支增税 400，产出增加 400。
+
+\subsection*{5 国际贸易的作用：完整的产品市场均衡}
+把各部分代入均衡条件：
+
+\[
+\begin{aligned}
+Y &= \bar C + mpc\times(Y-\bar T) + \bar I - d(i+\bar f) + \bar G + \overline{NX} - x\,i\\
+Y - mpc\times Y &= \bar C + \bar I - d\bar f + \bar G + \overline{NX} - mpc\times\bar T - (d+x)\,i
+\end{aligned}
+\]
+
+\par\medskip\textbf{IS 曲线方程：}
+\[
+Y = \left(\bar C + \bar I - d\bar f + \bar G + \overline{NX} - mpc\times\bar T\right)\frac{1}{1-mpc} - \frac{d+x}{1-mpc}\,i
+\]
+简记为
+
+\[
+Y = \frac{1}{1-mpc}\,[\bar A - b\,i],\qquad \bar A = \bar C + \bar I - d\bar f + \bar G + \overline{NX} - mpc\,\bar T,\quad b = d + x
+\]
+
+\section{理解 IS 曲线}
+\subsection*{1 方程的含义}
+$mpc$ 在 0 与 1 之间，因此 $\dfrac{1}{1-mpc} > 0$。
+
+\begin{itemize}
+  \item \textbf{第一项}说明：在任一给定的实际利率水平上，自主性消费、投资、政府购买、净出口的增加，以及税收和金融摩擦的降低，都会导致产出上升——这是关于 \textbf{IS 曲线位移}的信息；
+  \item \textbf{第二项}表明：实际利率上升导致总产出下降——这是关于\textbf{沿着 IS 曲线移动}的信息。
+\end{itemize}
+\subsection*{2 数值例题}
+
+\ex{例题} 已知 $\bar C = 1.4$ 万亿美元，$\bar I = 1.2$，$\bar G = 3.0$，$\bar T = 3.0$，$\overline{NX} = 1.3$，$\bar f = 1$，$mpc = 0.6$，$d = 0.3$，$x = 0.1$。求 IS 曲线。
+
+
+\sol $\bar A = 1.4 + 1.2 - 0.3\times1 + 3.0 + 1.3 - 0.6\times3.0 = 4.8$
+
+$\dfrac{1}{1-mpc} = \dfrac{1}{0.4} = 2.5$，$\dfrac{d+x}{1-mpc} = \dfrac{0.4}{0.4} = 1$
+
+\[
+Y = 2.5\times4.8 - 1\times i = 12 - i
+\]
+
+\begin{figure}[!htbp]
+\centering
+\caption{IS 曲线 Y = 12 $-$ r 的数值例子及其位移}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig24.pdf}}
+\end{figure}
+\textbf{IS 曲线向下倾斜}。在 IS 曲线的右上方（如 G 点：$r = 3$、$Y = 10 > 9$），产出大于该利率下的计划支出，\textbf{产品存在超额供给}，存货积压，产出减少，向 A 点移动；在左下方（如 H 点：$r = 1$、$Y = 10 < 11$），\textbf{产品存在超额需求}，产出增加，向 B 点移动。
+
+\section{推动 IS 曲线位移的因素}
+\subsection*{1 以政府购买变动为例}
+其他条件不变，$\bar G$ 从 3.0 万亿增至 4.0 万亿：$\bar A = 5.8$，IS 曲线变为
+
+\[
+Y = 2.5\times5.8 - i = 14.5 - i
+\]
+\begin{center}
+政府购买增加导致总需求增加，在任一利率下均衡产出都上升 $2.5\times1 = 2.5$ 万亿，\textbf{IS 曲线右移}（A $\rightarrow$ C，B $\rightarrow$ D）；反之，政府购买减少使 IS 左移。
+\end{center}
+
+\subsection*{2 位移因素汇总}
+\begin{table}[H]
+\centering
+\caption{推动 IS 曲线位移的因素（只列出上升情形，下降时方向相反）}
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.88\hsize\raggedright\arraybackslash}Xc>{\hsize=0.67\hsize\raggedright\arraybackslash}X>{\hsize=1.45\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{变量} & \textbf{变量的变动} & \textbf{IS 曲线的移动} & \textbf{原因（由 IS 方程第一项判断）} \\
+\midrule
+自主性消费 $\bar C$ & $\uparrow$ & 右移 & 任一利率下 $Y^{ad}$$\uparrow$ \\
+自主性投资 $\bar I$ & $\uparrow$ & 右移 & 任一利率下 $Y^{ad}$$\uparrow$ \\
+政府购买 $\bar G$ & $\uparrow$ & 右移 & 任一利率下 $Y^{ad}$$\uparrow$ \\
+税收 $\bar T$ & $\uparrow$ & \textbf{左移} & 可支配收入$\downarrow$，$C$$\downarrow$ \\
+自主性净出口 $\overline{NX}$ & $\uparrow$ & 右移 & 任一利率下 $Y^{ad}$$\uparrow$ \\
+金融摩擦 $\bar f$ & $\uparrow$ & \textbf{左移} & 投资的实际借款成本$\uparrow$，$I$$\downarrow$ \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{产品市场的均衡：IS 曲线的推导直觉}
+\begin{itemize}
+  \item \textbf{利率与计划投资}：$I = \bar I - d(i+\bar f)$，负相关；
+  \item \textbf{利率与净出口}：负相关（利率 $\rightarrow$ 汇率 $\rightarrow$ 净出口，见 2.4）。
+\end{itemize}
+假设 $i_1 < i_2 < i_3$：
+
+\begin{center}
+$I_1 > I_2 > I_3$，$NX_1 > NX_2 > NX_3$ $\rightarrow$ $Y_1^{ad} > Y_2^{ad} > Y_3^{ad}$ $\rightarrow$ 产品市场均衡 $Y = Y^{ad}$（总需求 = 总供给） $\rightarrow$ $Y_1 > Y_2 > Y_3$
+\end{center}
+
+省略中间过程：$i_1 < i_2 < i_3 \Rightarrow Y_1 > Y_2 > Y_3$。因此在均衡点上，\textbf{利率与产出呈负相关关系}。
+
+\begin{figure}[!htbp]
+\centering
+\caption{从凯恩斯交叉图推导 IS 曲线}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig25.pdf}}
+\end{figure}
+\section{货币市场的均衡：LM 曲线}
+\textbf{推导}（假设货币供给量固定不变）：由第 19 章，货币需求与收入正相关、与利率负相关。\textbf{在给定的利率水平下，更高的总产出意味着更多的货币需求}：
+
+\begin{itemize}
+  \item 产出从 $Y_1$ 增至 $Y_2$、$Y_3$ $\rightarrow$ 货币需求曲线右移 $M^d(Y_1)\to M^d(Y_2)\to M^d(Y_3)$；
+  \item 货币供给 $\bar M/P$ 固定 $\rightarrow$ 要恢复货币市场均衡，利率必须上升：$i_1 < i_2 < i_3$；
+  \item 把 $(Y_1,i_1)$、$(Y_2,i_2)$、$(Y_3,i_3)$ 连起来，就是\textbf{向上倾斜的 LM 曲线}。
+\end{itemize}
+\begin{figure}[!htbp]
+\centering
+\caption{从货币市场推导 LM 曲线}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig26.pdf}}
+\end{figure}
+LM 曲线左上方（如 A 点）：给定产出下利率过高，货币需求小于供给，\textbf{货币超额供给}，人们用多余的钱买债券，债券价格上升、利率下降；右下方（如 B 点）：\textbf{货币超额需求}，人们卖出债券换取货币，利率上升。
+
+\section{产品市场与货币市场的同时均衡：IS-LM 模型}
+\begin{figure}[!htbp]
+\centering
+\caption{IS-LM 模型：交点 E 同时实现两个市场的均衡}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig27.pdf}}
+\end{figure}
+IS 与 LM 的交点 $E$ 决定了均衡总产出 $Y^*$ 与均衡利率 $i^*$。不在 $E$ 点时，经济会自动调整：
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.75\hsize\raggedright\arraybackslash}X>{\hsize=1.15\hsize\raggedright\arraybackslash}X>{\hsize=1.10\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{点} & \textbf{位置} & \textbf{失衡状态} & \textbf{调整} \\
+\midrule
+A & 在 IS 上、LM 上方 & 产品市场均衡，\textbf{货币超额供给} & 利率下降，沿 IS 向 E 移动 \\
+B & 在 LM 上、IS 右方 & 货币市场均衡，\textbf{产品超额供给} & 产出下降，沿 LM 向 E 移动 \\
+C & 在 IS 上、LM 下方 & 产品市场均衡，\textbf{货币超额需求} & 利率上升，沿 IS 向 E 移动 \\
+D & 在 LM 上、IS 左方 & 货币市场均衡，\textbf{产品超额需求} & 产出上升，沿 LM 向 E 移动 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{思考题}
+
+\ex{第 1 题} 假设边际消费倾向为 0.5，为使产出水平增加 10000 亿美元，政府支出需要增加多少？
+
+
+\sol 政府购买乘数 $=\dfrac{1}{1-0.5} = 2$，$\Delta G = \dfrac{10000}{2} =$ \textbf{5000 亿美元}。（凯恩斯交叉框架，利率不变。）
+
+
+\ex{第 2 题} 如果 $mpc = 0.5$，政府决定调整税收，使总产出增加 4000 亿美元。税收应当变化多少？
+
+
+\sol 税收乘数 $=-\dfrac{0.5}{1-0.5} = -1$，$\Delta T = \dfrac{4000}{-1} = -4000$，即\textbf{减税 4000 亿美元}。
+
+
+\ex{第 3 题} 当 $mpc = 0.5$ 时，如果政府支出与税收同时减少 3000 亿美元，总产出如何变化？解释你的答案。
+
+
+\sol 两个乘数效应相加：$\Delta Y = \dfrac{1}{1-mpc}\Delta G - \dfrac{mpc}{1-mpc}\Delta T = 2\times(-3000) - 1\times(-3000) = -3000$，\textbf{总产出减少 3000 亿美元}。政府少买 3000 亿直接减少总需求 3000 亿并经乘数放大为 6000 亿；减税 3000 亿只使消费增加 $0.5\times3000$、经乘数放大为 3000 亿，两者相抵，净减少 3000 亿（平衡预算乘数为 1）。
+
+\section*{本章速查}
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.43\hsize\raggedright\arraybackslash}X>{\hsize=1.57\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{内容} & \textbf{公式/要点} \\
+\midrule
+总需求 & $Y^{ad} = C + I + G + NX$ \\
+消费 & $C = \bar C + mpc(Y - T)$ \\
+投资 & $I = \bar I - d(i + \bar f)$ \\
+净出口 & $NX = \overline{NX} - x\,i$ \\
+产品市场均衡 & $Y = Y^{ad}$；$Y>Y^{ad}$ 存货积压、减产 \\
+乘数 & 支出 $\frac{1}{1-mpc}$；税收 $-\frac{mpc}{1-mpc}$；平衡预算 = 1 \\
+IS 曲线 & $Y = \frac{1}{1-mpc}\left[\bar A - (d+x)i\right]$，向下倾斜；$\bar C,\bar I,\bar G,\overline{NX}$$\uparrow$ 或 $\bar T,\bar f$$\downarrow$ $\rightarrow$ 右移 \\
+LM 曲线 & 货币市场均衡；$Y$$\uparrow$ $\rightarrow$ $M^d$$\uparrow$ $\rightarrow$ $i$$\uparrow$，向上倾斜 \\
+IS-LM & 交点决定 $(Y^*, i^*)$；IS 上方/右方产品过剩，LM 上方/左方货币过剩 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\clearpage
+
+\lecture{第 21 章}{IS-LM 模型中的货币政策与财政政策}{IS 与 LM 曲线的位移因素与斜率决定，扩张性财政政策（挤出效应）与货币政策传导，古典情形（LM 垂直）、流动性陷阱（LM 水平）与一般情形政策有效性比较，长期 IS-LM 与长期货币中性，由 IS-LM 推导总需求曲线 AD}{米什金《货币金融学》第 21 章；课程课件 \texttt{Lesson5.第21章.pdf}（37 页）}
+\textbf{本章主线}：用第 20 章建立的 IS-LM 模型做政策分析。先弄清哪些因素使 IS、LM 移动以及曲线斜率由什么决定；再比较财政政策与货币政策的效果——关键是\textbf{挤出效应}的强弱，它取决于 IS 与 LM 的斜率（古典情形、凯恩斯流动性陷阱、一般情形）；然后放开价格，看长期中政策为何失效；最后由 IS-LM 推导出\textbf{总需求曲线 AD}，为第 22 章做准备。
+
+
+\par\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 使 IS 位移的六个因素、使 LM 位移的两个因素；IS 与 LM 斜率的决定因素
+  \item 财政扩张、货币扩张的图形分析与传导过程；\textbf{挤出效应}
+  \item 三种情形：LM 垂直（古典）、LM 水平（流动性陷阱）、一般情形下两种政策的有效性
+  \item 挤出效应的强弱与 IS、LM 斜率的关系
+  \item 长期 IS-LM：长期货币中性；财政政策长期完全挤出
+  \item 由 IS-LM 推导 AD 曲线；AD 曲线的位移因素
+\end{itemize}
+
+\section{导致 IS 曲线位移的因素}
+由第 20 章：
+
+\[
+Y^{ad} = Y = C + I + G + NX = \bar C + mpc(Y-\bar T) + \bar I - d(i+\bar f) + \bar G + \overline{NX} - x\,i
+\]
+\[
+Y = \frac{1}{1-mpc}\Big[\underbrace{(\bar C - mpc\,\bar T + \bar I + \overline{NX} + \bar G - d\bar f)}_{\bar A} - \underbrace{(d+x)}_{b}\,i\Big] = \frac{1}{1-mpc}\,[\bar A - b\,i]
+\]
+\subsection*{1 位移因素（结合公式判断）}
+\begin{center}
+使 IS 曲线\textbf{位移}的因素都在 $\bar A$ 里：(1) 自主性消费支出的变动；(2) 自主性投资的变动；(3) 政府支出的变动；(4) 税收的变动；(5) 自主性净出口的变动；(6) 金融摩擦的变动。$\bar A$ 增加（$\bar C,\bar I,\bar G,\overline{NX}$$\uparrow$，或 $\bar T,\bar f$$\downarrow$）$\rightarrow$ 任一利率下 $Y$ 增加 $\rightarrow$ \textbf{IS 右移}。
+\end{center}
+
+\subsection*{2 斜率的决定因素}
+把 IS 写成以 $i$ 为纵轴的形式：
+
+\[
+i = \frac{\bar A}{d+x} - \frac{1-mpc}{d+x}\,Y,\qquad \text{斜率的绝对值} = \frac{1-mpc}{d+x}
+\]
+\begin{itemize}
+  \item $d$（投资对利率的敏感度）、$x$（净出口对利率的敏感度）\textbf{越小} $\rightarrow$ IS \textbf{越陡峭}；
+  \item $mpc$ \textbf{越小}（乘数越小）$\rightarrow$ IS \textbf{越陡峭}。
+\end{itemize}
+直觉：IS 陡峭，意味着利率变化对总需求的影响很小。
+
+\section{导致 LM 曲线位移的因素}
+使 LM 曲线位移的两种因素：\textbf{货币供给的变动}、\textbf{货币需求的自主性变动}。
+
+\subsection*{1 货币供给增加 \texorpdfstring{$\rightarrow$}{→} LM 右移}
+\begin{figure}[!htbp]
+\centering
+\caption{货币供给增加使 LM 曲线右移}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig28.pdf}}
+\end{figure}
+在产出 $Y_A$ 不变时，货币需求曲线 $M^d(Y_A)$ 不动；名义货币供给增加（价格不变），实际货币供给从 $M_1/P$ 增至 $M_2/P$，均衡利率从 $i_A$ 降至 $i_{A'}$。在每一个产出水平上利率都下降，\textbf{LM 曲线右移（下移）}。
+
+\subsection*{2 货币需求自主增加 \texorpdfstring{$\rightarrow$}{→} LM 左移}
+\begin{figure}[!htbp]
+\centering
+\caption{货币需求自主增加使 LM 曲线左移}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig29.pdf}}
+\end{figure}
+在产出 $Y_A$ 和货币供给不变时，人们在每一利率下想持有更多货币（例如债券风险上升、人们更偏好流动性），货币需求曲线右移，均衡利率从 $i_A$ 升至 $i_{A'}$，\textbf{LM 曲线左移（上移）}。反之，货币需求自主下降（如支付技术进步、人们更愿意持有债券）使 LM 右移。
+
+\subsection*{3 拓展：LM 曲线的斜率}
+把货币需求简化为 $M^d = kY - hi$，货币供给为 $M^s = \bar M/P$，货币市场均衡 $M^d = M^s$：
+
+\[
+\frac{\bar M}{P} = kY - hi \;\Longrightarrow\; i = \frac{k}{h}\,Y - \frac{1}{h}\,\frac{\bar M}{P},\qquad \text{斜率} = \frac{k}{h}
+\]
+
+\par\medskip\textbf{LM 斜率：}
+\begin{itemize}
+  \item $k$：收入对货币需求的敏感度，\textbf{越大 $\rightarrow$ LM 越陡}；
+  \item $h$：利率对货币需求的敏感度，\textbf{越大 $\rightarrow$ LM 越平}；
+  \item $\bar M$$\uparrow$：截距 $-\frac{1}{h}\frac{\bar M}{P}$ 下降，\textbf{LM 右移}。
+\end{itemize}
+
+\section{利率与总产出均衡水平的变化}
+\subsection*{1 对财政政策的反应（政府支出增加、税收减少）}
+\begin{figure}[!htbp]
+\centering
+\caption{扩张性财政政策：IS 右移，产出与利率都上升}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig30.pdf}}
+\end{figure}
+\textbf{为何利率上升？为何均衡产出的变动小于 IS 曲线的水平移动距离？}
+
+\begin{center}
+$G$$\uparrow$ 或 $T$$\downarrow$ $\rightarrow$ 总需求$\uparrow$（$Y^{ad}$$\uparrow$），产品市场均衡要求 $Y$$\uparrow$ $\rightarrow$ $M^d$$\uparrow$ 而 $M^s$ 不变，形成超额货币需求 $\rightarrow$ 要恢复货币市场均衡：$i$$\uparrow$ $\rightarrow$ $I$$\downarrow$、$NX$$\downarrow$ $\rightarrow$ 均衡产出增加小于 IS 的水平移动距离
+\end{center}
+
+利率上升抑制了投资和净出口，抵消了一部分财政扩张的效果——这就是\textbf{挤出效应}。
+
+\subsection*{2 对货币政策的反应（增加货币供应）}
+\begin{figure}[!htbp]
+\centering
+\caption{扩张性货币政策：LM 右移，利率下降、产出增加}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig31.pdf}}
+\end{figure}
+\begin{center}
+货币供给增加 $\rightarrow$ 形成超额的货币供给 $\rightarrow$ 人们用多余的钱购买债券 $\rightarrow$ 债券价格$\uparrow$，利率$\downarrow$ $\rightarrow$ $I$$\uparrow$、$NX$$\uparrow$ $\rightarrow$ 产出增加
+\end{center}
+
+\subsection*{3 七种因素汇总}
+\begin{table}[H]
+\centering
+\caption{导致 IS、LM 位移的因素及其对总产出与利率的影响（课件原表列示 7 项，此处补入金融摩擦 $\bar f$ 共 8 项；只列出上升情形，下降时方向相反）}
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.13\hsize\raggedright\arraybackslash}Xccc>{\hsize=0.87\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{因素} & \textbf{变动} & \textbf{$Y$ 的反应} & \textbf{$i$ 的反应} & \textbf{原因} \\
+\midrule
+自主性消费 $\bar C$ & $\uparrow$ & $\uparrow$ & $\uparrow$ & $C$$\uparrow$ $\rightarrow$ $Y^{ad}$$\uparrow$ $\rightarrow$ IS 右移 \\
+自主性投资 $\bar I$ & $\uparrow$ & $\uparrow$ & $\uparrow$ & $I$$\uparrow$ $\rightarrow$ $Y^{ad}$$\uparrow$ $\rightarrow$ IS 右移 \\
+政府支出 $\bar G$ & $\uparrow$ & $\uparrow$ & $\uparrow$ & $G$$\uparrow$ $\rightarrow$ $Y^{ad}$$\uparrow$ $\rightarrow$ IS 右移 \\
+税收 $\bar T$ & $\uparrow$ & $\downarrow$ & $\downarrow$ & $C$$\downarrow$ $\rightarrow$ $Y^{ad}$$\downarrow$ $\rightarrow$ IS 左移 \\
+自主性净出口 $\overline{NX}$ & $\uparrow$ & $\uparrow$ & $\uparrow$ & $NX$$\uparrow$ $\rightarrow$ $Y^{ad}$$\uparrow$ $\rightarrow$ IS 右移 \\
+金融摩擦 $\bar f$ \textit{(补充第 6 个 IS 因素)} & $\uparrow$ & $\downarrow$ & $\downarrow$ & $r_i = i+\bar f$$\uparrow$ $\rightarrow$ $I$$\downarrow$ $\rightarrow$ IS 左移 \\
+货币供给 $\bar M$ & $\uparrow$ & $\uparrow$ & $\downarrow$ & $M$$\uparrow$ $\rightarrow$ $i$$\downarrow$ $\rightarrow$ LM 右移 \\
+货币需求（自主） & $\uparrow$ & $\downarrow$ & $\uparrow$ & $M^d$$\uparrow$ $\rightarrow$ $i$$\uparrow$ $\rightarrow$ LM 左移 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{财政政策与货币政策的有效性比较}
+政府要扩大产出、降低失业、走出衰退，可以用\textbf{货币政策}（增加 $M$）或\textbf{财政政策}（增加 $G$ 或减少 $T$）。哪种更有效？
+
+\begin{itemize}
+  \item “\textbf{有效}” = 能改变均衡产出 $Y$；
+  \item “\textbf{无效}” = 对 $Y$ 没有影响（被完全抵消）。
+\end{itemize}
+\subsection*{1 情形一：古典主义情形（完全挤出）}
+古典学派认为货币是中性的，利率变化不改变真实产出；\textbf{货币需求对利率完全不敏感（$h = 0$）}：
+
+\[
+\frac{\bar M}{P} = kY - hi \;\xrightarrow{\;h=0\;}\; \frac{\bar M}{P} = kY
+\]
+也就是说，在既定的实际货币供给下，存在唯一的产出水平，不受利率影响——\textbf{LM 曲线是垂直的}。
+
+\begin{figure}[!htbp]
+\centering
+\caption{古典情形：LM 垂直时货币政策有效、财政政策无效}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig32.pdf}}
+\end{figure}
+\begin{itemize}
+  \item 财政扩张（IS 右移）无法推动产出上升，只会使利率上升，投资与净出口下降，其减少规模足以\textbf{完全抵消}扩张性支出——投资被\textbf{完全挤出}；
+  \item 货币扩张使 LM 右移，产出增加。
+\end{itemize}
+
+\par\medskip\textbf{结论：}\textbf{LM 曲线垂直时，货币政策有效，财政政策无效。}
+
+\subsection*{2 情形二：凯恩斯主义情形（流动性陷阱）}
+\textbf{货币需求对利率极端敏感（$h\to\infty$）}——流动性陷阱：
+
+\begin{itemize}
+  \item 在极低利率环境下，人们预期利率未来只会上升（已经低到不能再低）；
+  \item 因此宁可持有现金也不愿买债券（买债券担心利率上升导致债券价格下跌）；
+  \item 所以无论央行怎么增加货币供给，大家都只是把钱“握在手里”——货币供给的增加\textbf{无法降低利率}，也无法刺激投资。
+\end{itemize}
+\begin{figure}[!htbp]
+\centering
+\caption{流动性陷阱：LM 水平时货币政策无效、财政政策有效}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig33.pdf}}
+\end{figure}
+LM 曲线水平的含义：在既定利率下，货币供应有多少，公众就打算持有多少（一般对应利率很低的情形）；货币需求的利率弹性趋于无穷；货币供应增加\textbf{不会使 LM 曲线（的水平段）移动}。
+
+
+\par\medskip\textbf{结论：}\textbf{LM 曲线水平时，货币政策无效，财政政策有效}（利率不升，没有挤出）。
+
+\subsection*{3 情形三：一般情形（部分挤出）}
+\begin{itemize}
+  \item 政府支出增加时 LM 不变、IS 右移，$Y_1\to Y_2$；
+  \item 产出上升使交易性货币需求增加，在货币供给不变时利率上升；
+  \item 利率上升导致投资减少，削弱了财政扩张的效果；
+  \item 财政支出增加的\textbf{一部分被私人投资下降所抵消}——\textbf{部分挤出效应}。
+\end{itemize}
+这部分挤出主要通过\textbf{利率渠道}实现，两种政策都部分有效，效果取决于挤出效应的强弱。
+
+
+\par\medskip\textbf{除利率渠道外，还有其他挤出途径吗？：}
+\begin{itemize}
+  \item \textbf{金融市场型挤出}：政府发行公债筹资，吸收社会资金，私人可贷资金减少。即使利率变化不大，政府借款仍会挤占私人投资资源。
+  \item \textbf{资源型挤出}：经济接近充分就业时，政府增加投资会占用劳动力与原材料，使私人部门可用资源减少。
+\end{itemize}
+
+\subsection*{4 挤出效应的强弱取决于什么？}
+财政政策的有效性取决于挤出效应：财政扩张（$G$$\uparrow$）推动 IS 右移使 $Y$$\uparrow$；同时 $i$$\uparrow$ 抑制投资（$I$$\downarrow$），削弱政策效果。\textbf{挤出效应越强，财政政策越无效；挤出效应越弱，财政政策越有效。}
+
+\textbf{一方面，挤出效应受 LM 斜率影响}：
+
+\[
+\frac{\bar M}{P} = kY - hi \;\Longrightarrow\; i = \frac{k}{h}Y - \frac{1}{h}\frac{\bar M}{P}
+\]
+\begin{center}
+$h$ 小 $\rightarrow$ 货币需求对利率不敏感 $\rightarrow$ LM 陡峭。收入 $Y$$\uparrow$ 使交易性需求 $kY$$\uparrow$，$h$ 小时只有利率大幅上升（$hi$$\uparrow$ $\Rightarrow$ $i$ 大幅$\uparrow$）才能恢复均衡 $\rightarrow$ 挤出效应更强。
+\end{center}
+
+\begin{figure}[H]
+\centering
+\caption{LM 斜率与财政政策效果（IS 的水平移动距离相同）}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig34.pdf}}
+\end{figure}
+
+\par\medskip\textbf{LM 斜率的两个极端：}
+\begin{itemize}
+  \item LM 完全垂直（$h=0$）：货币政策有效，财政政策无效；
+  \item LM 完全水平（$h\to\infty$，斜率 = 0）：财政政策有效，货币政策无效；
+  \item \textbf{LM 越陡峭}（$h$ 越小）$\rightarrow$ 利率越容易上升 $\rightarrow$ 投资越容易被挤出 $\rightarrow$ \textbf{货币政策越有效，财政政策越无效}。
+\end{itemize}
+
+\textbf{另一方面，挤出效应受 IS 斜率影响}：
+
+\[
+i = \frac{\bar C + \bar I - d\bar f + \bar G + \overline{NX} - mpc\,\bar T}{d+x} - \frac{1-mpc}{d+x}\,Y
+\]
+\begin{center}
+$d$ 小 $\rightarrow$ 投资对利率不敏感 $\rightarrow$ IS 陡峭 $\rightarrow$ 利率上升对投资的抑制更小 $\rightarrow$ 挤出效应更弱 $\rightarrow$ \textbf{IS 越陡峭，财政政策越有效}。
+\end{center}
+
+\begin{figure}[H]
+\centering
+\caption{IS 斜率与财政政策效果（IS 的水平移动距离相同）}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig35.pdf}}
+\end{figure}
+
+\par\medskip\textbf{综上所述：}挤出效应由 IS 与 LM 的斜率\textbf{共同决定}：
+
+\begin{itemize}
+  \item \textbf{LM 平、IS 陡}——货币市场反应灵活（$h$ 大，利率不容易涨）、投资对利率迟钝（$d$ 小，涨了利率也挤不出多少投资）$\rightarrow$ \textbf{挤出弱 $\rightarrow$ 财政政策更有效}；
+  \item \textbf{LM 陡、IS 平}——货币市场僵化（$h$ 小，利率暴涨）、投资对利率敏感（$d$ 大，利率稍微一涨投资就大跌）$\rightarrow$ \textbf{挤出强 $\rightarrow$ 货币政策更有效}。
+\end{itemize}
+
+\textbf{中国实践}：2024 年 9 月中共中央政治局会议提出加大财政货币政策逆周期调节力度、实施有力度的降息。当前我国处于低通胀、低利率阶段 $\rightarrow$ 货币政策空间大；同时需要财政扩张对冲私营部门信心不足——体现了“\textbf{政策协同}”的 IS-LM 综合调节思想：财政扩张使 IS 右移，配合货币宽松使 LM 右移，可以在不推高利率（不产生挤出）的情况下扩大产出。
+
+\section{长期的 IS-LM 模型}
+短期中假定物价不变，产出由总需求决定；\textbf{长期中价格可以调整}，经济最终会回到\textbf{自然产出水平} $Y_n$：
+
+\begin{itemize}
+  \item 经济过热、产出高于自然水平 $\rightarrow$ 总需求太强 $\rightarrow$ 推高物价；
+  \item 产出低于自然水平 $\rightarrow$ 经济不景气 $\rightarrow$ 物价下跌。
+\end{itemize}
+物价是长期中的调节变量。看两条曲线：
+
+\[
+\text{IS：}\; i = \frac{\bar C + \bar I - d\bar f + \bar G + \overline{NX} - mpc\,\bar T}{d+x} - \frac{1-mpc}{d+x}Y \qquad \text{LM：}\; i = \frac{1}{h}\left(kY - \frac{\bar M}{P}\right)
+\]
+\textbf{物价变化只影响 LM 曲线}（通过实际货币余额 $\bar M/P$），\textbf{对 IS 曲线没有影响}。
+
+\begin{figure}[!htbp]
+\centering
+\caption{长期中货币政策与财政政策对产出影响的动态演变}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig36.pdf}}
+\end{figure}
+\textbf{扩张性货币政策}：
+
+\begin{center}
+$\bar M$$\uparrow$，$\bar M/P$$\uparrow$ $\rightarrow$ LM 右移，产出升至 $Y_2 > Y_n$ $\rightarrow$ $P$$\uparrow$ $\rightarrow$ $\bar M/P$$\downarrow$，LM 左移 $\rightarrow$ 物价与货币同比例上升，$\bar M'/P' = \bar M/P$：实际货币供给、产出、利率都回到原值
+\end{center}
+
+\textbf{货币政策短期有效、长期无效}，只能改变价格水平，不能永久提高产出——\textbf{长期货币中性}。
+
+\textbf{扩张性财政政策}：
+
+\begin{center}
+$G$$\uparrow$ $\rightarrow$ IS 右移，$Y_n$$\uparrow$ $\rightarrow$ $Y_2$ $\rightarrow$ $Y_2 > Y_n$ $\rightarrow$ $P$$\uparrow$ $\rightarrow$ $\bar M/P$$\downarrow$，LM 左移 $\rightarrow$ $Y_2$$\downarrow$ $\rightarrow$ $Y_n$，利率更高（完全挤出效应）
+\end{center}
+
+\textbf{财政政策短期有效、长期无效}，被物价上升抵消。
+
+
+\par\medskip\textbf{长期结论：}
+\begin{itemize}
+  \item \textbf{长期货币中性}：长期内货币供应量增加不能改变产出和利率，唯一后果是物价同比例上升，实际货币余额 $M/P$ 不变。
+  \item 尽管货币政策和财政政策在短期内可以影响总产出，但在\textbf{长期内对总产出没有影响}。
+\end{itemize}
+
+\section{IS-LM 模型与总需求曲线}
+\subsection*{1 推导 AD 曲线}
+如果价格水平本身变化，均衡产出会怎么变？\textbf{总需求曲线（AD）}：所有不同价格水平下，IS-LM 同时均衡所对应的产出水平的轨迹。
+
+\begin{figure}[!htbp]
+\centering
+\caption{由 IS-LM 推导总需求曲线}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig37.pdf}}
+\end{figure}
+\begin{center}
+$P$$\uparrow$ $\rightarrow$ $\bar M/P$$\downarrow$ $\rightarrow$ LM 左移 $\rightarrow$ $i$$\uparrow$ $\rightarrow$ $I$$\downarrow$、$NX$$\downarrow$ $\rightarrow$ 均衡 $Y$$\downarrow$
+\end{center}
+
+所以 AD 曲线向下倾斜。
+
+\subsection*{2 AD 曲线的位移}
+\begin{figure}[!htbp]
+\centering
+\caption{IS 或 LM 的位移引起 AD 曲线同方向位移}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig38.pdf}}
+\end{figure}
+
+\par\medskip\textbf{规则：}
+\begin{itemize}
+  \item \textbf{任何导致 IS 曲线位移的因素都会引起总需求曲线相同方向的位移}（$\bar C,\bar I,\bar G,\overline{NX}$，$\bar T,\bar f$）；
+  \item \textbf{假定物价水平保持不变，任何推动 LM 曲线位移的因素都会引起总需求曲线向相同方向位移}（$\bar M$、货币需求的自主变动）。
+  \item 注意：\textbf{价格水平 $P$ 本身变动}引起的 LM 移动，表现为\textbf{沿 AD 曲线移动}，而不是 AD 位移。
+\end{itemize}
+
+\section{课后思考}
+
+\ex{第 1 题} “货币需求增加引起的超额货币需求，只能通过利率上升来消除。”正确、错误还是不确定？
+
+
+\sol \textbf{错误}。超额货币需求也可以通过\textbf{产出下降}来消除：产出下降减少交易性货币需求。在 IS-LM 中，货币需求自主增加使 LM 左移，新均衡点上利率上升\textbf{并且}产出下降，两者共同消除超额货币需求。此外，央行也可以增加货币供给来满足增加的需求，利率不必上升。
+
+
+\ex{第 2 题（用 IS-LM 图证明）} 假定在政府军费开支激增的同时，美联储准备抑制利率上升，美联储如何实现这一目的？
+
+
+\sol 军费激增使 IS 右移，在 LM 不变时利率上升。美联储应\textbf{增加货币供给}，使 LM 右移，直到新的 IS 与新的 LM 在原利率水平相交。结果：利率不变，产出增加得更多（等于 IS 的全部水平移动距离，没有挤出）。
+
+
+\ex{第 3 题} “随着物价水平的升高，IS-LM 模型所决定的均衡总产出水平也会上升。”正确、错误还是不确定？
+
+
+\sol \textbf{错误}。物价上升 $\rightarrow$ 实际货币余额 $\bar M/P$ 下降 $\rightarrow$ LM 左移 $\rightarrow$ 利率上升 $\rightarrow$ 投资和净出口下降 $\rightarrow$ 均衡产出\textbf{下降}。这正是 AD 曲线向下倾斜的原因。
+
+
+\ex{第 4 题} 如果在政府支出增加的同时货币供应量减少，这对总需求曲线的位置有什么影响？
+
+
+\sol \textbf{不确定}。政府支出增加使 IS 右移 $\rightarrow$ AD 右移；货币供应减少使 LM 左移 $\rightarrow$ AD 左移。两者作用方向相反，AD 最终向哪边移动取决于两种力量的相对大小（但利率一定上升）。
+
+
+\ex{第 5 题} 如果货币需求不受利率变动的影响，则政府支出的增加对总需求曲线的位置有何影响？
+
+
+\sol 货币需求不受利率影响（$h = 0$），LM 垂直（古典情形）。政府支出增加使 IS 右移，但在给定价格水平下均衡产出不变（完全挤出），只有利率上升。因此\textbf{总需求曲线不移动}。
+
+\section*{本章速查}
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.55\hsize\raggedright\arraybackslash}X>{\hsize=1.45\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{内容} & \textbf{要点} \\
+\midrule
+IS 位移 & $\bar C,\bar I,\bar G,\overline{NX}$$\uparrow$ 或 $\bar T,\bar f$$\downarrow$ $\rightarrow$ 右移 \\
+IS 斜率 & $\lvert\text{斜率}\rvert = \frac{1-mpc}{d+x}$；$d,x$ 小 $\rightarrow$ 陡 \\
+LM 位移 & $\bar M$$\uparrow$ $\rightarrow$ 右移；货币需求自主$\uparrow$ $\rightarrow$ 左移；$P$$\uparrow$ $\rightarrow$ 左移 \\
+LM 斜率 & $\frac{k}{h}$；$h$ 小 $\rightarrow$ 陡 \\
+财政扩张 & IS 右移：$Y$$\uparrow$、$i$$\uparrow$，部分挤出 \\
+货币扩张 & LM 右移：$Y$$\uparrow$、$i$$\downarrow$ \\
+古典（LM 垂直） & 货币有效，财政无效（完全挤出） \\
+流动性陷阱（LM 水平） & 财政有效，货币无效 \\
+挤出强弱 & LM 陡、IS 平 $\rightarrow$ 挤出强 $\rightarrow$ 货币政策更有效；LM 平、IS 陡 $\rightarrow$ 财政政策更有效 \\
+长期 & 价格调整使 $Y$ 回到 $Y_n$；长期货币中性；财政长期完全挤出 \\
+AD & IS-LM 在不同 $P$ 下的均衡轨迹；IS、LM（$P$ 不变）位移 $\rightarrow$ AD 同向位移 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\clearpage
+
+\lecture{第 22 章}{总需求与总供给分析}{凯恩斯学派与货币学派推导 AD 曲线，AD 位移的数量论与要素法，长期总供给曲线 LRAS 与短期总供给曲线 SRAS 及其四类位移原因，短期/长期均衡与自我修正机制，需求冲击与滞胀，美国四大历史宏观案例}{米什金《货币金融学》第 22 章；课程课件 \texttt{Lesson6.第22章.pdf}（40 页）}
+\textbf{本章主线}：IS-LM 模型假定价格固定；本章把价格水平 $P$ 放到纵轴上，用\textbf{总需求（AD）}与\textbf{总供给（AS）}解释产出与物价如何同时决定。AD 来自 IS-LM（凯恩斯学派）或交易方程式（货币学派）；AS 分为\textbf{长期}（垂直于潜在产出）与\textbf{短期}（向上倾斜）。最后用 AD-AS 分析需求冲击、供给冲击，以及越南战争、石油危机、互联网泡沫、全球金融危机四个美国历史案例。
+
+
+\par\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item AD 曲线为何向下倾斜：凯恩斯学派（利率渠道）与货币学派（$MV=PY$）的推导
+  \item AD 曲线的位移：数量论视角与要素法视角；七个需求冲击
+  \item LRAS 为何垂直、何时移动；SRAS 为何向上倾斜、四类位移原因
+  \item 短期均衡、长期均衡与自我修正机制
+  \item 需求冲击与供给冲击（滞胀）的短期和长期结果；四个历史案例
+\end{itemize}
+
+\section{推导总需求曲线}
+三个问题：如何推导总需求曲线？总需求曲线为何向下倾斜？凯恩斯学派与货币学派分别如何推导？
+
+回顾：总需求（计划支出）$Y^{ad} = C + I + G + NX$（各项含义见第 20 章）。
+
+
+\par\medskip\textbf{总需求曲线：}\textbf{AD 曲线}考察的是\textbf{价格水平 $P$ 与产出 $Y$} 的关系：在每一个价格水平下，经济中的主体愿意并能够购买多少产出。
+
+IS-LM 是在\textbf{固定价格水平}下分析利率与产出的短期均衡；\textbf{AD 曲线 = 把不同价格水平代入 IS-LM 模型 $\rightarrow$ 找到对应的均衡 $Y$ $\rightarrow$ 连接这些点}（见第 21 章图 21-10）。
+
+\subsection*{1 凯恩斯学派的推导}
+\begin{center}
+凯恩斯学派认为，总需求的变化来自产品市场和货币市场的互动：\textbf{利率 $i$ 是其中的重要传导机制}，货币不能直接影响经济，要通过“利率 $\rightarrow$ 投资 $\rightarrow$ 产出”的间接链条。
+\end{center}
+
+\begin{center}
+$P$$\downarrow$（名义货币供应量 $M$ 不变） $\rightarrow$ 实际货币供应量 $M/P$$\uparrow$，形成超额货币供给 $\rightarrow$ 公众购买债券，$i$$\downarrow$ $\rightarrow$ 计划投资 $I$$\uparrow$；同时外币比本币更有吸引力，本币贬值（$E$$\downarrow$），$NX$$\uparrow$ $\rightarrow$ $Y^{ad}$$\uparrow$
+\end{center}
+
+省略中间过程：$P$$\downarrow$ $\rightarrow$ $Y^{ad}$$\uparrow$，\textbf{总需求曲线向下倾斜}。
+
+\subsection*{2 货币学派的推导}
+货币学派（弗里德曼等）认为，\textbf{货币供给能够直接决定名义支出 $PY$}，而不是通过利率。
+
+\[
+MV = PY
+\]
+当名义货币供应 $M$ 和货币流通速度 $V$ 都保持不变时，$PY$ 为常数：$P$$\downarrow$ $\rightarrow$ $Y^{ad}$$\uparrow$，AD 是一条向下倾斜的曲线（双曲线 $PY = MV$）。
+
+\section{推动总需求曲线位移的因素}
+\subsection*{1 两种分析视角}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=1.00\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{} & \textbf{\textbf{数量论}} & \textbf{\textbf{要素法}} \\
+\midrule
+出发点 & $MV = PY$ & $Y^{ad} = C + I + G + NX$ \\
+结论 & $V$ 不变时 $M$$\uparrow$ $\rightarrow$ $PY$$\uparrow$ $\rightarrow$ 相同价格下 $Y^{ad}$$\uparrow$ $\rightarrow$ AD 右移 & 政府支出和税收的调整、消费支出和企业支出的变动等都是 AD 位移的重要因素 \\
+视角 & \textbf{宏观视角}：把总需求看作货币供给决定的结果 & \textbf{微观视角}：分析各类支出行为 \\
+强调 & 货币政策主导，货币供给变化直接推动总需求 & 利率、财政政策、预期等对支出行为的影响 \\
+特点 & 简洁、抽象，忽略具体的消费、投资行为 & 可以分析多种非货币性冲击（财政刺激、信心变化等） \\
+理论传统 & \textbf{货币学派} & \textbf{凯恩斯学派} \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\subsection*{2 七个基本因素（需求冲击）}
+AD 曲线是从 IS-LM 推导出来的，\textbf{AD 的移动 = “在相同价格水平下，IS-LM 的均衡产出 $Y$ 改变”}。使 AD \textbf{右移}的七个因素：
+
+\begin{enumerate}
+  \item 自主性货币政策（宽松，$i$$\downarrow$，即 $\bar M$$\uparrow$）
+  \item 政府购买（$\bar G$$\uparrow$）
+  \item 税收（$\bar T$$\downarrow$）
+  \item 自主性净出口（$\overline{NX}$$\uparrow$）
+  \item 自主性消费支出（$\bar C$$\uparrow$）
+  \item 自主性投资（$\bar I$$\uparrow$）
+  \item 金融摩擦（$\bar f$$\downarrow$）
+\end{enumerate}
+\begin{figure}[!htbp]
+\centering
+\caption{总需求曲线的右移}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig39.pdf}}
+\end{figure}
+按来源分类：
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.81\hsize\raggedright\arraybackslash}X>{\hsize=1.19\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{通过 \textbf{IS 曲线右移}} & \textbf{通过 \textbf{LM 曲线右移}} \\
+\midrule
+政府购买 $\bar G$$\uparrow$ & 名义货币供给 $\bar M$$\uparrow$ \\
+税收 $\bar T$$\downarrow$ & 货币需求下降（人们更愿意持有债券、支付技术改进等） \\
+自主性净出口 $\overline{NX}$$\uparrow$ & （价格水平下降 $P$$\downarrow$ 使 $M/P$$\uparrow$——但这是\textbf{沿 AD 移动}） \\
+自主性消费 $\bar C$$\uparrow$、自主性投资 $\bar I$$\uparrow$ &  \\
+金融摩擦 $\bar f$$\downarrow$ &  \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{总供给}
+
+\par\medskip\textbf{总供给：}\textbf{总供给}：在不同的物价水平 $P$ 下，企业愿意并能够生产的实际产出 $Y$。
+
+\begin{itemize}
+  \item \textbf{短期}内，工资和某些价格是固定的或调整缓慢（\textbf{粘性}）$\rightarrow$ 短期总供给曲线（SRAS）；
+  \item \textbf{长期}内，它们可以完全调整到均衡水平 $\rightarrow$ 长期总供给曲线（LRAS）。
+\end{itemize}
+
+\subsection*{1 长期总供给曲线：为何是一条垂直线？}
+长期内，工资和价格完全调整：
+
+\begin{itemize}
+  \item 价格上升 $\rightarrow$ 工人要求加薪 $\rightarrow$ 实际工资恢复；
+  \item 成本上升 $\rightarrow$ 利润回到正常水平 $\rightarrow$ 企业没有动机增产。
+\end{itemize}
+企业没有额外动机去扩大产出，此时产出只由\textbf{生产要素与技术}决定，即\textbf{潜在产出}（自然产出）：
+
+\[
+Y^* = F(K, L, A)\qquad K\text{：资本总量；}L\text{：劳动供给；}A\text{：技术水平}
+\]
+LRAS 是位于 $Y_n$ 处的\textbf{垂直线}，与价格无关——\textbf{货币中性}：长期内，货币和价格只影响名义变量，不影响实际产出。
+
+\begin{figure}[!htbp]
+\centering
+\caption{长期总供给曲线及其位移}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig40.pdf}}
+\end{figure}
+\textbf{LRAS 右移}的因素：经济中的资本总额$\uparrow$；劳动力供给总量$\uparrow$；将劳动力和资本结合起来生产产品和服务的可用技术$\uparrow$；自然失业率$\downarrow$。
+
+\subsection*{2 短期总供给曲线：为何向上倾斜？}
+短期内名义工资、要素价格等调整不完全，所以当物价 $P$$\uparrow$ 时：
+
+\begin{center}
+产品售价上涨，但工资暂时不变 $\rightarrow$ 实际工资 $W/P$ 下降 $\rightarrow$ 企业成本降低、利润上升 $\rightarrow$ 企业愿意扩大生产，$Y$$\uparrow$
+\end{center}
+
+\begin{figure}[!htbp]
+\centering
+\caption{短期总供给曲线及其左移}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig41.pdf}}
+\end{figure}
+\subsection*{3 短期总供给曲线的位移}
+SRAS 的位移源于\textbf{生产成本或生产条件的变化}，通常来自四个方面，它们改变企业在每个价格水平下的生产意愿：
+
+\textbf{（一）产出缺口调整}
+
+\begin{itemize}
+  \item 实际产出 $>$ 潜在产出（经济过热）$\rightarrow$ 劳动力市场紧张 $\rightarrow$ 成本上升 $\rightarrow$ 企业利润下降 $\rightarrow$ \textbf{SRAS 左移}；
+  \item 实际产出 $<$ 潜在产出（经济低迷）$\rightarrow$ 失业上升、工资压力减弱 $\rightarrow$ 成本下降 $\rightarrow$ 企业利润上升 $\rightarrow$ \textbf{SRAS 右移}。
+\end{itemize}
+\textbf{（二）预期价格变化}：企业和劳动者若预期未来物价上升，会提前调整工资和价格报价。
+
+\begin{itemize}
+  \item 预期物价上升 $\rightarrow$ 提前加薪或提高报价 $\rightarrow$ 成本上升 $\rightarrow$ \textbf{SRAS 左移}；
+  \item 预期物价下降 $\rightarrow$ 工资谈判更温和 $\rightarrow$ 成本下降 $\rightarrow$ \textbf{SRAS 右移}。
+\end{itemize}
+\textbf{（三）工资成本变化}：名义工资、原材料价格、能源价格等的变化直接影响生产成本。
+
+\begin{itemize}
+  \item 工资上升、原油价格上涨 $\rightarrow$ 成本增加 $\rightarrow$ \textbf{SRAS 左移}；
+  \item 工资下降、原材料价格下降 $\rightarrow$ 成本降低 $\rightarrow$ \textbf{SRAS 右移}。
+  \item 例如：石油危机期间，油价大幅上涨导致全球 SRAS 左移，引发“滞胀”。
+\end{itemize}
+\textbf{（四）外生供给冲击}：突发的外生事件改变生产条件。
+
+\begin{itemize}
+  \item 正向冲击（技术进步、生产效率提升）$\rightarrow$ 降低成本 $\rightarrow$ \textbf{SRAS 右移}；
+  \item 负向冲击（战争、自然灾害、能源中断）$\rightarrow$ 提高成本 $\rightarrow$ \textbf{SRAS 左移}。
+  \item 例如：俄乌冲突推高能源与粮食价格，是典型的负面供给冲击。
+\end{itemize}
+\begin{table}[H]
+\centering
+\caption{短期总供给曲线的位移：成本上升或预期价格上升 $\rightarrow$ SRAS 左移；成本下降或生产率提高 $\rightarrow$ SRAS 右移}
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}Xc@{}}
+\toprule
+\textbf{因素} & \textbf{SRAS 的移动} \\
+\midrule
+实际产出 $>$ 潜在产出（经济过热） & 左移 \\
+实际产出 $<$ 潜在产出（经济低迷） & 右移 \\
+预期物价水平上升 & 左移 \\
+工资上涨（工人争取到更高工资） & 左移 \\
+正向供给冲击 & 右移 \\
+负向供给冲击 & 左移 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{总供求分析的均衡}
+\subsection*{1 短期均衡}
+\begin{figure}[!htbp]
+\centering
+\caption{短期均衡：AD 与 AS 的交点 E}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig42.pdf}}
+\end{figure}
+\begin{itemize}
+  \item 若物价水平\textbf{高于} $P^*$（如 $P''$）：总供给（D 点）大于总需求（A 点），供过于求 $\rightarrow$ 价格下降 $\rightarrow$ 经济回归均衡；
+  \item 若物价水平\textbf{低于} $P^*$（如 $P'$）：总需求（B 点）大于总供给（C 点），需求超额 $\rightarrow$ 价格上升 $\rightarrow$ 经济回归均衡。
+\end{itemize}
+\Needspace{17\baselineskip}
+\subsection*{2 长期均衡与自我修正}
+当实际产出等于潜在产出 $Y = Y_n$ 时，AD、SRAS 与 LRAS 三者相交，经济处于\textbf{长期均衡}。
+
+\begin{figure}[H]
+\centering
+\caption{长期调整：SRAS 移动使经济回到潜在产出}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig43.pdf}}
+\end{figure}
+\begin{itemize}
+  \item \textbf{短期偏离}：若 $Y > Y_n$，经济过热 $\rightarrow$ 劳动力紧缺 $\rightarrow$ 工资上升 $\rightarrow$ 成本上升 $\rightarrow$ SRAS 左移；若 $Y < Y_n$，经济低迷 $\rightarrow$ 失业上升 $\rightarrow$ 工资下降 $\rightarrow$ 成本下降 $\rightarrow$ SRAS 右移。
+  \item \textbf{长期调整机制}：工资和价格的逐步调整使 SRAS 不断移动，最终经济回到潜在产出 $Y_n$，实现长期均衡——这就是经济的\textbf{自我修正机制}。
+\end{itemize}
+\Needspace{17\baselineskip}
+\subsection*{3 总需求冲击引起的均衡点调整}
+\begin{figure}[H]
+\centering
+\caption{正向需求冲击：短期产出与物价上升，长期只有物价上升}
+\includegraphics[width=0.64\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig44.pdf}}
+\end{figure}
+正向需求冲击（如 $M$$\uparrow$、$G$$\uparrow$、$NX$$\uparrow$、$C$$\uparrow$、$I$$\uparrow$）：
+
+\begin{enumerate}
+  \item AD 曲线右移，短期均衡从 $E_1$ 移至 $E_1'$；
+  \item 产出 $Y_1' > Y_n$，经济过热，物价上升至 $P_1'$；
+  \item 工资与成本上升，SRAS 逐步左移至 $AS_2$；
+  \item 最终长期均衡恢复在 $Y_n$，但价格进一步上升至 $P_2$。
+\end{enumerate}
+
+\par\textbf{结论：}\textbf{产出回到潜在水平，物价永久上升。}（与第 21 章“长期货币中性”一致。）
+
+\subsection*{4 总供给冲击引起的均衡点调整}
+\begin{figure}[!htbp]
+\centering
+\caption{负向供给冲击：滞胀及其自我修正}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig45.pdf}}
+\end{figure}
+负向供给冲击（如原油价格暴涨、能源供应中断、地缘冲突、自然灾害）：
+
+\begin{itemize}
+  \item \textbf{短期}：冲击使企业成本上升 $\rightarrow$ SRAS 左移（$AS_1\to AS_2$）$\rightarrow$ 均衡点由 $E_1$ 移至 $E_2$ $\rightarrow$ 物价上升（$P_1\to P_2$）、产出下降（$Y_n\to Y_2$）$\rightarrow$ 出现“\textbf{滞胀}”（Stagflation）：物价上升 + 产出下降。
+  \item \textbf{长期}：因经济低迷，失业率上升 $\rightarrow$ 工资与其他要素成本逐步下降 $\rightarrow$ SRAS 逐步右移（$AS_2\to AS_1$）$\rightarrow$ 经济最终回到潜在产出 $Y_n$，价格恢复到 $P_1$。产出恢复、价格回稳，经济回归长期均衡。
+\end{itemize}
+\section{现实案例（美国）}
+\subsection*{1 案例一：越南战争（1964—1970）——需求拉动型通胀}
+\begin{table}[H]
+\centering
+\caption{资料来源：Economic Report of the President（课件表格）}
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{年份} & \textbf{1964} & \textbf{1965} & \textbf{1966} & \textbf{1967} & \textbf{1968} & \textbf{1969} & \textbf{1970} \\
+\midrule
+失业率（\%） & 5.0 & 4.4 & 3.7 & 3.7 & 3.5 & 3.4 & 4.8 \\
+通胀率（\%） & 1.3 & 1.6 & 2.9 & 3.1 & 4.2 & 5.5 & 5.7 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+}
+\end{table}
+\begin{itemize}
+  \item \textbf{背景}：美国政府为战争扩大财政支出，刺激内需；
+  \item \textbf{数据特征}：失业率下降（5.0\% $\rightarrow$ 3.4\%），通胀率上升（1.3\% $\rightarrow$ 5.7\%）；
+  \item \textbf{AD-AS 分析}：政府支出增加 $\rightarrow$ AD 右移（见图 22-6）。短期：产出上升、失业下降、物价上升；长期：工资与成本上升 $\rightarrow$ SRAS 左移，经济回归潜在产出。
+\end{itemize}
+\subsection*{2 案例二：1973—1975 与 1978—1980 石油危机——成本推动型通胀}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{年份} & \textbf{1973} & \textbf{1974} & \textbf{1975} & \textbf{1978} & \textbf{1979} & \textbf{1980} \\
+\midrule
+失业率（\%） & 4.8 & 5.5 & 8.3 & 6.0 & 5.8 & 7.0 \\
+通胀率（\%） & 6.2 & 11.0 & 9.1 & 7.6 & 11.3 & 13.5 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+}
+\end{table}
+\begin{itemize}
+  \item \textbf{背景}：OPEC 原油减产 $\rightarrow$ 能源价格飙升 $\rightarrow$ 成本急剧上升；
+  \item \textbf{数据特征}：通胀率从 6.2\% 升至 11.0\%，失业率升至 8.3\%；后期（1978—1980）再次出现高通胀（13.5\%）+ 高失业；
+  \item \textbf{AD-AS 分析}：成本上升 $\rightarrow$ AS 曲线左移（见图 22-7）$\rightarrow$ 产出下降、价格上升 $\rightarrow$ \textbf{滞胀}。若政策不当（如用扩张性货币政策应对失业），可能加剧通胀螺旋。
+\end{itemize}
+\subsection*{3 案例三：2001—2004 年互联网泡沫破裂——需求不足型衰退}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lccccX@{}}
+\toprule
+\textbf{年份} & \textbf{2000} & \textbf{2001} & \textbf{2002} & \textbf{2003} & \textbf{2004} \\
+\midrule
+失业率（\%） & 4.0 & 4.7 & 5.8 & 6.0 & 5.5 \\
+通胀率（\%） & 3.4 & 2.8 & 1.6 & 2.3 & 2.7 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\begin{itemize}
+  \item \textbf{背景}：科技股泡沫破裂、企业投资下降 $\rightarrow$ 总需求下降；
+  \item \textbf{数据特征}：失业率上升（4.0\% $\rightarrow$ 6.0\%），通胀率下降（3.4\% $\rightarrow$ 1.6\%）；
+  \item \textbf{AD-AS 分析}：投资萎缩 $\rightarrow$ AD 左移 $\rightarrow$ 产出下降、价格下降 $\rightarrow$ 经济衰退；政府与美联储实施财政刺激与降息政策 $\rightarrow$ AD 右移 $\rightarrow$ 复苏。
+\end{itemize}
+\subsection*{4 案例四：2007—2008 年全球金融危机——金融危机型衰退}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lcc>{\hsize=0.96\hsize\raggedright\arraybackslash}X>{\hsize=1.04\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{时间} & \textbf{2006} & \textbf{2007} & \textbf{2008 年 6 月} & \textbf{2008 年 12 月} \\
+\midrule
+失业率（\%） & 4.6 & 4.6 & 5.5 & 7.2 \\
+通胀率（\%） & 2.5 & 4.1 & 5.0 & 0.1 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\begin{itemize}
+  \item \textbf{背景}：房贷证券化泡沫破裂 $\rightarrow$ 金融体系崩溃 $\rightarrow$ 信贷紧缩；
+  \item \textbf{数据特征}：失业率从 4.6\% 升至 7.2\%，通胀率从 5.0\% 降至 0.1\%；
+  \item \textbf{AD-AS 分析}：金融冲击导致投资、消费急剧下降 $\rightarrow$ AD 左移；同时信贷冻结、能源价格波动 $\rightarrow$ AS 也左移 $\rightarrow$ 产出骤降、通胀坍塌 $\rightarrow$ 双重收缩（deep recession）。
+\end{itemize}
+\begin{figure}[!htbp]
+\centering
+\caption{需求不足型衰退与金融危机型衰退}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig46.pdf}}
+\end{figure}
+\subsection*{5 案例汇总}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lc>{\hsize=0.84\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\raggedright\arraybackslash}X>{\hsize=1.33\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{案例} & \textbf{主要冲击} & \textbf{曲线变化} & \textbf{经济特征} & \textbf{政策含义} \\
+\midrule
+越南战争 & 扩张性财政 & AD $\rightarrow$ & 需求拉动通胀 & 控制财政支出 \\
+石油危机 & 成本上升 & AS $\leftarrow$ & 滞胀 & 稳定供给、能源政策 \\
+2001—2004 & 投资下降 & AD $\leftarrow$ & 衰退 & 扩张性政策刺激需求 \\
+2007—2008 & 金融危机 & AD $\leftarrow$、AS $\leftarrow$ & 深度衰退 & 财政 + 货币双重救助 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\par\medskip\textbf{考场速判技巧：如何一眼区分案例属于哪种冲击？：}看题目中\textbf{失业率}和\textbf{通货膨胀率}的变动方向：
+
+\begin{itemize}
+  \item \textbf{反向变动}（失业$\downarrow$ + 通胀$\uparrow$，如越战；或失业$\uparrow$ + 通胀$\downarrow$，如 2001 互联网泡沫）$\rightarrow$ \textbf{总需求（AD）冲击}；
+  \item \textbf{同向恶化}（失业$\uparrow$ + 通胀$\uparrow$，如 1973/1979 石油危机）$\rightarrow$ \textbf{负向总供给（AS）冲击（滞胀）}；
+  \item \textbf{失业暴涨 + 通胀近乎坍塌 + 信贷冻结}（如 2007—2008 全球金融危机）$\rightarrow$ \textbf{AD 与 AS 双重左移（深度衰退）}。
+\end{itemize}
+
+\section{相关例题}
+
+\ex{第 1 题} 如果巨额的预算赤字使公众产生通货膨胀加剧的预期，那么预算赤字增加会使短期总供给曲线的位置发生什么变化？
+
+
+\sol 预期物价上升 $\rightarrow$ 工人要求更高工资、企业提高报价 $\rightarrow$ 生产成本上升 $\rightarrow$ \textbf{SRAS 左移}（若赤字同时扩大支出，AD 还会右移，两者都推高物价）。
+
+
+\ex{第 2 题} 如何利用总需求—总供给分析来解释，大萧条时期投资支出锐减导致总产出水平与物价水平同时大幅下降？
+
+
+\sol 投资支出锐减（自主性投资 $\bar I$ 大幅下降，同时金融危机使金融摩擦 $\bar f$ 上升）$\rightarrow$ \textbf{AD 曲线大幅左移} $\rightarrow$ 沿着向上倾斜的 SRAS，均衡点向左下方移动 $\rightarrow$ \textbf{产出和物价同时大幅下降}，失业率飙升。这属于需求不足型衰退。
+
+
+\ex{第 3 题} 如果在美联储决定增加货币供应量的同时国会又批准了减税计划，预测这对总产出水平与失业率有何影响。
+
+
+\sol 货币供应增加（LM 右移）和减税（IS 右移）都使 \textbf{AD 右移}，两者方向相同。短期：总产出上升、\textbf{失业率下降}、物价上升；长期：若产出超过 $Y_n$，工资上升使 SRAS 左移，产出回到 $Y_n$、失业率回到自然率，物价更高。
+
+
+\ex{第 4 题} 假定公众相信最近公布的一项反通货膨胀计划将会发生作用，从而降低了对未来通货膨胀的预期。这在短期内对总产出水平和失业率有何影响？
+
+
+\sol 预期通胀下降 $\rightarrow$ 工资谈判更温和、成本上升放缓 $\rightarrow$ \textbf{SRAS 右移}（相对于原本的位置）。短期内物价（通胀）下降，同时\textbf{总产出上升、失业率下降}。若反通胀计划同时紧缩需求（AD 左移），可信的预期下降能减少反通胀带来的产出损失。
+
+
+\ex{第 5 题（第 15 题）} 一些专家认为，美元贬值可以增强美国企业在国外市场的竞争力。请预测这对美国的总产出水平和物价水平有何影响。
+
+
+\sol 美元贬值 $\rightarrow$ 美国产品对外国人更便宜、外国产品对美国人更贵 $\rightarrow$ 出口增加、进口减少 $\rightarrow$ 净出口 $NX$$\uparrow$ $\rightarrow$ \textbf{AD 右移} $\rightarrow$ 短期内\textbf{总产出上升、物价上升}。（补充：进口原材料价格上升还可能使 SRAS 左移，进一步推高物价、抵消一部分产出增加。）
+
+\section*{本章速查}
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{内容} & \textbf{要点} \\
+\midrule
+AD 向下倾斜 & 凯恩斯：$P$$\downarrow$ $\rightarrow$ $M/P$$\uparrow$ $\rightarrow$ $i$$\downarrow$ $\rightarrow$ $I$$\uparrow$、$NX$$\uparrow$；货币学派：$MV = PY$，$M,V$ 不变 \\
+AD 右移 & $\bar M$$\uparrow$、$\bar G$$\uparrow$、$\bar T$$\downarrow$、$\overline{NX}$$\uparrow$、$\bar C$$\uparrow$、$\bar I$$\uparrow$、$\bar f$$\downarrow$ \\
+LRAS & 垂直于 $Y_n = F(K,L,A)$；$K,L,A$$\uparrow$ 或自然失业率$\downarrow$ $\rightarrow$ 右移 \\
+SRAS & 向上倾斜（工资粘性）；过热、预期物价$\uparrow$、工资/原材料$\uparrow$、负向冲击 $\rightarrow$ 左移 \\
+长期均衡 & AD、SRAS、LRAS 三线交于 $Y_n$；SRAS 自我修正 \\
+需求冲击 & 短期 $Y$$\uparrow$ $P$$\uparrow$；长期 $Y = Y_n$，$P$ 永久上升 \\
+供给冲击 & 短期滞胀（$P$$\uparrow$ $Y$$\downarrow$）；长期 SRAS 右移恢复 \\
+案例 & 越战：AD$\rightarrow$；石油危机：AS$\leftarrow$；2001：AD$\leftarrow$；2008：AD$\leftarrow$、AS$\leftarrow$ \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\clearpage
+\lecture{第 23 章}{货币政策理论}{物价稳定与经济活动稳定双重目标，负向 AD 冲击与“神作之合”，五类政策时滞，负向 AS 冲击（滞胀）三种政策取舍与永久性供给冲击，成本推进型与需求拉动型通胀演变，相机抉择与泰勒规则，卢卡斯批判，零利率下限（ZLB）三大非常规工具}{米什金《货币金融学》第 23 章；课程课件 \texttt{Lesson7.第23章.pdf}（31 页）}
+\textbf{本章主线}：第 22 章搭建了 AD-AS 模型，解释了冲击如何让产出和物价偏离均衡；本章从\textbf{中央银行}的角度讨论三个问题：(1) 当经济遭受冲击（如疫情、石油危机）时，央行应该\textbf{“作为”（积极干预）}还是\textbf{“不作为”（等待自我修复）}？(2) 为什么稳定物价和稳定产出有时完美一致（\textbf{神作之合}）、有时水火不容（\textbf{滞胀两难}）？(3) \textbf{通货膨胀}是如何持续演变的？最后讨论现实世界的两大制约——\textbf{政策时滞与卢卡斯批判}，以及\textbf{零利率下限（ZLB）}下的三大非常规货币政策。
+
+
+\par\medskip\textbf{本章需掌握：}
+\begin{itemize}
+  \item 政策的双重核心目标：\textbf{物价稳定}与\textbf{经济活动稳定（产出/就业稳定）}
+  \item 负向总需求冲击下的无政策反应 vs 积极干预，以及\textbf{“神作之合”（Divine Coincidence）}
+  \item 五类\textbf{政策时滞}及其对积极干预的制约（“看着后视镜开车”）
+  \item 负向总供给冲击（滞胀）下的三种策略（无反应 / 稳通胀 / 稳产出）与画图；\textbf{永久性供给冲击}（$LRAS$ 左移）
+  \item 通货膨胀的严格定义（持续性）；\textbf{成本推进型}与\textbf{需求拉动型}通胀的演变机制；为什么说“\textbf{通货膨胀随时随地都是货币现象}”以及为何\textbf{财政政策不能独自导致持续通胀}
+  \item \textbf{相机抉择} vs \textbf{按规则行事（泰勒规则）}的辩论；\textbf{卢卡斯批判}
+  \item \textbf{零利率下限（ZLB）}下的三大非常规工具：量化宽松、流动性提供、预期管理
+\end{itemize}
+
+\section{政策的双重目标}
+央行制定货币政策时面临两大基本稳定目标：
+
+\begin{enumerate}
+  \item \textbf{物价稳定}：既防范恶性通货膨胀，也防范破坏力极大的通货紧缩；
+  \item \textbf{经济活动稳定}：让实际产出 $Y$ 贴近潜在产出 $Y^*$（自然产出 $Y_n$），维持充分就业。
+\end{enumerate}
+这两大目标究竟是“齐头并进”还是“鱼和熊掌不可兼得”，完全取决于冲击来自\textbf{总需求（AD）}还是\textbf{总供给（AS）}。
+
+\section{对总需求冲击的反应}
+设经济最初位于长期均衡 $E_1(Y^*, P_1)$，此时发生\textbf{负向总需求冲击}（如投资暴跌、消费骤降），总需求曲线左移 $AD_1 \to AD_2$，短期均衡由 $E_1$ 移至 $E_2(Y_2, P_2)$——产出低于潜在水平（$Y_2 < Y^*$，失业上升），同时物价下跌（$P_2 < P_1$）。
+
+\subsection*{1 负向总需求冲击：无政策反应}
+\begin{itemize}
+  \item \textbf{传导过程}：央行按兵不动（$AD_2$ 保持不变）$\rightarrow$ 产出低于潜在水平 $\rightarrow$ 失业率上升 $\rightarrow$ 工资和物价缓慢下跌 $\rightarrow$ 短期总供给曲线 $AS_1$ 缓慢向右下方移动至 $AS_3$ $\rightarrow$ 最终回到 $E_3(Y^*, P_3)$。
+  \item \textbf{评价}：这依靠的是经济的\textbf{自我纠错机制}。虽然长期最终回到了潜在产出 $Y^*$，但工资价格向下粘性使修复极其缓慢，社会被迫经历漫长痛苦的\textbf{失业期和通缩期（$P_1 \to P_2 \to P_3$）}。
+\end{itemize}
+
+\par\medskip\textbf{深入思考：通缩是好事吗？（课件重点红字）：}许多初学者会直觉认为“物价下跌、东西变便宜岂不是好事？”，但在宏观经济学中\textbf{通货紧缩（Deflation）极具破坏力}：
+
+\begin{enumerate}
+  \item \textbf{消费与投资停摆}：大家预期明天更便宜，纷纷推迟买房、消费和投资 $\rightarrow$ 总需求进一步萎缩；
+  \item \textbf{债务—通缩螺旋}：债务按名义金额签订，物价和收入下跌后，企业和家庭的实际偿债负担飙升 $\rightarrow$ 违约潮爆发并冲击银行体系；
+  \item \textbf{名义工资粘性恶化失业}：售价跌了但名义工资降不下来，实际工资 $W/P$ 被迫上升，企业利润暴跌只能裁员；
+  \item \textbf{推高实际利率}：由费雪方程 $r = i - \pi^e$，当名义利率接近 0 而通缩预期 $\pi^e < 0$ 时，实际利率 $r = 0 - \pi^e > 0$ 不降反升，进一步窒息经济。
+\end{enumerate}
+
+\subsection*{2 负向总需求冲击：积极干预与“神作之合”}
+\begin{itemize}
+  \item \textbf{传导过程}：央行为了迅速消除负产出缺口，主动实施\textbf{自主性宽松货币政策} $\rightarrow$ 降低利率 $\rightarrow$ 刺激投资与消费 $\rightarrow$ 推动 $AD_2$ 向右移回 $AD_1$ $\rightarrow$ 经济沿 $AS_1$ 迅速回到原点 $E_1(Y^*, P_1)$。
+  \item \textbf{效果}：相比“无政策反应”，积极干预一举避免了长期衰退和通缩波动。
+\end{itemize}
+\begin{figure}[!htbp]
+\centering
+\caption{负向总需求冲击下的两种应对：无政策反应 vs 积极干预（神作之合）}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig47.pdf}}
+\end{figure}
+
+\par\medskip\textbf{神作之合（Divine Coincidence）：}著名经济学家\textbf{奥利维尔·布兰查德（Olivier Blanchard）}将面对需求冲击时这种“一箭双雕”的特性命名为\textbf{“神作之合”}：
+
+\begin{itemize}
+  \item \textbf{稳定通胀与稳定产出之间没有冲突}；
+  \item 宽松政策推动 $AD$ 右移，\textbf{在提高产出 $Y$ 的同时，也把跌下去的物价 $P$ 推回了目标水平}（面对过热需求冲击时同理，紧缩压低 $Y$ 的同时也压低了 $P$）。
+\end{itemize}
+
+\subsection*{3 为什么不总是积极干预？——五类政策时滞}
+既然积极干预这么理想，为什么现实中不能动不动就“精准微调”？关键障碍在于\textbf{政策时滞（Policy Lags）}——政策发力到见效滞后太久，搞不好就变成“马后炮”，反而加剧经济波动：
+
+
+\begin{figure}[!htbp]
+\centering
+\caption{宏观经济政策的五类时滞}
+\begin{tikzpicture}[
+    x=.178\linewidth,
+    event/.style={font=\footnotesize\bfseries,above=4pt,inner sep=1pt},
+    lag/.style={font=\footnotesize\bfseries,below=4pt,inner sep=1pt},
+    detail/.style={font=\scriptsize,align=center,anchor=north,inner sep=0pt},
+    flow/.style={-{Stealth[length=2mm]},line width=.7pt,shorten <=2pt,shorten >=3pt}
+]
+\foreach \i/\name in {0/冲击发生,1/拿到数据,2/确认衰退,3/政策批准,4/政策实施,5/经济见效}{
+  \fill (\i,0) circle (1.8pt);
+  \node[event] at (\i,0) {\name};
+}
+\foreach \i/\name/\note in {
+  1/数据时滞/{GDP 统计\\滞后数月},
+  2/认识时滞/{剔除噪声\\确认衰退},
+  3/立法时滞/{财政政策较长\\货币政策通常无},
+  4/执行时滞/{机构执行\\拨付资金},
+  5/影响时滞/{利率影响投资\\6--12 个月}}{
+  \draw[flow] (\i-1,0) -- (\i,0);
+  \node[lag] (lag\i) at (\i-.5,0) {\i.\,\name};
+  \node[detail,below=3pt of lag\i] {\note};
+}
+\end{tikzpicture}
+\end{figure}
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{时滞类型} & \textbf{含义与现实表现} \\
+\midrule
+\textbf{1. 数据时滞} & 统计并公布 GDP 等宏观数据需要时间（通常几个月） \\
+\textbf{2. 认识时滞} & 原始数据噪音大且常被修正，确认“衰退真的来了”需要时间 \\
+\textbf{3. 立法时滞} & 财政政策需议会/国会漫长辩论立法通过（\textbf{货币政策通常没有此项}） \\
+\textbf{4. 执行时滞} & 官僚机构把批准的政策落地执行需要时间 \\
+\textbf{5. 影响时滞} & 利率变动后，企业调整投资与生产计划通常需要 \textbf{6—12 个月}才能见效 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{对总供给冲击的反应}
+当经济遭遇\textbf{负向总供给冲击}（如石油价格飙升、供应链中断、战争或自然灾害）时，生产成本骤增，短期总供给曲线左移 $AS_1 \to AS_2$，短期均衡由 $E_1(Y^*, P_1)$ 移至 $E_2(Y_2, P_2)$——引发\textbf{“滞胀”}（高通胀 $P_2 > P_1$ 与低产出 $Y_2 < Y^*$ 并存）。
+
+\subsection*{1 为什么“神作之合”失效了？}
+因为货币政策只能移动 \textbf{$AD$ 曲线}，而不能直接把 $AS_2$ 拉回 $AS_1$：
+
+\begin{itemize}
+  \item \textbf{要对抗衰退（提高 $Y$）} $\rightarrow$ 必须扩大 $AD$ $\rightarrow$ 沿 $AS_2$ 向右上移动 $\rightarrow$ \textbf{通胀会更高}；
+  \item \textbf{要对抗通胀（降低 $P$）} $\rightarrow$ 必须紧缩 $AD$ $\rightarrow$ 沿 $AS_2$ 向左下移动 $\rightarrow$ \textbf{产出会更低}。
+\end{itemize}
+政策制定者陷入两难，必须在\textbf{稳定物价}与\textbf{稳定经济活动}之间做痛苦取舍。
+
+\subsection*{2 供给冲击下的三种政策选择}
+\begin{figure}[!htbp]
+\centering
+\caption{负向总供给冲击（滞胀）下的政策两难：三种应对策略}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig48.pdf}}
+\end{figure}
+\begin{enumerate}
+  \item \textbf{无政策反应（保持 $AD$ 不变）}：经济停留在点 $E_2$（高通胀、低产出）。若冲击是\textbf{暂时的}，$AS$ 最终会移回原位；若冲击是\textbf{永久的}，经济将经历漫长痛苦的调整。
+  \item \textbf{稳定通货膨胀（紧缩性货币政策，如加息）}：$AD_1$ 左移至 $AD_3$，物价迅速降回 $P_1$，但产出进一步跌至更低的 $Y_3$——\textbf{通过制造更严重的衰退来抑制通胀}。
+  \item \textbf{稳定经济活动（宽松性货币政策，如降息）}：$AD_1$ 右移至 $AD_2$，产出迅速回到充分就业水平 $Y^*$，但物价飙升至 $P_3$——\textbf{以高通胀（甚至触发恶性通胀风险）为代价保就业}。
+\end{enumerate}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.05\hsize\raggedright\arraybackslash}X>{\hsize=1.12\hsize\raggedright\arraybackslash}X>{\hsize=0.83\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{政策策略} & \textbf{通胀表现} & \textbf{产出 / 就业表现} \\
+\midrule
+\textbf{无反应（不调整政策）} & 高（$P_2$） & 低（$Y_2$） \\
+\textbf{稳通胀（优先把通胀拉回目标）} & \textbf{目标水平（$P_1$）} & 极低（$Y_3$，严重衰退） \\
+\textbf{稳产出（优先维持产出与就业）} & 极高（$P_3$，存在恶性通胀风险） & \textbf{目标水平（$Y^*$）} \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\subsection*{3 永久性供给冲击（\texorpdfstring{$LRAS$}{LRAS} 左移）}
+如果石油危机或结构性破坏导致经济的\textbf{潜在产出 $Y^*$ 本身永久下降}，则\textbf{长期总供给曲线 $LRAS$ 左移}（$LRAS_{old} \to LRAS_{new}$），均衡从 $E_1(Y^*_{old}, P_1)$ 移至新的长期均衡 $E_2(Y^*_{new}, P_2)$。
+
+\begin{figure}[!htbp]
+\centering
+\caption{永久性负向供给冲击：LRAS 左移，刺激需求只能推高通胀}
+\includegraphics[width=0.76\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig49.pdf}}
+\end{figure}
+
+\par\medskip\textbf{关键结论：}在潜在产出永久下降后，\textbf{任何试图通过扩张需求把产出推回旧 $Y^*_{old}$ 的努力，最终只会导致更高的通货膨胀（$E_2 \to E_3$，$P_2 \to P_3$），对长期实际产出没有任何效果。}
+
+\section{通货膨胀的成因与演变}
+
+\par\medskip\textbf{核心定义：}\textbf{通货膨胀}是指物价水平的\textbf{持续快速上涨}（核心关键词：\textbf{持续性}，区别于一次性的物价跳升）。
+
+按初始诱因，通货膨胀分为两种类型：
+
+\begin{itemize}
+  \item \textbf{成本推进型（Cost-Push）}：源于负面供给冲击或工会/工人要求更高工资；
+  \item \textbf{需求拉动型（Demand-Pull）}：源于政策制定者试图追求高于潜在产出 $Y_n$ 的过高产出目标。
+\end{itemize}
+\subsection*{1 成本推进型通胀的演变}
+\begin{enumerate}
+  \item 工人要求涨薪 $\rightarrow$ 企业成本上升 $\rightarrow$ $AS$ 左移 $\rightarrow$ 产出跌至 $Y' < Y_n$，\textbf{失业增加}；
+  \item 政府承诺“充分就业” $\rightarrow$ 实施扩张性货币政策救市 $\rightarrow$ $AD$ 右移，把产出拉回 $Y_n$，物价升至 $P_2$；
+  \item 工人见到物价上涨 $\rightarrow$ \textbf{再次要求涨薪} $\rightarrow$ $AS$ 再次左移 $\rightarrow$ 政府\textbf{再次救市} $\rightarrow$ $AD$ 再次右移；
+  \item \textbf{结果}：产出长期仍在 $Y_n$ 附近，但物价一路攀升（$P_1 \to P_2 \to P_3 \to \cdots$）。
+\end{enumerate}
+\textbf{持续的成本推进型通货膨胀也是一种货币现象}——如果货币当局不实施高货币供给增长率的适应性救市政策，成本推进型通胀是不会持续发生的。
+
+\subsection*{2 需求拉动型通胀的演变}
+\begin{enumerate}
+  \item 央行试图达到高于潜在产出 $Y_n$ 的过高产出目标 $\rightarrow$ 刺激 $AD$ 右移 $\rightarrow$ 短期产出升至 $Y' > Y_n$；
+  \item 失业率低于自然失业率（经济过热）$\rightarrow$ 劳动力紧缺导致工资上涨 $\rightarrow$ $AS$ 左移 $\rightarrow$ 产出回到 $Y_n$，但物价升至 $P_2$；
+  \item 央行不甘心产出回落 $\rightarrow$ \textbf{再次刺激 $AD$ 右移} $\rightarrow$ 再次过热涨薪 $\rightarrow$ $AS$ 再次左移……不断推高通胀。
+\end{enumerate}
+\begin{figure}[!htbp]
+\centering
+\caption{持续通货膨胀的两种螺旋对比：成本推进型 vs 需求拉动型}
+\includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{\detokenize{.assets/pdf/mb-fig50.pdf}}
+\end{figure}
+
+成本推进型的中间波动点 $1', 2'$ 在 \textbf{$LRAS$ 左侧}（先 $AS\leftarrow$ 导致失业，再 $AD\rightarrow$ 救市）；需求拉动型的中间波动点 $1', 2'$ 在 \textbf{$LRAS$ 右侧}（先 $AD\rightarrow$ 导致过热，再 $AS\leftarrow$ 涨薪）。
+
+\subsection*{3 弗里德曼名言与“财政政策能否独自导致通胀？”}
+
+\par\medskip\textbf{米尔顿·弗里德曼：}\textbf{“通货膨胀随时随地都是货币现象。”}
+
+如果没有货币政策的配合（$AD$ 不断右移），供给冲击只能造成\textbf{一次性的物价上涨}，而不会造成\textbf{持续的通货膨胀}。
+
+\textbf{财政政策能够独自导致通货膨胀吗？（高频考点！）}
+
+答案：\textbf{不能}。
+
+\begin{enumerate}
+  \item \textbf{政府支出增加}：一次性增加 $G$ 使 $AD$ 右移一次、物价一次性上升。但政府支出规模受国会预算约束，且\textbf{不可能超过 GDP}，无法永久持续增长，因此无法导致物价持续上升；
+  \item \textbf{降低税收}：减税使 $AD$ 右移一次、物价一次性上升。但税率下降有硬下限（\textbf{最低只能降为 0}），无法持续下降，因此也只能导致物价一次性上升。
+\end{enumerate}
+只要我们把通货膨胀定义为\textbf{持续性的物价上涨}，那么\textbf{货币供应量的持续增加就是导致通货膨胀的唯一原因}。
+
+\section{积极干预与非积极干预的辩论}
+\subsection*{1 相机抉择 vs 按规则行事（泰勒规则）}
+\begin{itemize}
+  \item \textbf{积极干预者（Activists / 凯恩斯主义）}：认为工资与价格有\textbf{粘性}，自我修正太慢（“长期我们都死了”），主张\textbf{相机抉择（Discretion）}——不受预先设定规则的束缚，根据当下失业率、通胀率和未来判断具体问题具体分析，随时灵活调整政策工具。
+  \item \textbf{非积极干预者（Non-activists / 货币主义、新古典宏观）}：认为工资与价格有\textbf{弹性}，自我修正快，强调政策时滞的危害，主张\textbf{按规则行事（Rules）}，如\textbf{泰勒规则（Taylor Rule）}——央行应根据\textbf{通货膨胀率}和\textbf{产出缺口}按既定规则自动调整利率，而不是靠“拍脑袋”决定。
+\end{itemize}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.92\hsize\raggedright\arraybackslash}X>{\hsize=1.08\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{比较维度} & \textbf{相机抉择（Discretion）} & \textbf{按规则行事（Rules / Taylor Rule）} \\
+\midrule
+\textbf{代表流派} & 凯恩斯主义 & 货币主义者 / 新古典宏观 \\
+\textbf{核心逻辑} & 具体问题具体分析，随时调整 & 遵循预设公式，自动调整 \\
+\textbf{对经济看法} & 市场自我修复慢，需要医生治病 & 市场自我修复快，医生可能误诊 \\
+\textbf{优点} & 应对突发危机极其灵活 & 增加透明度，锚定通胀预期 \\
+\textbf{缺点} & 容易产生通胀偏见，受政治干扰 & 太过机械，无法应对结构性剧变 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\subsection*{2 数据时滞与认识时滞：“看着后视镜开车”}
+\begin{itemize}
+  \item 政策制定者无法获得实时数据：季度 GDP 要滞后数月才公布，且初值常被大幅修正（“你以为增长了 2\%，三个月后修正数据告诉你其实萎缩了 1\%”）；
+  \item 即使拿到数据，也很难区分短期“颠簸”还是长期“趋势”。美国衰退权威认定机构 \textbf{NBER} 通常要等到衰退开始 \textbf{6 个月甚至更久}后才正式宣布“衰退开始了”；
+  \item \textbf{“在迷雾中驾驶”的后果}：积极干预如果不小心，很可能在经济已经\textbf{自行复苏}时才真正生效，结果把原本平稳的复苏推向\textbf{经济过热和通胀}！
+\end{itemize}
+\subsection*{3 卢卡斯批判（Lucas Critique）}
+
+\par\medskip\textbf{卢卡斯批判：}\textbf{我们不能简单地基于历史数据（统计相关性）来预测新政策的效果。} 因为公众的预期是基于当前的政策规则形成的；\textbf{如果政策规则变了，公众的预期与行为也会变，历史数据中的关系就会失效。}
+
+\textbf{经典案例（临时减税）}：
+
+\begin{itemize}
+  \item \textbf{历史数据模型}：过去数据显示，每减税 1 美元，消费增加 0.9 美元；
+  \item \textbf{政策失误}：政府据此实施“\textbf{临时减税}”刺激经济，预期消费大增；
+  \item \textbf{卢卡斯反驳}：人们是理性的。如果公众知道这只是\textbf{临时的}（政策规则变了），就会把这笔钱\textbf{存起来}而不是花掉，消费几乎不增加，历史模型预测彻底失败；
+  \item \textbf{现代央行启示}：政府不能把老百姓当傻子。靠“突然袭击”（如突然增发货币）刺激经济，第一次或许有效，第二次大家就会把“高通胀”写进预期导致政策失灵——这正是现代央行摒弃“偷袭”、强调\textbf{透明度与规则}的根本原因。
+\end{itemize}
+\subsection*{4 零利率下限（Zero Lower Bound, ZLB）}
+当危机来袭、短期名义利率已经降到 \textbf{0} 附近无法再降时，央行启用\textbf{三大非常规货币政策工具}：
+
+
+\begin{figure}[!htbp]
+\centering
+\caption{零利率下限（ZLB）下的三大非常规货币政策传导机制}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+    font=\footnotesize,
+    topbox/.style={rectangle, draw, line width=0.7pt, align=center, inner sep=5pt, minimum width=78mm},
+    midbox/.style={rectangle, draw, line width=0.6pt, align=center, inner sep=4.5pt, text width=44mm, minimum height=13mm},
+    mechbox/.style={rectangle, draw, dashed, line width=0.55pt, align=center, inner sep=4.5pt, text width=44mm, minimum height=12mm},
+    botbox/.style={rectangle, draw, line width=0.7pt, align=center, inner sep=5pt, minimum width=102mm},
+    arr/.style={-{Stealth[length=2.1mm]}, line width=0.65pt}
+]
+\node[topbox] (zlb) {\textbf{常规降息触及零利率下限（ZLB）：短期名义利率 $i \approx 0$}};
+
+\node[midbox, below=6.5mm of zlb, xshift=-51mm] (a) {\textbf{1. 资产购买 / 量化宽松（QE）}\\{\scriptsize 购买长期国债、MBS 等私人证券}};
+\node[midbox, below=6.5mm of zlb] (b) {\textbf{2. 流动性提供}\\{\scriptsize 直接向金融市场与机构注入流动性}};
+\node[midbox, below=6.5mm of zlb, xshift=51mm] (c) {\textbf{3. 预期管理（前瞻指引）}\\{\scriptsize 承诺长期低利率或提高通胀目标}};
+
+\node[mechbox, below=5.5mm of a] (a1) {\scriptsize 抬高资产价格，压低长期收益率\\与信贷利差（金融摩擦 $\bar f\downarrow$）};
+\node[mechbox, below=5.5mm of b] (b1) {\scriptsize 防止金融摩擦 $\bar f$ 急剧飙升\\确保金融借贷管道畅通};
+\node[mechbox, below=5.5mm of c] (c1) {\scriptsize 提高通货膨胀预期 $\pi^e\uparrow$\\压低实际利率 $r = i - \pi^e\downarrow$};
+
+\node[botbox, below=6.5mm of b1] (end) {\textbf{降低企业与家庭实际融资成本 $\longrightarrow$ 推动 $AD$ 曲线右移，刺激产出与就业}};
+
+\draw[arr] (zlb.south) -- ++(0,-3mm) -| (a.north);
+\draw[arr] (zlb.south) -- (b.north);
+\draw[arr] (zlb.south) -- ++(0,-3mm) -| (c.north);
+\draw[arr] (a) -- (a1);
+\draw[arr] (b) -- (b1);
+\draw[arr] (c) -- (c1);
+\draw[arr] (a1.south) -- ++(0,-3mm) -| ([xshift=-30mm]end.north);
+\draw[arr] (b1.south) -- (end.north);
+\draw[arr] (c1.south) -- ++(0,-3mm) -| ([xshift=30mm]end.north);
+\end{tikzpicture}
+\end{adjustbox}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{资产购买 / 量化宽松（QE）}：购买长期国债或私人证券（如 MBS）$\rightarrow$ 抬高资产价格，压低长期收益率和信贷利差（金融摩擦 $f$）$\rightarrow$ 降低企业和家庭融资成本 $\rightarrow$ 推动 $AD$ 右移；
+  \item \textbf{流动性提供}：直接向金融市场注入流动性，防止金融摩擦急剧飙升，确保借贷管道畅通；
+  \item \textbf{预期管理（前瞻指引）}：承诺维持低利率直到通胀达标（甚至承诺更高通胀目标）$\rightarrow$ 提高通货膨胀预期 $\pi^e$ $\rightarrow$ 即使名义利率 $i=0$，也能压低实际利率 $r = i - \pi^e$，刺激投资与消费。
+\end{enumerate}
+\section{思考题（课件第 30 页）}
+
+\ex{连线配对题} 将以下三种冲击/政策与对应的短期宏观经济结果正确连线，并解释机理：
+
+\begin{itemize}
+  \item 左侧：(1) 负向 $AD$ 冲击　(2) 负向 $AS$ 冲击　(3) 提高通胀目标
+  \item 右侧：A. 通胀上升 / 产出暂时上升　B. 通胀下降 / 产出下降　C. 滞胀
+\end{itemize}
+
+
+\sol
+\begin{itemize}
+  \item \textbf{(1) 负向 $AD$ 冲击 $\rightarrow$ B（通胀下降 / 产出下降）}：$AD$ 左移，沿 $AS$ 向左下方移动，$P$ 与 $Y$ 同向下降；
+  \item \textbf{(2) 负向 $AS$ 冲击 $\rightarrow$ C（滞胀）}：$AS$ 左移，沿 $AD$ 向左上方移动，$P$ 上升而 $Y$ 下降；
+  \item \textbf{(3) 提高通胀目标 $\rightarrow$ A（通胀上升 / 产出暂时上升）}：央行释放更宽松信号并推高通胀预期，短期实际利率下降、$AD$ 右移，物价上升且产出暂时高于潜在水平（长期随 $AS$ 左移回到潜在产出）。
+\end{itemize}
+
+\section*{本章速查}
+
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.47\hsize\raggedright\arraybackslash}X>{\hsize=1.53\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{知识点} & \textbf{核心结论} \\
+\midrule
+双重目标 & 物价稳定 + 经济活动稳定 \\
+负向 AD 冲击 & 存在\textbf{神作之合}（积极宽松既稳 $Y$ 又稳 $P$）；无干预则靠自我纠错，但经历失业与通缩 \\
+五类时滞 & 数据、认识、立法（财政长、货币通常无）、执行、影响（6–12 个月） \\
+负向 AS 冲击 & 引发\textbf{滞胀}，神作之合失效；无反应（高 $P$ 低 $Y$）/ 稳通胀（$AD\leftarrow$，更重衰退，沃尔克）/ 稳产出（$AD\rightarrow$，高通胀） \\
+永久供给冲击 & $LRAS$ 左移，试图刺激回旧 $Y^*_{old}$ 只剩纯通胀 \\
+通胀成因 & 成本推进（左偏螺旋）与需求拉动（右偏螺旋）均需货币配合；财政无法独自引发持续通胀；\textbf{通胀随时随地都是货币现象} \\
+规则 vs 相机抉择 & 凯恩斯：相机抉择（灵活，易通胀偏见）；货币/新古典：按规则如泰勒规则（透明，锚定预期） \\
+卢卡斯批判 & 规则变 $\rightarrow$ 公众预期与行为变 $\rightarrow$ 历史模型失效（临时减税存钱不花）；重透明与规则 \\
+零利率下限（ZLB） & 三板斧：量化宽松（买长债/MBS压低长端利率和 $f$）、流动性提供（稳 $f$）、预期管理（提 $\pi^e$ 降 $r$） \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\clearpage
+\lecture{附录}{全书公式、结论总表与考场高频陷阱}{全书七讲核心公式与结论分章速查（A--F），全书 10 大考场高频陷阱与防坑要点}{覆盖全部七讲课程课件 \texttt{Lesson1}--\texttt{Lesson7}（共 288 页）}
+\section{货币供给（第14章）}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.58\hsize\raggedright\arraybackslash}Xc>{\hsize=1.42\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{名称} & \textbf{公式} & \textbf{备注} \\
+\midrule
+基础货币 & $MB = C + R = MB_n + BR$ & $MB_n$ 央行完全控制；$BR$ 由银行决定 \\
+准备金 & $R = RR + ER$，$RR = rr\cdot D$ &  \\
+简单存款乘数 & $\Delta D = \dfrac{1}{rr}\Delta R$ & 假设无现金漏损、无超额准备金 \\
+货币乘数 & $m = \dfrac{1+c}{rr+e+c}$ & $c = C/D$，$e = ER/D$ \\
+货币供给 & $M = m\times MB = \dfrac{1+c}{rr+e+c}(MB_n + BR)$ & $rr,c,e$$\uparrow$ $\rightarrow$ $M$$\downarrow$ \\
+降准释放准备金 & $D\times\Delta rr$ & 再乘以新乘数得扩张上限 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{准备金市场（第15章）}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{名称} & \textbf{公式/结论} \\
+\midrule
+准备金供给 & $R^s = NBR + BR$：$i_{ff}<i_d$ 时垂直；$i_{ff} = i_d$ 时水平 \\
+准备金需求 & $i_{ff}>i_{er}$ 时向下倾斜；$i_{ff} = i_{er}$ 时水平；不与纵轴相交 \\
+利率走廊 & $i_{er}\le i_{ff}\le i_d$（$i_d$ 天花板，$i_{er}$ 地板） \\
+工具效果 & 公开市场购买 $\rightarrow$ $i_{ff}$$\downarrow$；$rr$$\uparrow$ $\rightarrow$ $i_{ff}$$\uparrow$；$i_d$、$i_{er}$ 仅在边界上起作用 \\
+战术 & 利率指标与准备金总量指标不可兼得 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{货币需求（第19章）}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.78\hsize\raggedright\arraybackslash}X>{\hsize=1.22\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{名称} & \textbf{公式/结论} \\
+\midrule
+流通速度 & $V = \dfrac{PY}{M}$ \\
+交易方程式 & $MV = PY$；$\%\Delta M + \%\Delta V \approx \%\Delta P + \%\Delta Y$ \\
+数量论货币需求 & $M^d = k\cdot PY$，$k = 1/V$，与利率无关 \\
+流动性偏好 & $\dfrac{M^d}{P} = f(\underset{-}{i},\underset{+}{Y})$，$V = \dfrac{Y}{f(i,Y)}$（顺周期） \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{IS-LM（第20—21章）}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.58\hsize\raggedright\arraybackslash}X>{\hsize=1.42\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{名称} & \textbf{公式/结论} \\
+\midrule
+总需求 & $Y^{ad} = C + I + G + NX$ \\
+行为方程 & $C = \bar C + mpc(Y-T)$；$I = \bar I - d(i+\bar f)$；$NX = \overline{NX} - x\,i$ \\
+乘数 & 支出 $\dfrac{1}{1-mpc}$；税收 $-\dfrac{mpc}{1-mpc}$；平衡预算 $= 1$ \\
+IS 曲线 & $Y = \dfrac{\bar C + \bar I - d\bar f + \bar G + \overline{NX} - mpc\,\bar T}{1-mpc} - \dfrac{d+x}{1-mpc}\,i$ \\
+IS 斜率（$i$ 对 $Y$） & $-\dfrac{1-mpc}{d+x}$ \\
+LM 曲线 & $\dfrac{\bar M}{P} = kY - hi\;\Rightarrow\; i = \dfrac{k}{h}Y - \dfrac{1}{h}\dfrac{\bar M}{P}$ \\
+政策有效性 & LM 垂直：货币有效、财政无效；LM 水平：财政有效、货币无效；IS陡+LM平$\rightarrow$财政强；IS平+LM陡$\rightarrow$货币强 \\
+长期 & 长期货币中性；财政扩张长期完全挤出 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{AD-AS（第22章）}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{名称} & \textbf{结论} \\
+\midrule
+AD & 向下倾斜；七个需求冲击使其移动 \\
+LRAS & $Y_n = F(K,L,A)$ 处垂直 \\
+SRAS & 向上倾斜；成本$\uparrow$、预期物价$\uparrow$、过热、负向冲击 $\rightarrow$ 左移 \\
+需求冲击 & 短期 $Y$、$P$ 同向；长期只剩 $P$ 变化 \\
+供给冲击 & 短期滞胀；长期自我修正 \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\section{货币政策理论（第23章）}
+\begin{table}[H]
+\centering
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.47\hsize\raggedright\arraybackslash}X>{\hsize=1.53\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{名称} & \textbf{结论} \\
+\midrule
+需求冲击应对 & 积极干预可实现\textbf{神作之合}（稳 $Y$ 与稳 $P$ 无冲突）；无反应则经历失业与通缩 \\
+供给冲击应对 & 神作之合失效：稳通胀（$AD\leftarrow$，更重衰退）vs 稳产出（$AD\rightarrow$，高通胀）；永久冲击使 $LRAS$ 左移 \\
+通胀成因 & 成本推进（左偏螺旋）与需求拉动（右偏螺旋）均需货币配合；财政无法独自导致持续通胀；\textbf{通胀随时随地都是货币现象} \\
+规则 vs 相机抉择 & 时滞（5类）与\textbf{卢卡斯批判}支持按规则行事（如泰勒规则）与高透明度 \\
+零利率下限（ZLB） & 量化宽松（买长债/MBS压低长端利率和 $f$）+ 流动性提供（稳 $f$）+ 预期管理（提 $\pi^e$ 降 $r$） \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+\Needspace{30\baselineskip}
+\section{全书 10 大考场高频陷阱}
+\begin{enumerate}
+  \item \textbf{公开市场购买对 $MB$ 与 $R$ 的区别}：无论卖方拿现金还是存银行，$\Delta MB$ 必等于购买额；但拿现金时 $\Delta R = 0$，存银行时 $\Delta R =$ 购买额。
+  \item \textbf{存款转现金对 $MB$ 与 $i_{ff}$ 的区别}：提现使 $C\uparrow$、$R\downarrow$，所以 \textbf{$MB$ 不变}（第 14 章）；但在准备金市场中银行可用准备金 $R^s$ 大减，因此\textbf{联邦基金利率 $i_{ff}$ 上升}（第 15 章第 8 题）。
+  \item \textbf{“货币乘数必然大于 1”是错的}：仅当 $rr + e < 1$ 时 $m > 1$；危机中银行巨额囤积超额准备金使 $rr+e>1$ 时，$m < 1$。
+  \item \textbf{调低贴现率 $i_d$ 不一定代表宽松}：常规状态下 $i_{ff} < i_d$（均衡在供给曲线垂直段，$BR=0$），下调 $i_d$ 不改变 $i_{ff}$。
+  \item \textbf{降准 vs QE 的机制区别}：降准不增 $MB$，通过提高乘数 $m$ “松绑银行贷款”；QE 直接扩表增加 $MB$ 并压低长端利率。
+  \item \textbf{分期“年费率 3\%”远高于 3\% 年利率}：因本金逐月归还、平均占用本金仅约期初一半，实际年利率约为名义费率的 1.8—2 倍（约 5.5\%）。
+  \item \textbf{转移支付不计入 $G$}：转移支付通过提高可支配收入间接提高消费 $C$；等额增支增税之所以仍能刺激经济，是因为平衡预算乘数为 1（政府 100\% 支出，公众只少花 $mpc$ 倍）。
+  \item \textbf{$P$ 变化在 IS-LM 与 AD-AS 中的区别}：价格 $P$ 变动在 IS-LM 图中表现为 \textbf{LM 曲线移动}，但在 AD-AS 图中表现为\textbf{沿着 AD 曲线移动}，绝不是 AD 曲线位移！
+  \item \textbf{成本推进型 vs 需求拉动型通胀的画图方向}：成本推进型先 $AS\leftarrow$ 再 $AD\rightarrow$（中间点在 $LRAS$ 左侧，$Y'<Y_n$）；需求拉动型先 $AD\rightarrow$ 再 $AS\leftarrow$（中间点在 $LRAS$ 右侧，$Y'>Y_n$）。
+  \item \textbf{一次性物价上涨 $\neq$ 持续通货膨胀}：油价冲击或财政增支/减税只能引起一次性物价上涨；只有持续的货币扩张才能造成持续的通货膨胀（弗里德曼）。
+\end{enumerate}
+
+% \Needspace{8\baselineskip}
+% \renewcommand{\refname}{参考文献}
+% \begin{thebibliography}{9}
+% \bibitem{mishkin} F.~S. Mishkin. \textit{The Economics of Money, Banking, and Financial Markets}, 11th/12th edition. Pearson. （米什金《货币金融学》）
+% \bibitem{slides} 陈雨恬. 《货币银行学》课程课件（\texttt{Lesson1.第14章.pdf} 至 \texttt{Lesson7.第23章.pdf}）. 上海财经大学.
+% \end{thebibliography}
+
+\end{document}

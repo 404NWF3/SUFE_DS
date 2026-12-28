@@ -1,0 +1,371 @@
+% !TEX program = xelatex
+\documentclass[10.5pt,a4paper,fontset=none]{ctexart}
+\usepackage[top=20mm,bottom=20mm,left=26mm,right=26mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,array,tabularx,enumitem,needspace}
+
+% 仿官方 Word 试卷字体配置（macOS 系统字库：Times New Roman + 宋体 + 黑体 + 楷体 + 隶书）
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setCJKmainfont{Songti SC}[BoldFont=Songti SC Bold,ItalicFont=Kaiti SC]
+\setCJKsansfont{Heiti SC Medium}[AutoFakeBold=1.4]
+\newCJKfontfamily\kaiti{Kaiti SC}[BoldFont=Kaiti SC Bold]
+\newCJKfontfamily\lishu{Baoli SC}[AutoFakeBold=1.6]
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\linespread{1.22}\selectfont
+\pagestyle{plain} % 仅底部居中阿拉伯数字页码，无页眉
+
+% 页脚页码字号与原卷一致
+\makeatletter
+\renewcommand{\@oddfoot}{\hfil{\fontsize{9.5pt}{11pt}\selectfont\thepage}\hfil}
+\makeatother
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% 标志性「得分 | 空白」+ 黑体大题标题栏
+\newcommand{\sufesect}[1]{%
+  \par\Needspace{7\baselineskip}\vspace{0.85em}%
+  \noindent\begin{tabular}{|>{\centering\arraybackslash}m{1.15cm}|m{1.05cm}|}
+    \hline
+    \rule{0pt}{0.66cm}{\sffamily\bfseries 得分}\rule[-0.22cm]{0pt}{0pt} & \\
+    \hline
+  \end{tabular}%
+  \hspace{0.75em}{\fontsize{11.5pt}{14pt}\selectfont\sffamily\bfseries #1}\par\vspace{0.65em}%
+}
+
+% 判断题右对齐括号（紧跟题干末尾或换行右对齐，仿原卷样式）
+\newcommand{\tfbox}{\nobreak\hfill\mbox{（\hspace{1.8em}）}}
+
+% 选择题排版宏：长选项四行缩进，短选项单行均布或两行两列
+\newcommand{\vchoices}[4]{%
+  \par\nopagebreak\vspace{0.08em}%
+  {\leftskip=1.35em\setlength{\parskip}{0.04em}%
+    A．#1\par
+    B．#2\par
+    C．#3\par
+    D．#4\par}%
+}
+\newcommand{\hchoices}[4]{%
+  \par\nopagebreak\vspace{0.12em}%
+  \hspace*{1.35em}A．#1\hfill B．#2\hfill C．#3\hfill D．#4\hspace*{0.8em}\par
+}
+\newcommand{\tchoices}[4]{%
+  \par\nopagebreak\vspace{0.12em}%
+  \hspace*{1.35em}\begin{tabularx}{\dimexpr\linewidth-1.35em\relax}{@{}XX@{}}
+    A．#1 & B．#2 \\
+    C．#3 & D．#4
+  \end{tabularx}\par
+}
+
+% 大题小题加粗黑体编号
+\newcommand{\bigq}[1]{\par\Needspace{5\baselineskip}\vspace{0.25em}{\sffamily\bfseries #1}\enspace}
+
+
+\usepackage{tikz}
+\begin{document}
+\newcommand{\titleline}[1]{\begin{center}\large\bfseries #1\end{center}}
+\newcommand{\ans}[1]{\item \textbf{#1}\quad}
+\newcommand{\axes}[2]{\draw[->](0,0)--(6,0) node[right]{$#1$};\draw[->](0,0)--(0,4.6) node[above]{$#2$};}
+\newcommand{\pt}[4]{\fill (#1,#2) circle(1.6pt) node[#3]{$#4$};}
+% \down{截距}{起点}{终点}{名称}：y=截距-0.5x；\up 同理，y=截距+0.5x
+\newcommand{\down}[4]{\draw plot[domain=#2:#3](\x,{#1-.5*\x}) node[right]{$#4$};}
+\newcommand{\up}[4]{\draw plot[domain=#2:#3](\x,{#1+.5*\x}) node[right]{$#4$};}
+\newcommand{\vl}[3]{\draw(#1,0)node[below]{$#2$}--(#1,4.2)node[above]{$#3$};}
+\newcommand{\tfkey}[2]{\begin{center}\begin{tabularx}{\linewidth}{|c|*{10}{Y|}}\hline
+题号&1&2&3&4&5&6&7&8&9&10\\\hline 判断&#1\\\hline
+题号&11&12&13&14&15&16&17&18&19&20\\\hline 判断&#2\\\hline\end{tabularx}\end{center}}
+\newcommand{\mckey}[2]{\begin{center}\begin{tabularx}{\linewidth}{|c|*{8}{Y|}}\hline
+题号&1&2&3&4&5&6&7&8\\\hline 答案&#1\\\hline
+题号&9&10&11&12&13&14&15&\\\hline 答案&#2&\\\hline\end{tabularx}\end{center}}
+\tikzset{every picture/.style={>=stealth,thick,font=\small}}
+
+\titleline{宏观经济学期末模拟试卷 C\quad 参考答案与详解}
+\titleline{一、判断题（20 分）}
+\tfkey{对&对&错&对&对&错&对&错&错&对}{错&对&错&对&错&对&错&对&对&错}
+\begin{enumerate}[leftmargin=2em,itemsep=.02em]
+\ans{对}每一笔交易的买方支出都是卖方收入，卖方收入又以工资、租金和利润的形式流向家庭，所以收入法与支出法核算的是同一个 GDP。
+\ans{对}企业的投入成本上升后往往会转嫁到消费品价格，因此 PPI 常被用来预测 CPI。
+\ans{错}资本的边际收益递减。提高储蓄率只在过渡期内加快增长，长期中提高的是人均产量和收入水平，而不是增长率。
+\ans{对}购买已发行的股票没有形成新的资本品，属于储蓄。宏观经济学中的投资指购买设备、建筑物、新住房以及增加存货。
+\ans{对}丧失信心的工人从失业者变为非劳动力，失业人数和劳动力人数同时减少，失业率与劳动参与率都下降，但就业状况并没有改善。
+\ans{错}用货币标示价格体现的是计价单位职能。价值储藏手段指用货币把购买力从现在转移到未来。
+\ans{对}货币的价值是 $1/P$。长期中货币流通速度和真实产量不受影响，货币供给翻一番使 $P$ 翻一番，$1/P$ 降为原来的一半。
+\ans{错}这是皮鞋成本。菜单成本是企业频繁调整价格所付出的成本。
+\ans{错}经济波动没有固定规律，且难以预测。
+\ans{对}物价下降使货币需求减少、利率下降，资本流向国外，本国货币贬值，净出口增加。这是汇率效应。
+\ans{错}自然产量是失业率处于自然失业率时的产量，不是最大产量。加班和提高设备利用率可使短期产量暂时超过自然产量。
+\ans{对}名义工资按预期物价水平事先确定。实际物价偏低时 $W/P$ 上升，雇佣工人的利润下降，企业减少生产。
+\ans{错}由 $Y=Y_n+a(P-EP)$，在同一物价水平下，$EP$ 上升使产量减少，短期总供给曲线左移。
+\ans{对}银行的贴现贷款增加了基础货币，货币供给增加使利率下降、投资增加，总需求曲线右移。
+\ans{错}政府购买乘数为 $1/(1-0.8)=5$，总需求增加 500 亿元。税收乘数为 $-0.8/0.2=-4$，减税使总需求增加 400 亿元。
+\ans{对}短期利率接近零时，常规降息的空间很小。购买长期债券可以压低长期利率，刺激投资和耐用品消费。
+\ans{错}自动稳定器不需要新的立法。衰退时收入下降，税收自动减少，失业保险支出自动增加。
+\ans{对}长期菲利普斯曲线在自然失业率处垂直。货币增长率长期影响通货膨胀率，不影响失业率。
+\ans{对}由 $u=u_n-\beta(\pi-E\pi)$，当 $\pi>E\pi$ 时，$u<u_n$。
+\ans{错}反通货膨胀指通货膨胀率下降，例如从 8\% 降到 2\%，物价仍在上升。通货紧缩指物价水平下降，即通货膨胀率为负。
+\end{enumerate}
+
+\newpage
+\titleline{二、单选题（30 分）}
+\mckey{C&B&D&D&A&C&B&A}{D&C&D&A&B&C&B}
+\begin{enumerate}[leftmargin=2em,itemsep=.35em]
+\ans{C}GDP 按地域统计，工程师在新加坡的生产计入新加坡 GDP。GNP 按国民统计，工程师是中国国民，其要素收入计入中国 GNP。
+\ans{B}进口红酒由本国消费者购买，但不在国内生产，所以进入 CPI 而不进入 GDP 平减指数。国产战斗机由本国生产、政府购买，所以进入 GDP 平减指数而不进入 CPI。
+\ans{D}$70\div3.5=20$ 年。
+\ans{D}长期债券的风险通常高于短期债券，财务状况不佳的企业违约风险也更高，因此投资者要求更高的利率。
+\ans{A}劳动力为 $2850+150=3000$ 万人。失业率为 $150/3000=5\%$，劳动参与率为 $3000/5000=60\%$。
+\ans{C}效率工资是企业为了提高生产率而自愿支付的较高工资。C 描述的是最低工资法，属于工资高于均衡水平的另一个原因。
+\ans{B}杠杆率为 $1000/40=25$。资产减少 40 亿元就会使资本全部损失，对应跌幅为 $40/1000=4\%$，即 $1/25$。
+\ans{A}由 $\pi\approx g_M-g_Y$，通货膨胀率上升 3 个百分点。长期货币中性使真实利率不变，费雪效应使名义利率同样上升 3 个百分点。
+\ans{D}未预期到的通货紧缩使固定名义债务的真实负担加重。人们预期物价继续下降时还会推迟支出，使总需求进一步减少。
+\ans{C}家庭财富增加使每一物价水平下的消费增加，总需求曲线右移。A 是沿总需求曲线的移动，B 和 D 使总需求曲线左移。
+\ans{D}劳动供给增加提高了自然产量。A 是沿曲线移动，B 只影响短期总供给，C 影响总需求。
+\ans{A}短期中物价有黏性，利率调整使货币供求平衡。长期中利率由可贷资金市场决定，物价水平调整使货币供求平衡。
+\ans{B}政府购买乘数为 5，需要增加购买 $2000/5=400$ 亿元。税收乘数为 $-4$，需要减税 $2000/4=500$ 亿元。
+\ans{C}永久性减税使家庭更多地增加消费，利率不变又避免了挤出效应，因此刺激作用最大。
+\ans{B}预期通货膨胀率下降得越快，短期菲利普斯曲线下移得越快，失业和产量损失越小。这要求中央银行的承诺可信。
+\end{enumerate}
+
+\newpage
+\titleline{三、计算题（20 分）}
+\bigq{1. 封闭经济的储蓄与投资（8 分）}以下金额以亿元为单位。
+
+（1）私人储蓄为 $Y-T-C=15000-2600-9500=2900$。
+
+（2）公共储蓄为 $T-G=2600-3000=-400$。税收小于政府购买，政府有预算赤字 400。
+
+（3）国民储蓄为 $Y-C-G=15000-9500-3000=2500$，也等于 $2900-400$。封闭经济中投资等于国民储蓄，所以 $I=2500$。
+
+（4）由 $3200-140r=2500$，得 $r=5$，即均衡利率为 5\%。
+
+\bigq{2. 银行体系与货币创造（12 分）}以下金额以万元为单位。
+
+（1）货币供给为 500。货币供给等于通货加存款，这里通货为 500，存款为零。
+
+（2）货币供给仍为 500。通货变成了存款，银行没有贷款，所以没有创造货币。
+
+（3）货币乘数为 $1/10\%=10$，货币供给为 $500\times10=5000$。
+
+（4）银行创造的货币为 $5000-500=4500$，所占比例为 $4500/5000=90\%$。
+
+（5）货币乘数为 $1/25\%=4$，货币供给变为 $500\times4=2000$。
+
+（6）准备金率越高，银行从每笔存款中能贷出的部分越少，创造的存款越少，货币乘数越小。
+
+（7）实际准备金率为 $10\%+10\%=20\%$，货币乘数为 5，货币供给为 $500\times5=2500$。
+
+\newpage
+\titleline{四、作图分析题（30 分）}
+\bigq{1. 增加货币供给（8 分）}
+\begin{center}
+\begin{tikzpicture}[]
+\axes{M}{r}
+\vl{1.8}{M_0}{MS_0}\vl{3.8}{M_1}{MS_1}\down{3.6}{.6}{5.1}{MD}
+\draw[dotted](0,2.7)node[left]{$r_0$}--(1.8,2.7) (0,1.7)node[left]{$r_1$}--(3.8,1.7);
+\pt{1.8}{2.7}{above right}{A}\pt{3.8}{1.7}{above right}{B}
+\draw[->](2.2,3.9)--(3.4,3.9);
+\begin{scope}[xshift=7.6cm]
+\axes{Y}{P}\down{2.9}{.5}{4.7}{AD_0}\down{3.9}{.5}{5.1}{AD_1}
+\draw[dotted](0,1.9)node[left]{$P_0$}--(4,1.9)--(4,0)node[below]{$Y_1$} (2,1.9)--(2,0)node[below]{$Y_0$};
+\draw[->](1.2,2.45)--(1.2,3.15);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+（1）货币供给从 $MS_0$ 右移到 $MS_1$，货币需求不变，利率由 $r_0$ 降至 $r_1$。借款成本下降使投资增加，在同一物价水平 $P_0$ 下，总需求量由 $Y_0$ 增加到 $Y_1$，总需求曲线从 $AD_0$ 右移到 $AD_1$。
+
+（2）应该买进政府债券。中央银行买债券时付出货币，使银行准备金和货币供给增加。
+
+（3）应该减少货币供给。货币供给曲线左移，利率上升，投资减少，总需求曲线左移。
+
+\newpage
+\bigq{2. 企业乐观与投资增加（10 分）}
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1.05cm]
+\axes{Y}{P}\vl{3}{Y_n}{LRAS}
+\down{3.9}{.6}{5}{AD_0}\down{4.9}{.9}{5}{AD_1}
+\up{.9}{.6}{5}{SRAS_0}\up{1.9}{.6}{4.6}{SRAS_1}
+\draw[dotted](0,2.4)node[left]{$P_0$}--(3,2.4) (0,2.9)node[left]{$P_1$}--(4,2.9)--(4,0)node[below]{$Y_1$} (0,3.4)node[left]{$P_2$}--(3,3.4);
+\pt{3}{2.4}{below right}{A}\pt{4}{2.9}{below right}{B}\pt{3}{3.4}{above right}{C}
+\end{tikzpicture}
+\end{center}
+（1）最初均衡是 $AD_0$、$SRAS_0$ 与 $LRAS$ 的交点 $A$，产量为自然产量 $Y_n$，物价水平为 $P_0$。
+
+（2）投资增加使总需求曲线从 $AD_0$ 右移到 $AD_1$，经济从 $A$ 移动到 $B$。产量升至 $Y_1$，物价升至 $P_1$，失业率低于自然失业率。
+
+（3）短期中名义工资不变，物价上升使真实工资下降，企业增加生产。随着时间推移，人们提高预期物价水平，并在新合同中要求更高的名义工资。企业成本上升，短期总供给曲线左移到 $SRAS_1$，经济从 $B$ 移动到 $C$。
+
+长期中产量回到 $Y_n$，物价进一步升至 $P_2$。预期物价水平的上升推动名义工资上升，是短期总供给曲线左移的原因。
+
+\newpage
+\bigq{3. 扩张与紧缩的货币政策（12 分）}
+
+（1）长期菲利普斯曲线 $LRPC$ 在自然失业率 $u_n$ 处垂直，短期菲利普斯曲线 $SRPC_0$ 向右下方倾斜，两者相交于 $A$ 点。
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1.05cm]
+\axes{u}{\pi}\vl{2.5}{u_n}{LRPC}
+\down{3.25}{.5}{5}{SRPC_0}\down{4}{.5}{5}{SRPC_1}
+\draw[dotted](0,2)node[left]{$\pi_0$}--(2.5,2) (0,2.75)node[left]{$\pi_1$}--(2.5,2.75) (1,2.75)--(1,0)node[below]{$u_1$};
+\pt{2.5}{2}{below left}{A}\pt{1}{2.75}{below left}{B}\pt{2.5}{2.75}{above right}{C}
+\end{tikzpicture}
+\end{center}
+（2）短期中，总需求增加使经济沿 $SRPC_0$ 从 $A$ 移动到 $B$，通货膨胀率上升，失业率下降。
+
+长期中，人们提高预期通货膨胀率，短期菲利普斯曲线上移到 $SRPC_1$，经济移动到 $C$。失业率回到 $u_n$，但通货膨胀率更高。
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1.05cm]
+\axes{u}{\pi}\vl{2.5}{u_n}{LRPC}
+\down{3.25}{.5}{5}{SRPC_0}\down{4.25}{.5}{5}{SRPC_1}
+\draw[dotted](0,3)node[left]{$\pi_1$}--(2.5,3) (0,2)node[left]{$\pi_0$}--(4.5,2)--(4.5,0)node[below]{$u_2$};
+\pt{2.5}{3}{above right}{D}\pt{4.5}{2}{above right}{E}\pt{2.5}{2}{below left}{F}
+\end{tikzpicture}
+\end{center}
+（3）经济最初位于 $D$ 点，通货膨胀率为较高的 $\pi_1$。短期中，紧缩性货币政策减少总需求，经济沿 $SRPC_1$ 从 $D$ 移动到 $E$，通货膨胀率降至 $\pi_0$，失业率升至 $u_2$。
+
+长期中，人们下调预期通货膨胀率，短期菲利普斯曲线下移到 $SRPC_0$，经济移动到 $F$。失业率回到 $u_n$，通货膨胀率保持在较低水平。
+
+如果人们相信中央银行并很快下调预期，短期菲利普斯曲线就会较快下移，失业率上升得较少，持续时间也较短，反通货膨胀的代价较小。
+
+\newpage
+\titleline{宏观经济学期末模拟试卷 D\quad 参考答案与详解}
+\titleline{一、判断题（20 分）}
+\tfkey{对&错&对&错&对&对&错&对&错&对}{错&对&错&对&错&错&对&错&对&错}
+\begin{enumerate}[leftmargin=2em,itemsep=.02em]
+\ans{对}GDP 也没有计入家务劳动等市场以外的活动。但人均 GDP 较高的国家通常有更好的医疗和教育，所以它仍是有用的福利指标。
+\ans{错}可运输的物品在地区间的价格差别较小。住房和其他服务难以跨地区运输，是生活费用地区差别的主要来源。
+\ans{对}技术知识好比社会教科书的质量，人力资本好比人们用于阅读教科书的时间和掌握的程度。
+\ans{错}这是二级市场交易，资金付给了出售股票的股东。企业在一级市场发行新股票时才直接获得资金。
+\ans{对}多数失业者很快找到工作，但少数长期失业者失业的时间很长，在任一时点的失业人数中占较大比例。
+\ans{对}法定货币没有内在价值，靠政府法令和公众的接受来流通。黄金等本身有价值的货币是商品货币。
+\ans{错}这是通货膨胀谬误。物价上升时，出售物品和劳务的人的名义收入通常也上升。长期真实工资取决于生产率，而不是物价水平。
+\ans{对}税后真实利率为 $i(1-t)-\pi=r(1-t)-t\pi$。$r$ 不变时，$\pi$ 越高，税后真实利率越低。
+\ans{错}投资是波动最大的支出项目，衰退期间投资的下降幅度通常远大于消费。
+\ans{对}菜单成本使一些企业不能及时降价，其产品相对偏贵，销售量减少，产量随之下降。
+\ans{错}长期总供给取决于要素数量和技术。永久性技术进步提高自然产量，长期和短期总供给曲线都右移。
+\ans{对}短期中产量与物价上升。随着预期物价和名义工资上升，短期总供给曲线左移，产量回到自然水平，物价进一步上升。
+\ans{错}利率变动引起沿货币需求曲线的移动。物价水平或收入变动才会使货币需求曲线移动。
+\ans{对}增税减少家庭的可支配收入，消费随之减少，每一物价水平下的总需求量下降。
+\ans{错}乘数效应放大总需求的增加，挤出效应缩小总需求的增加。最终幅度可能大于也可能小于 100 亿元。
+\ans{错}政府购买乘数为 $1/(1-MPC)$，$MPC$ 越大，乘数越大。
+\ans{对}这是货币政策的时滞，也是一些经济学家反对积极稳定政策的理由。
+\ans{错}自然失业率下降使长期菲利普斯曲线左移，自然产量上升使长期总供给曲线右移。
+\ans{对}理性预期利用包括政策可信度在内的全部信息。公众不相信声明时，预期通货膨胀率不会明显下降，反通货膨胀的代价仍然较高。
+\ans{错}痛苦指数等于通货膨胀率加失业率，失业率上升会使它上升。
+\end{enumerate}
+
+\newpage
+\titleline{二、单选题（30 分）}
+\mckey{B&A&C&D&A&B&C&D}{B&A&C&D&B&C&A}
+\begin{enumerate}[leftmargin=2em,itemsep=.35em]
+\ans{B}当年生产而未售出的产品计入存货投资。基金是金融资产，轮胎是中间产品，养老金是转移支付。
+\ans{A}真实利率约等于名义利率减通货膨胀率，即 $10\%-4\%=6\%$。
+\ans{C}外国企业拥有并经营工厂，属于外国直接投资。产出计入中国 GDP，但归外国人所有的利润不计入中国 GNP。
+\ans{D}基础研究成果容易被他人免费使用，私人投入往往不足。A 忽视了人口增长也会带来更多科研人才，B 有日本等反例，C 忽视了教育的外部收益。
+\ans{A}可贷资金需求曲线右移，真实利率上升，较高的利率又使储蓄增加，所以均衡投资增加。
+\ans{B}工会抬高工资后，保住工作的局内人受益，企业减少雇佣使局外人受损。A 方向相反。高技能工人的均衡工资通常高于最低工资，所以 C 不成立。D 所述属于摩擦性失业。
+\ans{C}新口径的 M1 包括流通中现金、单位活期存款、个人活期存款和非银行支付机构客户备付金。定期存款计入 M2。
+\ans{D}银行必须把更多存款留作准备金，可用于贷款的部分减少，货币乘数和货币供给都下降。
+\ans{B}预期真实利率为 $9\%-3\%=6\%$，实际的真实利率为 $9\%-6\%=3\%$。借款人用购买力更低的货币还债，因此小李受益，贷款人受损。
+\ans{A}物价下降提高了货币的真实价值，消费者感到更富有而增加消费，这是财富效应。
+\ans{C}短期产量为 $1000+5\times(104-100)=1020$。长期中 $EP$ 上升到 104，产量回到 1000。
+\ans{D}物价上升使人们需要更多货币，$MD$ 右移，利率上升，投资减少。物价变动引起的是沿总需求曲线的移动。
+\ans{B}减税增加可支配收入和消费，属于扩张性财政政策。A 和 D 是货币政策，C 是紧缩性财政政策。
+\ans{C}乘数效应使总需求增加 $200/(1-0.75)=800$ 亿元，扣除挤出效应 300 亿元后为 500 亿元。
+\ans{A}长期中预期通货膨胀率调整到 6\%，失业率回到自然失业率，只留下更高的通货膨胀率。
+\end{enumerate}
+
+\newpage
+\titleline{三、计算题（20 分）}
+\bigq{1. 名义 GDP、真实 GDP 与平减指数（8 分）}
+
+（1）2025 年名义 GDP 为 $10\times100+50\times20=2000$ 元。2026 年名义 GDP 为 $12\times110+50\times22=1320+1100=2420$ 元。
+
+（2）2025 年是基年，真实 GDP 为 2000 元。2026 年真实 GDP 为 $10\times110+50\times22=1100+1100=2200$ 元。
+
+（3）2025 年 GDP 平减指数为 100。2026 年 GDP 平减指数为 $2420/2200\times100=110$。
+
+（4）真实 GDP 增长率为 $(2200-2000)/2000=10\%$。通货膨胀率为 $(110-100)/100=10\%$。
+
+\bigq{2. 失业、通货膨胀与乘数（12 分）}
+
+（1）劳动力为 $570+30=600$ 万人，失业率为 $30/600=5\%$。
+
+（2）劳动参与率为 $600/1000=60\%$。
+
+（3）失业者变为 20 万人，劳动力变为 590 万人，失业率为 $20/590\approx3.39\%$。就业人数没有增加，失业率下降只是因为一些人退出了劳动力，所以就业状况没有改善。
+
+（4）通货膨胀率约为 $7\%-3\%=4\%$。
+
+（5）名义利率约为 $2\%+4\%=6\%$。
+
+（6）政府购买乘数为 $1/(1-0.8)=5$，总需求增加 $100\times5=500$ 亿元。
+
+\newpage
+\titleline{四、作图分析题（30 分）}
+\bigq{1. 政府政策与可贷资金市场（8 分）}
+\begin{center}
+\begin{tikzpicture}[x=.62cm,y=.85cm]
+\newcommand{\lf}{\draw[->](0,0)--(6,0)node[below]{\footnotesize 可贷资金量};\draw[->](0,0)--(0,4.6)node[above]{$r$};}
+\lf\down{3.9}{.6}{5}{D_0}\up{.9}{.6}{5}{S_0}\up{1.9}{.6}{4.4}{S_1}
+\pt{3}{2.4}{below}{A}\pt{2}{2.9}{above}{B}\node at(3,-1.2){\kaiti（1）预算赤字};
+\begin{scope}[xshift=5.1cm]\lf\down{3.9}{.6}{5}{D_0}\up{.9}{.6}{4.7}{S_0}\up{-.1}{.8}{5}{S_1}
+\pt{3}{2.4}{above}{A}\pt{4}{1.9}{below}{B}\node at(3,-1.2){\kaiti（2）储蓄激励};\end{scope}
+\begin{scope}[xshift=10.2cm]\lf\down{3.9}{.6}{5}{D_0}\down{4.9}{.9}{5}{D_1}\up{.9}{.6}{5}{S_0}
+\pt{3}{2.4}{below}{A}\pt{4}{2.9}{above}{B}\node at(3,-1.2){\kaiti（3）投资激励};\end{scope}
+\end{tikzpicture}
+\end{center}
+（1）预算赤字减少公共储蓄和国民储蓄，可贷资金供给曲线从 $S_0$ 左移到 $S_1$，需求曲线不变。均衡从 $A$ 移动到 $B$，利率上升，投资减少。这就是政府赤字对私人投资的挤出效应。
+
+（2）储蓄的税后收益提高，人们增加储蓄，可贷资金供给曲线右移。利率下降，投资增加。
+
+（3）企业更愿意投资，可贷资金需求曲线右移。利率上升，较高的利率又使储蓄增加，所以均衡投资增加。
+
+\newpage
+\bigq{2. 进口石油价格暂时上升（10 分）}
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1.05cm]
+\axes{Y}{P}\vl{3}{Y_n}{LRAS}
+\down{3.9}{.6}{5}{AD_0}\down{4.9}{.9}{5}{AD_1}
+\up{.9}{.6}{5}{SRAS_0}\up{1.9}{.6}{4.6}{SRAS_1}
+\draw[dotted](0,2.4)node[left]{$P_0$}--(3,2.4) (0,2.9)node[left]{$P_1$}--(2,2.9)--(2,0)node[below]{$Y_1$} (0,3.4)node[left]{$P_2$}--(3,3.4);
+\pt{3}{2.4}{below right}{A}\pt{2}{2.9}{above}{B}\pt{3}{3.4}{above right}{C}
+\end{tikzpicture}
+\end{center}
+（1）最初均衡是 $AD_0$、$SRAS_0$ 与 $LRAS$ 的交点 $A$，产量为自然产量 $Y_n$，物价水平为 $P_0$。
+
+（2）石油涨价提高了生产成本，短期总供给曲线从 $SRAS_0$ 左移到 $SRAS_1$，经济从 $A$ 移动到 $B$。产量降至 $Y_1$，物价升至 $P_1$，失业率上升。这种产量下降而物价上升的情况称为滞胀。
+
+（3）\textbf{扩大总需求}：总需求曲线从 $AD_0$ 右移到 $AD_1$，经济从 $B$ 移动到 $C$。产量回到 $Y_n$，但物价进一步升至 $P_2$。
+
+\textbf{不采取行动}：石油价格恢复正常后，生产成本下降，短期总供给曲线移回 $SRAS_0$，经济从 $B$ 回到 $A$。产量回到 $Y_n$，物价回到 $P_0$，但在此之前要经历一段产量较低、失业较高的时期。
+
+\newpage
+\bigq{3. 需求冲击与预期通货膨胀上升（12 分）}
+
+（1）长期菲利普斯曲线 $LRPC$ 在自然失业率 $u_n$ 处垂直，短期菲利普斯曲线 $SRPC_0$ 向右下方倾斜，两者相交于 $A$ 点。
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1.05cm]
+\axes{u}{\pi}\vl{2.5}{u_n}{LRPC}
+\down{3.25}{.5}{5}{SRPC_0}\draw[dotted](0,2)node[left]{$\pi_0$}--(2.5,2) (0,2.75)node[left]{$\pi_1$}--(1,2.75)--(1,0)node[below]{$u_1$};
+\pt{2.5}{2}{below left}{A}\pt{1}{2.75}{above right}{B}
+\end{tikzpicture}
+\end{center}
+（2）出口增加使总需求增加，经济沿 $SRPC_0$ 从 $A$ 移动到 $B$，通货膨胀率升至 $\pi_1$，失业率降至 $u_1$，曲线本身没有移动。
+
+可以。紧缩性货币政策减少总需求，如果恰好抵消出口的增加，经济就沿同一条曲线从 $B$ 回到 $A$，通货膨胀率和失业率都恢复到原来的水平。
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1.05cm]
+\axes{u}{\pi}\vl{2.5}{u_n}{LRPC}
+\down{3.25}{.5}{5}{SRPC_0}\down{4.25}{.5}{5}{SRPC_1}
+\draw[dotted](0,2)node[left]{$\pi_0$}--(4.5,2)--(4.5,0)node[below]{$u_2$};
+\pt{2.5}{2}{below left}{A}\pt{4.5}{2}{above right}{C}
+\draw[->](1.1,2.8)--(1.1,3.55);
+\end{tikzpicture}
+\end{center}
+（3）预期通货膨胀率上升使短期菲利普斯曲线从 $SRPC_0$ 上移到 $SRPC_1$。自然失业率没有改变，所以长期菲利普斯曲线不移动。
+
+如果实际通货膨胀率仍为 $\pi_0$，它就低于人们的预期，经济移动到 $C$ 点，短期失业率升至 $u_2$。
+
+两种情况的不同在于：问题（2）中总需求变动使经济沿原来的短期菲利普斯曲线移动，反向的需求政策可以使它回到 $A$ 点。问题（3）中曲线本身上移，$A$ 点已不在新的短期曲线上，只有预期通货膨胀率回落，经济才能同时恢复原来的通货膨胀率和失业率。
+\end{document}

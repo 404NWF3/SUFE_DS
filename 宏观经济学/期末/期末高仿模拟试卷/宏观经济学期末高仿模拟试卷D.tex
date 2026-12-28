@@ -1,0 +1,326 @@
+% !TEX program = xelatex
+\documentclass[10.5pt,a4paper,fontset=none]{ctexart}
+\usepackage[top=20mm,bottom=20mm,left=26mm,right=26mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,array,tabularx,enumitem,needspace}
+
+% 仿官方 Word 试卷字体配置（macOS 系统字库：Times New Roman + 宋体 + 黑体 + 楷体 + 隶书）
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setCJKmainfont{Songti SC}[BoldFont=Songti SC Bold,ItalicFont=Kaiti SC]
+\setCJKsansfont{Heiti SC Medium}[AutoFakeBold=1.4]
+\newCJKfontfamily\kaiti{Kaiti SC}[BoldFont=Kaiti SC Bold]
+\newCJKfontfamily\lishu{Baoli SC}[AutoFakeBold=1.6]
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\linespread{1.22}\selectfont
+\pagestyle{plain} % 仅底部居中阿拉伯数字页码，无页眉
+
+% 页脚页码字号与原卷一致
+\makeatletter
+\renewcommand{\@oddfoot}{\hfil{\fontsize{9.5pt}{11pt}\selectfont\thepage}\hfil}
+\makeatother
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% 标志性「得分 | 空白」+ 黑体大题标题栏
+\newcommand{\sufesect}[1]{%
+  \par\Needspace{7\baselineskip}\vspace{0.85em}%
+  \noindent\begin{tabular}{|>{\centering\arraybackslash}m{1.15cm}|m{1.05cm}|}
+    \hline
+    \rule{0pt}{0.66cm}{\sffamily\bfseries 得分}\rule[-0.22cm]{0pt}{0pt} & \\
+    \hline
+  \end{tabular}%
+  \hspace{0.75em}{\fontsize{11.5pt}{14pt}\selectfont\sffamily\bfseries #1}\par\vspace{0.65em}%
+}
+
+% 判断题右对齐括号（紧跟题干末尾或换行右对齐，仿原卷样式）
+\newcommand{\tfbox}{\nobreak\hfill\mbox{（\hspace{1.8em}）}}
+
+% 选择题排版宏：长选项四行缩进，短选项单行均布或两行两列
+\newcommand{\vchoices}[4]{%
+  \par\nopagebreak\vspace{0.08em}%
+  {\leftskip=1.35em\setlength{\parskip}{0.04em}%
+    A．#1\par
+    B．#2\par
+    C．#3\par
+    D．#4\par}%
+}
+\newcommand{\hchoices}[4]{%
+  \par\nopagebreak\vspace{0.12em}%
+  \hspace*{1.35em}A．#1\hfill B．#2\hfill C．#3\hfill D．#4\hspace*{0.8em}\par
+}
+\newcommand{\tchoices}[4]{%
+  \par\nopagebreak\vspace{0.12em}%
+  \hspace*{1.35em}\begin{tabularx}{\dimexpr\linewidth-1.35em\relax}{@{}XX@{}}
+    A．#1 & B．#2 \\
+    C．#3 & D．#4
+  \end{tabularx}\par
+}
+
+% 大题小题加粗黑体编号
+\newcommand{\bigq}[1]{\par\Needspace{5\baselineskip}\vspace{0.25em}{\sffamily\bfseries #1}\enspace}
+
+\begin{document}
+
+% ============================================================================
+% 首页抬头与诚信承诺书（严格复刻上海财经大学官方试卷版式）
+% ============================================================================
+\begin{center}
+  {\lishu\bfseries\fontsize{10.5pt}{15pt}\selectfont
+    诚实考试吾心不虚 ，公平竞争方显实力，\\
+    考试失败尚有机会 ，考试舞弊前功尽弃。\par}
+  \vspace{-0.25em}
+  \rule{\linewidth}{0.9pt}\par
+  \vspace{0.45em}
+  {\fontsize{14pt}{18pt}\selectfont\bfseries
+    上海财经大学《宏观经济学》课程考试卷（期末）\quad 闭卷（模拟 D 卷）\par}
+  \vspace{0.35em}
+  {\fontsize{11pt}{15pt}\selectfont\bfseries
+    课程代码\underline{\makebox[2.2cm][c]{}}\quad
+    课程序号\underline{\makebox[3.4cm]{}}\hspace{2.8cm}\par}
+  \vspace{0.35em}
+  {\fontsize{12pt}{16pt}\selectfont\bfseries
+    \quad\quad —— \quad\quad 学年第\quad 学期\par}
+  \vspace{0.45em}
+  {\fontsize{12.5pt}{16pt}\selectfont\bfseries
+    姓名\rule[-2.5pt]{2.9cm}{1.25pt}\hspace{0.25em}%
+    学号\rule[-2.5pt]{3.1cm}{1.25pt}\hspace{0.25em}%
+    班级\rule[-2.5pt]{3.2cm}{1.25pt}\par}
+\end{center}
+
+\vspace{0.15em}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{0.84\linewidth}{|>{\centering\arraybackslash}p{1.25cm}|Y|Y|Y|Y|Y|}
+  \hline
+  \textbf{题号} & 一 & 二 & 三 & 四 & \textbf{总分} \\
+  \hline
+  \rule{0pt}{0.95cm}\textbf{得分}\rule[-0.32cm]{0pt}{0pt} & & & & & \\
+  \hline
+\end{tabularx}
+\end{center}
+
+\vspace{0.35em}
+{\kaiti\bfseries\fontsize{10.5pt}{16.5pt}\selectfont
+\hspace*{2em}请仔细阅读以下内容，并签名承诺。一旦您签名，将作为诚信承诺的依据，若您在考试过程中出现舞弊行为，将按照学校有关规定严肃处理；若您拒绝进行诚信承诺，将取消考试资格。\par
+\hspace*{2em}考试结束后，考卷必须与答题纸同时上交。未上交考卷，或没有诚信签字的考卷将计以零分。\par}
+
+\vspace{0.55em}
+\begin{center}
+  {\fontsize{13.5pt}{17pt}\selectfont\bfseries 诚信承诺书\par}
+\end{center}
+\vspace{0.2em}
+{\kaiti\bfseries\fontsize{10.5pt}{16.5pt}\selectfont
+\hspace*{2em}我谨以至诚承诺，在此次考试过程中，我绝无任何舞弊行为，也绝不帮助他人舞弊。\par
+\vspace{0.45em}
+\hfill 学生签名：\makebox[4.2cm]{}\par
+\vspace{0.6em}
+\hfill 年\hspace{1.8em}月\hspace{1.8em}日\hspace{1.2cm}\par}
+
+% ============================================================================
+% 一、判断题（每小题 1 分，共计 20 分）
+% ============================================================================
+\sufesect{一、判断题（每小题 1 分，共计 20 分，正确填$\surd$，错误填$\times$）}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{|*{10}{L|}}
+  \hline
+  1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+  \hline
+  \rule{0pt}{0.72cm} & & & & & & & & & \\
+  \hline
+  11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+  \hline
+  \rule{0pt}{0.72cm} & & & & & & & & & \\
+  \hline
+\end{tabularx}
+\end{center}
+
+\vspace{0.25em}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=0.78em,topsep=0.25em]
+\item 人均 GDP 没有直接反映闲暇的价值、环境质量和收入分配状况，因此它不是衡量经济福利的完美指标。\tfbox
+
+\item 不同地区生活费用的差别主要来自能够跨地区运输的各种物品，而不是来自住房和其他各种服务。\tfbox
+
+\item 技术知识是社会对如何生产物品与服务的最佳方式的理解，人力资本则是把这种理解传递给劳动力所形成的知识与技能。\tfbox
+
+\newpage
+\item 当投资者在证券交易所从其他股东手中买入一家公司的股票时，这家公司直接获得了一笔新的投资资金。\tfbox
+
+\item 大多数失业经历是短期的，但在任何一个时点上，大部分失业都来自少数长期失业者。\tfbox
+
+\item 人民币纸币没有内在价值，它由政府法令确定为货币，因此属于法定货币。\tfbox
+
+\item 只要发生通货膨胀，工人的真实购买力就必然同比例下降，这是通货膨胀最主要的成本。\tfbox
+
+\item 如果税法对名义利息收入征税，那么在税前真实利率不变时，通货膨胀率上升会降低税后真实利率。\tfbox
+
+\item 在经济衰退期间，投资支出的下降幅度通常小于消费支出的下降幅度。\tfbox
+
+\item 根据黏性价格理论，当物价水平低于预期时，一些没有及时降价的企业销售量减少，于是减少生产。\tfbox
+
+\item 永久性的技术进步只会使短期总供给曲线向右移动，长期总供给曲线的位置保持不变。\tfbox
+
+\item 如果总需求曲线向右移动，且决策者不采取行动，那么长期中产量会回到自然水平，而物价水平会更高。\tfbox
+
+\item 利率上升提高了持有货币的机会成本，因此会使货币需求曲线向左移动。\tfbox
+
+\item 在其他条件不变时，政府增加税收会减少消费支出，并使总需求曲线向左移动。\tfbox
+
+\item 由于存在挤出效应，当政府购买增加 100 亿元时，总需求曲线最终向右移动的幅度必定小于 100 亿元。\tfbox
+
+\item 边际消费倾向越大，每一轮新增收入中用于消费的部分越多，因此政府购买乘数越小。\tfbox
+
+\item 许多企业提前制定投资计划，因此货币政策的变动往往需要数月时间才能对总需求产生明显影响。\tfbox
+
+\item 如果政府降低过高的最低工资并使自然失业率下降，那么长期菲利普斯曲线会向右移动，长期总供给曲线会向左移动。\tfbox
+
+\item 即使人们有理性预期，如果公众不相信中央银行的反通货膨胀声明，那么降低通货膨胀仍可能使失业大幅增加。\tfbox
+
+\item 痛苦指数等于通货膨胀率减去失业率，因此失业率上升会使痛苦指数下降。\tfbox
+
+\end{enumerate}
+\newpage
+\sufesect{二、单选题（每小题 2 分，共计 30 分）}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{0.88\linewidth}{|*{8}{L|}}
+  \hline
+  1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+  \hline
+  \rule{0pt}{0.60cm} & & & & & & & \\
+  \hline
+  9 & 10 & 11 & 12 & 13 & 14 & 15 & \\
+  \hline
+  \rule{0pt}{0.60cm} & & & & & & & \\
+  \hline
+\end{tabularx}
+\end{center}
+
+\vspace{0.15em}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=0.45em,topsep=0.2em]
+\item 以下哪一项应计入中国当年 GDP 中的投资？（\quad）
+\vchoices{某居民购买 5 万元股票型基金}{某家电企业当年生产、年末仍未售出的冰箱}{某汽车厂当年购入并装配到已售出汽车上的轮胎}{政府向退休职工发放的养老金}
+
+\item 如果银行存款的名义利率为 10\%，通货膨胀率为 4\%，那么真实利率约为（\quad）
+\hchoices{6\%}{4\%}{14\%}{2.5\%}
+
+\item 一家德国汽车公司在上海出资建立并直接经营一家工厂。以下说法正确的是（\quad）
+\vchoices{这是外国有价证券投资，它只增加德国的 GDP}{这是外国有价证券投资，它对中国 GDP 没有影响}{这是外国直接投资，它对中国 GDP 的增加作用大于对中国 GNP 的增加作用}{这是外国直接投资，它只增加中国的 GNP，不增加中国的 GDP}
+
+\item 关于长期经济增长，以下说法正确的是（\quad）
+\vchoices{人口增长只会稀释资本存量，不可能促进技术进步}{自然资源丰富是一国实现高生产率的必要条件}{教育只对受教育者本人有利，不会给社会带来外部收益}{基础研究成果具有公共物品性质，政府有理由资助基础研究}
+
+\item 在封闭经济的可贷资金市场上，如果可贷资金供给曲线向右上方倾斜，政府实行投资税收减免会使（\quad）
+\tchoices{真实利率上升，投资增加}{真实利率上升，投资减少}{真实利率下降，投资增加}{真实利率下降，投资减少}
+
+\item 关于失业的原因，以下说法正确的是（\quad）
+\vchoices{提高失业保险金会缩短工人寻找工作的时间，减少摩擦性失业}{工会把工资提高到均衡水平以上时，局内人受益，局外人可能失去工作机会}{最低工资高于所有工人的均衡工资，是高技能工人失业的主要原因}{需求在行业之间转移所引起的失业属于周期性失业}
+
+\item 按照中国人民银行 2025 年 1 月起实施的统计口径，以下哪一项计入 M1？（\quad）
+\tchoices{居民三年期定期存款}{居民持有的上市公司股票}{个人活期存款}{居民持有的长期国债}
+
+\newpage
+\item 如果中央银行提高法定准备金率，那么（\quad）
+\vchoices{货币乘数上升，货币供给增加}{货币乘数上升，货币供给减少}{货币乘数不变，货币供给不变}{货币乘数下降，货币供给减少}
+
+\item 小李按 9\%的固定名义利率借入一笔一年期贷款，借贷双方都预期通货膨胀率为 3\%，而实际通货膨胀率为 6\%。那么（\quad）
+\vchoices{实际的真实利率约为 6\%，借贷双方都没有受到影响}{实际的真实利率约为 3\%，小李受益，贷款人受损}{实际的真实利率约为 3\%，小李受损，贷款人受益}{实际的真实利率约为 15\%，小李受损，贷款人受益}
+
+\item 物价水平下降使消费者手中货币的真实价值上升，从而刺激消费支出。这被称为（\quad）
+\hchoices{财富效应}{利率效应}{汇率效应}{乘数效应}
+
+\item 某经济的短期总供给方程为 $Y=Y_n+5(P-EP)$，其中自然产量 $Y_n=1000$，预期物价水平 $EP=100$。如果实际物价水平 $P$ 上升到 104 并一直保持在该水平，那么短期产量和长期产量分别是（\quad）
+\hchoices{1000，1000}{1020，1020}{1020，1000}{1000，1020}
+
+\item 根据流动性偏好理论，在货币供给不变时，物价水平上升会使（\quad）
+\vchoices{货币需求曲线左移，利率下降，总需求曲线右移}{货币需求曲线右移，利率上升，总需求曲线左移}{货币需求曲线左移，利率下降，经济沿总需求曲线向右下方移动}{货币需求曲线右移，利率上升，经济沿总需求曲线向左上方移动}
+
+\item 经济陷入衰退时，以下哪一项属于扩张性财政政策？（\quad）
+\tchoices{中央银行增加货币供给}{政府减少个人所得税}{政府减少基础设施支出}{中央银行降低贴现率}
+
+\item 政府增加 200 亿元购买支出，边际消费倾向为 0.75。如果由此引起的利率上升最终使总需求减少 300 亿元，那么总需求曲线最终向右移动（\quad）
+\hchoices{100 亿元}{200 亿元}{500 亿元}{800 亿元}
+
+\item 如果中央银行把长期通货膨胀率从 2\%提高到 6\%，那么在长期中（\quad）
+\vchoices{失业率等于自然失业率，通货膨胀率更高}{失业率永久低于自然失业率，通货膨胀率更高}{失业率永久高于自然失业率，通货膨胀率更高}{长期菲利普斯曲线向左移动，自然失业率下降}
+
+\end{enumerate}
+\newpage
+\sufesect{三、计算题（共 20 分，计算结果以分数或两位小数表示均可）}
+\bigq{1.}（本题 8 分）假设某国只生产面包和衣服两种最终产品，价格和产量如下表。以 2025 年为基年。
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{0.9\linewidth}{|Y|Y|Y|Y|Y|}
+  \hline
+  年份 & 面包价格（元） & 面包数量 & 衣服价格（元） & 衣服数量 \\
+  \hline
+  2025 & 10 & 100 & 50 & 20 \\
+  \hline
+  2026 & 12 & 110 & 50 & 22 \\
+  \hline
+\end{tabularx}
+\end{center}
+请回答：
+
+（1） 2025 年和 2026 年的名义 GDP 各是多少？（2 分）
+\par\vspace{0pt plus 1fill}
+（2） 2025 年和 2026 年的真实 GDP 各是多少？（2 分）
+\par\vspace{0pt plus 1fill}
+（3） 2025 年和 2026 年的 GDP 平减指数各是多少？（2 分）
+\par\vspace{0pt plus 1fill}
+（4） 2026 年的真实 GDP 增长率和通货膨胀率各是多少？（2 分）
+\par\vspace{0pt plus 1fill}
+\null
+\newpage
+\bigq{2.}（本题 12 分）假设某国有成年人口 1000 万人，其中就业者 570 万人，失业者 30 万人，其余为非劳动力。
+
+（1） 该国的劳动力人数和失业率是多少？（2 分）
+\par\vspace{0pt plus 1fill}
+（2） 该国的劳动参与率是多少？（2 分）
+\par\vspace{0pt plus 1fill}
+（3） 如果有 10 万名失业者放弃寻找工作，失业率会变为多少？这是否说明就业状况改善了？（2 分）
+\par\vspace{0pt plus 1fill}
+（4） 如果该国货币供给每年增长 7\%，真实 GDP 每年增长 3\%，货币流通速度不变，那么通货膨胀率约为多少？（2 分）
+\par\vspace{0pt plus 1fill}
+（5） 在问题（4）的情况下，如果真实利率为 2\%，那么根据费雪效应，长期名义利率约为多少？（2 分）
+\par\vspace{0pt plus 1fill}
+（6） 如果该国的边际消费倾向为 0.8，政府购买增加 100 亿元，且没有挤出效应，那么总需求会增加多少？（2 分）
+\par\vspace{0pt plus 1fill}
+\null
+\newpage
+\sufesect{四、作图分析题（共 30 分）}
+\bigq{1.}（本题 8 分）假设一个封闭经济的可贷资金市场处于均衡。请分别考虑以下互相独立的情况。
+
+（1） 政府增加购买支出，出现了预算赤字。可贷资金的供给或需求会怎样移动？利率和投资会发生怎样的变动？请作图说明。（4 分）
+\par\vspace{0pt plus 1fill}
+（2） 政府减少对储蓄利息的征税，鼓励人们储蓄。利率和投资会发生怎样的变动？（2 分）
+\par\vspace{0pt plus 1fill}
+（3） 政府实行投资税收减免，鼓励企业投资。利率和投资会发生怎样的变动？（2 分）
+\par\vspace{0pt plus 1fill}
+\null
+\newpage
+\bigq{2.}（本题 10 分）假设经济处于长期均衡。
+
+（1） 用图形说明经济的状态。务必标出总需求、短期总供给和长期总供给。（2 分）
+\par\vspace{0pt plus 1fill}
+（2） 现在假设进口石油价格暂时上升。用图形说明短期中产量和物价水平会发生怎样的变动。失业率会发生怎样的变动？（4 分）
+\par\vspace{0pt plus 1fill}
+（3） 如果决策者用扩大总需求的政策使产量回到自然水平，物价水平会怎样变动？如果决策者不采取行动，石油价格恢复正常后经济会怎样变动？请在图中说明。（4 分）
+\par\vspace{0pt plus 1fill}
+\null
+\newpage
+\bigq{3.}（本题 12 分）假设经济处于长期均衡状态。
+
+（1） 画出该经济的短期菲利普斯曲线和长期菲利普斯曲线。（2 分）
+\par\vspace{0pt plus 1fill}
+（2） 假设出口大量增加使总需求增加。说明这种冲击对你在问题（1）中所画图形的影响。如果中央银行采取紧缩性货币政策，它可以使经济回到原来的通货膨胀率和失业率水平吗？（4 分）
+\par\vspace{0pt plus 1fill}
+（3） 现在假设经济回到了长期均衡，然后人们的预期通货膨胀率上升了。用新图形说明短期菲利普斯曲线会怎样移动，长期菲利普斯曲线是否移动。如果中央银行仍使实际通货膨胀率保持在原来的水平，短期失业率会怎样变动？解释为什么这种情况不同于问题（2）中的情况。（6 分）
+\par\vspace{0pt plus 1fill}
+\null
+\end{document}

@@ -1,0 +1,275 @@
+% !TEX program = xelatex
+\documentclass[10.5pt,a4paper,fontset=none]{ctexart}
+\usepackage[top=20mm,bottom=20mm,left=26mm,right=26mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,array,tabularx,enumitem,needspace}
+
+% 仿官方 Word 试卷字体配置（macOS 系统字库：Times New Roman + 宋体 + 黑体 + 楷体 + 隶书）
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setCJKmainfont{Songti SC}[BoldFont=Songti SC Bold,ItalicFont=Kaiti SC]
+\setCJKsansfont{Heiti SC Medium}[AutoFakeBold=1.4]
+\newCJKfontfamily\kaiti{Kaiti SC}[BoldFont=Kaiti SC Bold]
+\newCJKfontfamily\lishu{Baoli SC}[AutoFakeBold=1.6]
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\linespread{1.22}\selectfont
+\pagestyle{plain} % 仅底部居中阿拉伯数字页码，无页眉
+
+% 页脚页码字号与原卷一致
+\makeatletter
+\renewcommand{\@oddfoot}{\hfil{\fontsize{9.5pt}{11pt}\selectfont\thepage}\hfil}
+\makeatother
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% 标志性「得分 | 空白」+ 黑体大题标题栏
+\newcommand{\sufesect}[1]{%
+  \par\Needspace{7\baselineskip}\vspace{0.85em}%
+  \noindent\begin{tabular}{|>{\centering\arraybackslash}m{1.15cm}|m{1.05cm}|}
+    \hline
+    \rule{0pt}{0.66cm}{\sffamily\bfseries 得分}\rule[-0.22cm]{0pt}{0pt} & \\
+    \hline
+  \end{tabular}%
+  \hspace{0.75em}{\fontsize{11.5pt}{14pt}\selectfont\sffamily\bfseries #1}\par\vspace{0.65em}%
+}
+
+% 判断题右对齐括号（紧跟题干末尾或换行右对齐，仿原卷样式）
+\newcommand{\tfbox}{\nobreak\hfill\mbox{（\hspace{1.8em}）}}
+
+% 选择题排版宏：长选项四行缩进，短选项单行均布或两行两列
+\newcommand{\vchoices}[4]{%
+  \par\nopagebreak\vspace{0.08em}%
+  {\leftskip=1.35em\setlength{\parskip}{0.04em}%
+    A．#1\par
+    B．#2\par
+    C．#3\par
+    D．#4\par}%
+}
+\newcommand{\hchoices}[4]{%
+  \par\nopagebreak\vspace{0.12em}%
+  \hspace*{1.35em}A．#1\hfill B．#2\hfill C．#3\hfill D．#4\hspace*{0.8em}\par
+}
+\newcommand{\tchoices}[4]{%
+  \par\nopagebreak\vspace{0.12em}%
+  \hspace*{1.35em}\begin{tabularx}{\dimexpr\linewidth-1.35em\relax}{@{}XX@{}}
+    A．#1 & B．#2 \\
+    C．#3 & D．#4
+  \end{tabularx}\par
+}
+
+% 大题小题加粗黑体编号
+\newcommand{\bigq}[1]{\par\Needspace{5\baselineskip}\vspace{0.25em}{\sffamily\bfseries #1}\enspace}
+
+
+\usepackage{tikz}
+\begin{document}
+\newcommand{\titleline}[1]{\begin{center}\large\bfseries 宏观经济学期末试卷（整理版）\quad #1\end{center}}
+\newcommand{\ans}[1]{\item \textbf{#1}\quad}
+\titleline{一、判断题（20 分）}
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|*{10}{Y|}}\hline
+题号&1&2&3&4&5&6&7&8&9&10\\\hline
+判断&错&对&对&错&错&对&对&对&错&对\\\hline
+题号&11&12&13&14&15&16&17&18&19&20\\\hline
+判断&错&对&对&错&对&错&错&对&对&对\\\hline
+\end{tabularx}
+\end{center}
+\begin{enumerate}[leftmargin=2em,itemsep=.18em]
+\ans{错}汽车在 2022 年生产，当年计入存货投资。2023 年出售时，最终购买增加与存货减少相抵，车身价值不会重复计入 GDP。
+\ans{对}GDP 平减指数覆盖国内当期生产的最终物品与服务，权重随产量变化。CPI 使用相对固定的消费篮子，其中可含进口品。
+\ans{对}其他条件相同时，初始人均资本少，资本边际产量高，同样的投资率可带来更快增长，这就是追赶效应。
+\ans{错}提高利息和红利税会降低储蓄的税后回报。按教材的储蓄激励机制，可贷资金供给趋向左移。
+\ans{错}效率工资增加了离职后失去高薪的代价，工人主动离职的概率下降。
+\ans{对}令通货为 $C$、存款为 $D$、准备金为 $R$。若 $R=D$，则货币供给 $C+D=C+R$，基础货币给定时，存取款只改变构成。
+\ans{对}由 $i\simeq r+\pi^e$，长期真实利率不变时，预期通胀率每提高一个百分点，名义利率也约提高一个百分点。
+\ans{对}按题意，政府用发行货币弥补融资缺口。若货币持续增长快于实际产出且流通速度稳定，物价将持续上涨。
+\ans{错}短期物价给定时，货币供给增加使利率下降、投资增加，总需求右移。
+\ans{对}长期产量取决于要素投入和技术。物价水平变化不改变自然产量，故长期总供给曲线垂直。
+\ans{错}需求不足引起衰退时，应扩大总需求，使产量回升。
+\ans{对}货币需求给定时，增加货币供给可降低均衡利率。央行降低利率目标时，也需相应增加货币供给。
+\ans{对}政府购买增加带动收入和货币需求上升。在货币供给固定时，利率上升挤出一部分私人投资。
+\ans{错}减支增税会加深需求不足。稳定政策可增加政府购买、减税或放松货币政策。
+\ans{对}税收和失业救济随收入与就业自动变化，省去了临时立法和决策的时间。
+\ans{错}货币供给右移后，均衡利率下降，投资增加，总需求右移。
+\ans{错}意外紧缩压低总需求，通胀下降、失业上升，经济沿短期菲利普斯曲线向右下方移动。
+\ans{对}油价上涨推高生产成本，在相同失业率下通胀更高，短期菲利普斯曲线上移。
+\ans{对}若政策可信且工资和价格能及时调整，预期通胀可迅速下降，短期曲线下移，降低反通胀的就业代价。
+\ans{对}劳动力市场紧张时，企业为招聘和留人提高工资，成本上升形成涨价压力。
+\end{enumerate}
+\newpage
+\titleline{二、单选题（30 分）}
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|*{8}{Y|}}\hline
+题号&1&2&3&4&5&6&7&8\\\hline
+答案&D&A&D&B&A&B&D&D\\\hline
+题号&9&10&11&12&13&14&15&\\\hline
+答案&A&D&A&D&A&A&D&\\\hline
+\end{tabularx}
+\end{center}
+\begin{enumerate}[leftmargin=2em,itemsep=.48em]
+\ans{D}社会保障支票属于转移支付，政府没有因此购买当期产品或服务。前三项分别对应出口、投资和政府购买。
+\ans{A}固定篮子没有及时反映消费者转向相对便宜商品的行为，因而高估维持原有生活水平所需的支出增幅。
+\ans{D}投资税收减免使可贷资金需求右移，推高真实利率。储蓄减税使供给右移，压低真实利率。均衡数量增加，利率方向取决于两者的相对幅度。
+\ans{B}高替代率可能使一些没有实际求职的人为领取补助而报告正在求职，导致统计值偏高。若劳动者确实仍在求职，只是搜索时间变长，则属于真实失业增加。
+\ans{A}降低法定准备金率释放可贷资金。出售债券回笼货币，提高贴现率增加借款成本，提高准备金利率鼓励银行多持有准备金。
+\ans{B}按数量论假设，货币流通速度 $V$ 不变。由 $MV=PY$ 得物价涨幅为 $1.05/1.02-1\approx2.94\%$，低于 $5\%$。若不约束 $V$ 的变化，严格说应选 D。
+\ans{D}按题意取最合理项。低而稳定的正通胀可在名义工资难以下调时帮助调整实际工资。其净收益取决于经济环境。意外通胀通常有利于固定名义债务的债务人，工资与税收的调整方式也会影响分配结果。
+\ans{D}把旱灾视为暂时冲击。短期总供给左移，物价上涨、产量下降。灾情消退且总需求与长期生产能力不变时，两者均回到原值。
+\ans{A}这里的“抵消”指抵消产量损失。总需求右移可让产量恢复到自然水平，同时使物价进一步上升。
+\ans{D}在初始物价和收入下，公众持有的货币超过意愿持有量。公众购买债券使债券价格上升、利率下降。
+\ans{A}政府购买形成第一轮收入，新增收入带来新的消费和下一轮收入，这就是乘数效应。
+\ans{D}利率不变，投资固定，没有利率挤出。支出乘数为 $1/(1-2/3)=3$，故总需求增加 $1200\times3=3600$ 元。
+\ans{A}经济衰退时，符合既有救济条件的人数自动增加，转移支付增加，缓冲可支配收入的下降。
+\ans{A}给定失业率，预期通胀上升使实际通胀更高。短期菲利普斯曲线上移，政策权衡恶化。
+\ans{D}原稿方括号补文为“曲线向右移动？”。长期菲利普斯曲线位于自然失业率处。若提高有约束力的最低工资使结构性失业增加，自然失业率上升，长期曲线右移。
+\end{enumerate}
+\newpage
+\titleline{三、计算题（20 分）}
+\bigq{1. 封闭经济的储蓄与投资（8 分）}以下金额以 10 万元为单位。
+\medskip
+
+（1）封闭经济没有净出口，由 $Y=C+I+G$ 得
+$$
+S=Y-C-G=20000-15000-4000=1000,\qquad I=S=1000.
+$$
+（2）私人储蓄为家庭可支配收入扣除消费后的余额。
+$$
+S_{\mathrm{private}}=Y-T-C=20000-3000-15000=2000.
+$$
+（3）公共储蓄为税收减去政府购买。
+$$
+S_{\mathrm{public}}=T-G=3000-4000=-1000.
+$$
+政府存在赤字。两部分相加得 $2000-1000=1000$，与第（1）问一致。
+
+（4）令投资需求等于国民储蓄，按小数代入利率。
+$$
+1020-400r=1000\quad\Longrightarrow\quad r=\frac{20}{400}=0.05=5\%.
+$$
+\bigq{2. 银行体系与货币创造（12 分）}以下金额以万元为单位。
+
+设公众持有的通货为 $C$，活期存款为 $D$，银行准备金为 $R$。货币供给 $M=C+D$，基础货币 $C+R=1000$。第（3）至（7）问假定贷款全部重新存回银行，银行贷出所有超出意愿准备金的资金。除第（7）问外，不留超额准备金。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{.95\linewidth}{lYYYYY}
+\hline
+情形 & $C$ & $R$ & $D$ & $M$ & 新增货币\\\hline
+（1）全持通货 &1000&0&0&1000&0\\
+（2）全额准备 &0&1000&1000&1000&0\\
+（3）准备金率 $20\%$ &0&1000&5000&5000&4000\\
+（5）准备金率 $10\%$ &0&1000&10000&10000&9000\\
+（7）另留 $10\%$ &0&1000&5000&5000&4000\\\hline
+\end{tabularx}
+\end{center}
+（1）全部以通货持有，存款为零，故 $M=1000+0=1000$。
+
+（2）存款替代了公众手中的钞票，银行没有放贷，故 $M=0+1000=1000$。银行金库中的钞票属于准备金，不能再计入公众持有的通货。
+
+（3）第一轮存款 1000，贷出 800，第二轮贷出 640。存款逐轮累积，得到
+$$
+M=D=1000+800+640+\cdots=\frac{1000}{1-0.8}=5000.
+$$
+（4）扣除原有钞票，新增货币为 $5000-1000=4000$，占最终货币供给的 $4000/5000=80\%$。
+
+（5）$M=1000/0.1=10000$，比第（3）问增加 5000，即翻一倍。
+
+（6）实际准备金率由 $20\%$ 降至 $10\%$，每轮可贷比例从 $80\%$ 提高至 $90\%$，货币乘数从 5 升至 10，同样的准备金可以支持两倍的存款。
+
+（7）两种准备金率均以存款为基数，实际准备金率为 $10\%+10\%=20\%$。故 $M=1000/0.2=5000$，与第（3）问相同。
+\newpage
+\titleline{四、作图分析题（30 分）}
+\newcommand{\axes}[2]{\draw[->](0,0)--(6,0) node[right]{$#1$};\draw[->](0,0)--(0,4.6) node[above]{$#2$};}
+\newcommand{\pt}[4]{\fill (#1,#2) circle(1.6pt) node[#3]{$#4$};}
+\newcommand{\demand}{\draw(.7,3.55)--(5.2,1.3) node[right]{$AD_0$};
+\draw(.7,2.55)--(4.5,.65) node[right]{$AD_1$};
+\draw[->,thick](1.3,3.15)--(1.3,2.35);}
+\bigq{1. 自动提款机瘫痪（8 分）}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,thick,font=\small]
+\axes{M}{r}
+\draw(2.4,0)node[below]{$M_0$}--(2.4,4.2)node[above]{$MS_0$};
+\draw[dashed](4.4,0)node[below]{$M_1$}--(4.4,4.2)node[above]{$MS_1$};
+\draw(.6,2.6)--(5.1,.35)node[right]{$MD_0$};
+\draw(.6,3.6)--(5.1,1.35)node[right]{$MD_1$};
+\draw[dotted](0,1.7)node[left]{$r_0$}--(4.4,1.7) (0,2.7)node[left]{$r_1$}--(2.4,2.7);
+\pt{2.4}{1.7}{below left}{A}\pt{2.4}{2.7}{above right}{B}\pt{4.4}{1.7}{above right}{C}
+\draw[->](3,3.9)--(4,3.9);
+\begin{scope}[xshift=7.6cm]
+\axes{Y}{P}\demand
+\draw[dotted](0,1.9)node[left]{$P_0$}--(4,1.9)--(4,0)node[below]{$Y_0$} (2,1.9)--(2,0)node[below]{$Y_1$};
+\pt{4}{1.9}{above right}{A}\pt{2}{1.9}{below left}{B}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+（1）给定初始收入和物价，提款不便使公众在每一利率下都想多持有货币。左图货币需求从 $MD_0$ 右移至 $MD_1$。若供给保持在 $M_0$，公众出售债券换取货币，债券价格下降，均衡利率由 $r_0$ 升至 $r_1$。投资减少，右图在同一物价 $P_0$ 下需求量由 $Y_0$ 降至 $Y_1$，总需求曲线左移。
+
+（2）美联储应增加货币供给，在原利率下满足新增的货币需求。左图均衡由 $B$ 到 $C$，利率恢复到 $r_0$，右图总需求恢复到 $AD_0$。
+
+（3）美联储在公开市场买入政府债券，向银行体系注入准备金，扩大货币供给。
+\medskip
+
+\bigq{2. 股市崩盘与黏性工资（10 分）}
+\begin{center}
+\begin{tikzpicture}[>=stealth,thick,font=\small,x=1.65cm,y=1.12cm]
+\axes{Y}{P}\demand
+\draw(3,0)node[below]{$Y_n$}--(3,4.2)node[above]{$LRAS$};
+\draw(.6,1.2)--(5,3.4)node[right]{$SRAS_0$};
+\draw(1,.4)--(5,2.4)node[right]{$SRAS_1$};
+\draw[->](4.4,3)--(4.4,2.2);
+\draw[dotted](0,2.4)node[left]{$P_0$}--(3,2.4) (0,1.9)node[left]{$P_1$}--(2,1.9)--(2,0)node[below]{$Y_1$} (0,1.4)node[left]{$P_2$}--(3,1.4);
+\pt{3}{2.4}{above right}{A}\pt{2}{1.9}{above}{B}\pt{3}{1.4}{below right}{C}
+\end{tikzpicture}
+\end{center}
+（1）初始点 $A$ 是 $AD_0$、$SRAS_0$ 与 $LRAS$ 的交点，产量为 $Y_n$，实际与预期物价都为 $P_0$，失业率为自然失业率。
+
+（2）股价下跌使家庭财富缩水，消费减少，$AD_0$ 左移到 $AD_1$。短期均衡为 $B$，$P_1<P_0$，$Y_1<Y_n$，企业减少用工，失业率高于自然失业率。
+
+（3）名义工资按原预期物价签订，短期难以下调。实际物价低于预期，实际工资偏高，企业缩减生产。随着预期物价下调，续约时名义工资降低，生产成本下降，短期总供给右移至 $SRAS_1$。经济沿 $AD_1$ 从 $B$ 到 $C$，产量恢复到 $Y_n$，物价进一步降至 $P_2$，预期物价最终也等于 $P_2$。
+\newpage
+\titleline{四、作图分析题（续）}
+\bigq{3. 需求冲击与供给冲击下的菲利普斯曲线（12 分）}
+
+（1）横轴表示失业率 $u$，纵轴表示通货膨胀率 $\pi$。长期菲利普斯曲线 $LRPC$ 垂直于自然失业率 $u_n$ 处，短期菲利普斯曲线 $SRPC_0$ 向右下倾斜。两线相交于初始长期均衡点 $A$，此时 $\pi=\pi^e=\pi_0$。
+\newcommand{\pcbase}{
+\axes{u}{\pi}
+\draw(2.5,0)node[below]{$u_n$}--(2.5,4.25)node[above]{$LRPC$};
+\draw(.5,3)--(5,.75)node[right]{$SRPC_0$};
+\draw[dotted](0,2)node[left]{$\pi_0$}--(2.5,2);
+\pt{2.5}{2}{below left}{A}}
+\begin{center}
+\begin{tikzpicture}[>=stealth,thick,x=1.65cm,y=1.25cm]
+\pcbase
+\draw[dotted](0,1.25)node[left]{$\pi_1$}--(4,1.25)--(4,0)node[below]{$u_1$};
+\pt{4}{1.25}{above right}{B}
+\draw[->](2.7,2.15)--(3.9,1.55)node[midway,above right]{需求减少};
+\draw[->](3.9,1.05)--(2.7,1.65)node[midway,below left]{货币扩张};
+\end{tikzpicture}
+
+{\kaiti 图 1\quad 企业悲观使经济沿原曲线从 $A$ 移到 $B$。}
+\end{center}
+（2）企业下调投资计划，总需求下降，产量和就业减少。预期通胀不变时，失业率升至 $u_1$，通胀率降至 $\pi_1$。美联储可以通过扩张性货币政策降低利率、刺激支出。只要及时且恰好抵消需求降幅，经济就能沿原曲线从 $B$ 返回 $A$，同时恢复原来的通胀率和失业率。
+\begin{center}
+\begin{tikzpicture}[>=stealth,thick,x=1.65cm,y=1.25cm]
+\pcbase
+\draw(.5,4)--(5,1.75)node[right]{$SRPC_1$};
+\draw[->](1.2,2.75)--(1.2,3.55);
+\draw[dotted](0,3)node[left]{$\pi_E$}--(2.5,3) (2.5,2)--(4.5,2)--(4.5,0)node[below]{$u_T$} (3.5,2.5)--(3.5,0)node[below]{$u_B$};
+\pt{2.5}{3}{above right}{E}\pt{3.5}{2.5}{above right}{B}\pt{4.5}{2}{above right}{T}
+\draw[->](3.35,2.85)--(2.75,3.15)node[midway,above]{扩张};
+\draw[->](3.7,2.7)--(4.35,2.375)node[midway,above]{紧缩};
+\end{tikzpicture}
+
+{\kaiti 图 2\quad 油价冲击使短期曲线上移，原均衡点 $A$ 落在新曲线下方。}
+\end{center}
+（3）进口油价上涨提高生产成本，短期总供给左移。通胀和失业同时上升，经济从 $A$ 移至新曲线 $SRPC_1$ 上的 $B$。
+
+\textbf{扩张性货币政策}可以把失业率降回 $u_n$，但在 $E$ 点通胀率为 $\pi_E>\pi_0$，比冲击后还高。
+
+\textbf{紧缩性货币政策}可以把通胀率压回 $\pi_0$，但在 $T$ 点失业率为 $u_T>u_B>u_n$，就业损失进一步扩大。
+
+只要供给冲击仍在、预期通胀未调整，单靠改变总需求只能沿新曲线移动。第（2）问中原均衡点 $A$ 仍在可达到的曲线上，本问中 $A$ 已不在新曲线上，因而两种政策都无法同时恢复两个原值。
+\end{document}

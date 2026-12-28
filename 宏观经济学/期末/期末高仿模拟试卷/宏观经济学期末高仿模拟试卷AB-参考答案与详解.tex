@@ -1,0 +1,687 @@
+% !TEX program = xelatex
+% 宏观经济学期末高仿模拟试卷（A、B卷）—— 完整参考答案、评分细则与矢量图示详解
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[top=18mm,bottom=18mm,left=19mm,right=19mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,array,tabularx,booktabs,enumitem,fancyhdr,needspace,tikz}
+\usepackage[hidelinks,bookmarksnumbered,pdftitle={宏观经济学期末高仿模拟试卷AB参考答案与详解}]{hyperref}
+\usetikzlibrary{arrows.meta}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.26em}
+\linespread{1.12}\selectfont
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 《宏观经济学》期末高仿模拟试卷 · 参考答案与详解}
+\fancyhead[R]{\small A 卷 \& B 卷（满分各 100 分）}
+\fancyfoot[C]{\small 第 \thepage\ 页}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\parttitle}[2]{%
+  \clearpage\phantomsection\pdfbookmark[0]{#1}{#2}%
+  \begin{center}{\LARGE\bfseries #1}\\[0.35em]{\small 满分 100 分\quad 完整题干、详细解析、评分细则与规范矢量图示}\end{center}\smallskip}
+\newcommand{\sect}[1]{\par\Needspace{5\baselineskip}\vspace{0.68em}{\large\bfseries #1}\par\vspace{0.38em}}
+\newcommand{\choices}[4]{\par\nopagebreak\begin{tabularx}{\linewidth}{@{}XX@{}}A．#1 & B．#2 \\ C．#3 & D．#4\end{tabularx}\par}
+\newcommand{\verticalchoices}[4]{\par\nopagebreak{\leftskip=1.2em A．#1\par B．#2\par C．#3\par D．#4\par}}
+\newcommand{\ans}[1]{\par\nopagebreak\textbf{【答案与解析】}#1\par}
+\newcommand{\rubric}[1]{\par\nopagebreak{\small\textbf{【评分细则】}#1}\par}
+
+\definecolor{cBase}{HTML}{1F2937}
+\definecolor{cBlue}{HTML}{1D4ED8}
+\definecolor{cRed}{HTML}{B91C1C}
+\definecolor{cGreen}{HTML}{047857}
+\definecolor{cPurple}{HTML}{6D28D9}
+
+\begin{document}
+
+% ============================================================================
+% 高仿模拟试卷 A 卷参考答案
+% ============================================================================
+\parttitle{宏观经济学期末高仿模拟试卷（A 卷）参考答案与详解}{setA}
+
+\sect{答案速查表}
+\textbf{一、判断题（每题 1 分，共 20 分）：}
+\par\smallskip
+\begin{tabularx}{\linewidth}{|*{10}{Y|}}\hline
+  1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\\hline
+  $\times$ & $\surd$ & $\surd$ & $\times$ & $\surd$ & $\times$ & $\surd$ & $\surd$ & $\times$ & $\times$ \\\hline
+\end{tabularx}
+\par\vspace{0.2em}
+\begin{tabularx}{\linewidth}{|*{10}{Y|}}\hline
+  11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\\hline
+  $\times$ & $\times$ & $\surd$ & $\surd$ & $\times$ & $\surd$ & $\surd$ & $\times$ & $\surd$ & $\times$ \\\hline
+\end{tabularx}
+\par\medskip
+\textbf{二、单选题（每题 2 分，共 30 分）：}
+\par\smallskip
+\begin{tabularx}{\linewidth}{|*{8}{Y|}}\hline
+  1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\\hline
+  C & A & B & C & D & D & B & A \\\hline
+\end{tabularx}
+\par\vspace{0.2em}
+\begin{tabularx}{\linewidth}{|*{8}{Y|}}\hline
+  9 & 10 & 11 & 12 & 13 & 14 & 15 & 合计 \\\hline
+  C & D & B & A & B & A & C & 30 分 \\\hline
+\end{tabularx}
+
+\sect{一、判断题详解（每题 1 分，共 20 分）}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=0.42em]
+  \item 某市民今年在二手车市场以 12 万元购买了一辆 2020 年出厂的轿车，并另向中介平台支付 2000 元居间服务费，则这两笔交易合计使今年 GDP 增加 12.2 万元。
+  \ans{\textbf{错误（$\times$）。}二手车本体为过去年份产出，不重复计入今年 GDP；只有中介平台今年新提供的 2000 元居间服务计入今年消费 $C$ 与 GDP。}
+
+  \item 核心消费物价指数（Core CPI）是剔除了价格短期波动剧烈的食品和能源之后的消费物价指数，能够更稳健地反映长期潜在的通货膨胀趋势。
+  \ans{\textbf{正确（$\surd$）。}符合第 24 章核心 CPI 的定义与政策用途。}
+
+  \item 总生产函数具有规模报酬不变的特征，与单一要素（如物质资本）服从边际收益递减规律可以同时成立。
+  \ans{\textbf{正确（$\surd$）。}如柯布--道格拉斯生产函数 $Y = AK^\alpha L^{1-\alpha}$（$0<\alpha<1$）：全部要素同乘 $\lambda$ 使产出同乘 $\lambda$（规模报酬不变），固定 $L, A$ 仅增 $K$ 时 $MP_K$ 严格递减。}
+
+  \item 在封闭经济的可贷资金市场中，政府出现持续预算赤字会使可贷资金\textbf{需求曲线}向右移动，从而推高均衡真实利率。
+  \ans{\textbf{错误（$\times$）。}政府预算赤字意味着公共储蓄 $T-G$ 减少，导致国民储蓄即\textbf{可贷资金供给曲线 $S(r)$ 向左移动}（而非投资需求曲线右移），从而推高利率、挤出投资。}
+
+  \item 当工会通过集体谈判将某行业工资抬高到市场均衡水平之上时，该行业就业人数往往减少，未获岗位的工人转向非工会部门可能压低非工会部门的工资。
+  \ans{\textbf{正确（$\surd$）。}工会部门工资高于均衡减少该部门劳动需求，“局外人”流向非工会部门增加其劳动供给，压低非工会部门工资。}
+
+  \item 当部分准备金商业银行通过放贷多倍创造存款货币时，银行体系在增加经济流动性的同时，也为全社会凭空创造了等额的净财富。
+  \ans{\textbf{错误（$\times$）。}商业银行创造了货币（流动性），但借款人在获得货币的同时背负了等额债务，全社会净财富并未凭空增加。}
+
+  \item 货币流通速度 $V$ 定义为名义 GDP 与货币供给量 $M$ 之比，即 $V = (P \times Y)/M$。
+  \ans{\textbf{正确（$\surd$）。}由货币数量方程式 $MV = PY$ 直接定义。}
+
+  \item 根据古典二分法，商品之间的相对价格（如 1 公斤牛肉可换取的大米数量）以及真实工资 $W/P$ 属于真实变量，长期中不受货币供给变动的影响。
+  \ans{\textbf{正确（$\surd$）。}相对价格和真实工资均以实物单位衡量，属于真实变量，在长期货币中性下不受名义货币量影响。}
+
+  \item 在 AD--AS 模型中，当总体物价水平 $P$ 下降时，总需求曲线整体向右移动，从而使物品与服务的总需求量增加。
+  \ans{\textbf{错误（$\times$）。}纵轴变量 $P$ 自身变化引起的是\textbf{沿着既定 AD 曲线向右下方滑动}，而非 AD 曲线整体移动。}
+
+  \item 长期总供给曲线的位置完全由总体物价水平决定，技术进步与资本存量积累不会改变长期总供给曲线的位置。
+  \ans{\textbf{错误（$\times$）。}LRAS 垂直且与物价水平无关，其位置恰恰取决于劳动、资本、自然资源和技术水平，技术进步与资本积累使 LRAS 右移。}
+
+  \item 当宏观经济处于高于自然产出水平的严重过热状态时，决策者若希望抑制通货膨胀，应当采用扩张总需求的政策工具。
+  \ans{\textbf{错误（$\times$）。}经济过热时应采取\textbf{紧缩总需求}的政策（减少政府购买、增税或收缩货币供给）为经济降温。}
+
+  \item 短期中，当经济的名义利率触及零利率下限（流动性陷阱）时，央行通过传统公开市场买债仍可轻易将短期名义利率压低至深度负值以刺激投资。
+  \ans{\textbf{错误（$\times$）。}由于公众随时可以持有收益率为 0 的现金，名义利率难以大幅低于零；陷入流动性陷阱时传统公开市场降息失效，需借助 QE 与前瞻指引。}
+
+  \item 若中央银行承诺配合扩张性财政政策、通过同步增加货币供给以保持市场利率不变，则政府购买增加对总需求的拉动幅度将大于货币供给不变时的情形。
+  \ans{\textbf{正确（$\surd$）。}央行稳住利率消除了财政扩张引发的利率上升与投资挤出效应，使纯财政乘数效应充分释放。}
+
+  \item 反对积极稳定政策的经济学家指出，由于货币政策与财政政策存在漫长且不稳定的时滞，等到政策生效时经济可能已经自行复苏，反而加剧经济波动。
+  \ans{\textbf{正确（$\surd$）。}政策时滞是新古典经济学家反对频繁“微调”经济的核心依据。}
+
+  \item 如果法律强制要求政府每年都必须严格实现财政预算平衡，这种规则能够显著增强现有税制与社会保障中的自动稳定器作用。
+  \ans{\textbf{错误（$\times$）。}衰退时税收自动减少、失业补助自动增加，自然产生赤字；若强制每年预算平衡，政府将被迫在衰退中加税或削减支出，反而\textbf{破坏}自动稳定器。}
+
+  \item 在流动性偏好短期货币市场模型中，当总体物价水平 $P$ 上升时，货币需求曲线向右移动，在货币供给不变的情况下推动均衡利率上升并抑制投资。
+  \ans{\textbf{正确（$\surd$）。}这正是塑造 AD 曲线向右下方倾斜的利率效应传导链条。}
+
+  \item 突然的扩张性货币政策会使经济在短期内沿着既定的短期菲利普斯曲线向左上方移动，表现为失业率下降且通货膨胀率上升。
+  \ans{\textbf{正确（$\surd$）。}短期内 $E\pi$ 未变，扩货币推高 AD 使产出增加、失业下降、通胀上升，沿原 SRPC 向左上滑动。}
+
+  \item 有利的总供给冲击（如国际石油价格大幅下跌）会使短期菲利普斯曲线向右上方移动，导致通货膨胀与失业率同时恶化。
+  \ans{\textbf{错误（$\times$）。}有利总供给冲击降低生产成本，使 SRAS 右移、\textbf{短期菲利普斯曲线向左下方移动}，通胀与失业权衡得到改善。}
+
+  \item 在适应性预期下，公众主要依据过去观察到的通货膨胀率来预测未来，因此若央行仅口头宣布紧缩而尚未实际压低通胀，预期通胀通常难以迅速下降。
+  \ans{\textbf{正确（$\surd$）。}适应性预期是“向后看”的，必须先经历实际通胀下降才会缓慢修正预期。}
+
+  \item 长期菲利普斯曲线向右下方倾斜，表明决策者只要愿意容忍永久的高通货膨胀，就可以把失业率永久压低在自然失业率之下。
+  \ans{\textbf{错误（$\times$）。}长期菲利普斯曲线在自然失业率 $u_n$ 处\textbf{垂直}，长期不存在通胀与失业的替代权衡。}
+\end{enumerate}
+
+\sect{二、单选题详解（每小题 2 分，共 30 分）}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=0.48em]
+  \item 以下哪一项交易\textbf{应当计入}我国当年的国内生产总值（GDP）？
+  \verticalchoices{某家庭成员自己在厨房制作的一顿家庭晚餐}{某投资者在证券交易所二级市场买入 10 万元上市公司股票}{某家庭花费 300 万元购买当年新建成的一套商品住宅}{某市民将一套十年前建成的旧房以 200 万元私下直接卖给亲戚}
+  \ans{\textbf{C。}购买当年新建商品住宅属于宏观经济学的住宅投资 $I$，计入当年 GDP。A 为非市场家务劳动，B 为金融资产转让，D 为二手房交易，均不计入。}
+
+  \item 随着智能手机、人工智能软件等新产品不断涌现，消费者每一元货币的消费选择与福利得以提高，但固定消费篮子难以及时纳入这些新产品，这会导致：
+  \verticalchoices{CPI 高估真实生活费用的上升}{CPI 低估真实生活费用的上升}{GDP 平减指数高估通货膨胀}{GDP 平减指数低估通货膨胀}
+  \ans{\textbf{A。}新物品引入是 CPI 系统性高估真实生活成本上升的三大偏差之一。}
+
+  \item 在封闭经济的可贷资金市场中，如果政府一方面扩大财政赤字（减少公共储蓄），另一方面取消原有的企业投资税收减免（抑制企业投资意愿），那么均衡真实利率与均衡投资量的变化分别为：
+  \verticalchoices{真实利率确定上升，均衡投资量确定下降}{真实利率变化不确定，均衡投资量确定下降}{真实利率确定下降，均衡投资量变化不确定}{真实利率与均衡投资量均确定上升}
+  \ans{\textbf{B。}赤字扩大使供给曲线 $S$ 左移（$r\uparrow,\; Q\downarrow$）；取消投资抵免使需求曲线 $I$ 左移（$r\downarrow,\; Q\downarrow$）。两者叠加，均衡投资量确定下降，均衡真实利率变化不确定。}
+
+  \item 以下哪种情形最准确地体现了\textbf{结构性失业}？
+  \verticalchoices{高校应届毕业生离校后花两个月时间参加面试，以寻找最匹配自身技能的岗位}{宏观经济突然衰退导致出口订单骤减，企业被迫临时裁员}{政府将法定最低工资大幅提高至市场均衡工资之上，导致低技能劳动力供过于求}{建筑工人因冬季严寒工地停工而短暂休整，待春季复工}
+  \ans{\textbf{C。}约束性最低工资导致工资高于市场均衡水平、岗位不足，属于典型结构性失业。A 为摩擦性失业，B 为周期性失业，D 为季节性失业。}
+
+  \item 中央银行实施以下哪一项政策行动会\textbf{减少}经济中的货币供给？
+  \choices{在公开市场上买进政府债券}{降低法定存款准备金率}{降低贴现率以鼓励银行借款}{提高商业银行准备金利率（IOER）}
+  \ans{\textbf{D。}提高 IOER 激励银行增加超额准备金、减少放贷，$rr\uparrow \Rightarrow m\downarrow \Rightarrow M\downarrow$。A、B、C 均增加货币供给。}
+
+  \item 根据古典货币数量论，假设货币流通速度 $V$ 恒定不变，长期真实 GDP 年增长率为 $3\%$。若中央银行希望将长期通货膨胀率控制在 $2\%$，那么货币供给年增长率应设定为约：
+  \choices{$1\%$}{$2\%$}{$6\%$}{$5\%$}
+  \ans{\textbf{D。}由 $g_M + g_V \approx \pi + g_Y$ 及 $g_V = 0$，得 $g_M \approx \pi + g_Y = 2\% + 3\% = 5\%$。}
+
+  \item 高通货膨胀迫使餐馆频繁重新印制菜谱、企业不断调整商品价目表并通知客户，这种消耗真实经济资源的通货膨胀成本称为：
+  \choices{皮鞋成本}{菜单成本}{税收扭曲成本}{相对价格扭曲成本}
+  \ans{\textbf{B。}企业改变价格所耗费的真实资源成本称为菜单成本。}
+
+  \item 假设经济初始处于长期均衡，随后海外经济强劲复苏促使本国出口大增（总需求右移）。若决策者不采取任何干预，任由经济自行调整至新的长期均衡，根据 AD--AS 模型，长期中物价水平和总产量相较初始状态将：
+  \verticalchoices{物价水平上升，产量恢复至初始自然产出水平}{物价水平下降，产量恢复至初始自然产出水平}{产量永久增加，物价水平保持初始值不变}{产量和物价水平都回到初始值不变}
+  \ans{\textbf{A。}出口大增使 AD 右移，短期产出与物价双升；长期中预期物价上升推动 SRAS 左移，产出回到自然产出 $Y_n$，物价水平永久停留在更高位置。}
+
+  \item 根据短期总供给曲线的\textbf{错觉理论}，当经济中的实际总体物价水平意外低于预期（$P < EP$）时，企业减少产量的直接原因是：
+  \verticalchoices{长期合同锁定了名义工资，使企业支付的真实工资上升}{菜单成本使未及时降价的企业售价高于竞争对手，导致滞销}{单个企业看到自身产品售价下跌，误以为自己产品的相对价格下降了}{企业的物质资本存量与生产技术在短期内永久萎缩}
+  \ans{\textbf{C。}信息不完全使供给者混淆了总物价下跌与自身产品相对价格下跌，从而缩减产出。A 属黏性工资理论，B 属黏性价格理论。}
+
+  \item 根据流动性偏好理论，当中央银行通过公开市场\textbf{卖出}政府债券以收缩货币供给时，最先在短期货币市场上发生的直接效应是：
+  \choices{总体物价水平立即下降}{货币需求曲线向左移动}{均衡利率下降}{均衡利率上升}
+  \ans{\textbf{D。}卖债回笼货币使垂直的 $M^s$ 左移，短期物价黏性下市场最先通过\textbf{均衡利率上升}出清货币市场。}
+
+  \item 当政府购买增加推高居民收入后，公众交易性货币需求随之增加，在货币供给固定时抬高了市场利率并抑制了企业计划投资。这一现象被称为：
+  \choices{乘数效应}{挤出效应}{财富效应}{汇率效应}
+  \ans{\textbf{B。}即财政扩张引致利率上升、抑制私人投资的\textbf{挤出效应}。}
+
+  \item 某封闭经济体因总需求不足陷入衰退，边际消费倾向 $MPC = 0.75$。若政府实行减税 $800$ 亿元，且中央银行配合调整货币供给以维持利率不变（无挤出效应）、短期物价固定，则总需求曲线将向右移动：
+  \choices{$2400$ 亿元}{$800$ 亿元}{$3200$ 亿元}{$600$ 亿元}
+  \ans{\textbf{A。}税收乘数 $k_T = -\dfrac{MPC}{1-MPC} = -\dfrac{0.75}{0.25} = -3$，减税 $\Delta T = -800$ 亿元使总需求右移 $(-3)\times(-800) = 2400$ 亿元。}
+
+  \item 下列哪一项最能体现财政制度中\textbf{自动稳定器}的作用机制？
+  \verticalchoices{立法机构经过多月辩论后批准一项临时性基建投资计划}{经济步入衰退时，因家庭收入与企业利润下滑，累进所得税征收额自动减少}{中央银行货币政策委员会投票决定下调政策利率 25 个基点}{政府在经济繁荣期主动大幅削减国防预算支出}
+  \ans{\textbf{B。}累进税制与失业保险无需临时立法即可自动反周期调节总需求。A、D 属相机抉择财政政策，C 属货币政策。}
+
+  \item 如果公众的\textbf{预期通货膨胀率 $E\pi$ 下降}，那么在菲利普斯曲线图上将表现为：
+  \verticalchoices{短期菲利普斯曲线向下（左下）移动，经济面临更有利的通胀--失业权衡取舍}{短期菲利普斯曲线向上（右上）移动，经济面临更不利的通胀--失业权衡取舍}{长期菲利普斯曲线向左移动，自然失业率永久下降}{经济仅沿着原短期菲利普斯曲线向右下方滑动}
+  \ans{\textbf{A。}由 $u = u_n - \beta(\pi - E\pi)$，$E\pi$ 下降使同一失业率对应的通胀率降低，SRPC 向左下移动，权衡改善。}
+
+  \item 下列哪一项措施最有可能使\textbf{长期菲利普斯曲线 LRPC 向左移动}？
+  \verticalchoices{中央银行永久降低货币供给增长率}{政府扩大公共基础设施采购支出}{政府建设高效就业信息平台并加大职业技能再培训，显著降低了摩擦性与结构性失业}{国际原油市场爆发供应短缺导致油价暴涨}
+  \ans{\textbf{C。}只有降低自然失业率 $u_n$ 的劳动力市场结构性措施才能使 LRPC 左移。A、B 不改变 $u_n$，D 移动 SRPC。}
+\end{enumerate}
+
+\newpage
+\sect{三、计算题详解（共 20 分）}
+
+\textbf{1.（本题 8 分）}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.35em]
+  \item \textbf{消费、国民储蓄与投资（2 分）：}
+  \[
+  C = 1000 + 0.75\times(12000 - 2000) = 1000 + 7500 = 8500\text{ 亿元}
+  \]
+  封闭经济中 $S = Y - C - G = 12000 - 8500 - 2400 = \mathbf{1100}$ 亿元，且均衡总投资 $I = S = \mathbf{1100}$ 亿元。
+  \item \textbf{私人储蓄、公共储蓄与预算状态（2 分）：}
+  \begin{align*}
+    S_{\text{私人}} &= Y - T - C = 12000 - 2000 - 8500 = \mathbf{1500}\text{ 亿元}, \\
+    S_{\text{公共}} &= T - G = 2000 - 2400 = \mathbf{-400}\text{ 亿元}
+  \end{align*}
+  因 $T - G = -400 < 0$，政府财政处于\textbf{预算赤字}状态（赤字 $400$ 亿元）。
+  \item \textbf{均衡真实利率（2 分）：}
+  由 $I = S$，即 $2500 - 200r = 1100 \Rightarrow 200r = 1400 \Rightarrow \mathbf{r = 7}$（即 $7\%$）。
+  \item \textbf{削减政府购买至 $G' = 2000$ 后的新均衡（2 分）：}
+  $Y$ 与 $T$ 不变，故消费仍为 $C = 8500$ 亿元；新国民储蓄 $S' = 12000 - 8500 - 2000 = \mathbf{1500}$ 亿元。由 $2500 - 200r' = 1500 \Rightarrow 200r' = 1000 \Rightarrow \mathbf{r' = 5}$（即 $5\%$）。新均衡投资 $I' = S' = 1500$ 亿元，私人投资增加 $\Delta I = 1500 - 1100 = \mathbf{+400}$ 亿元。
+\end{enumerate}
+
+\medskip\hrule\medskip
+
+\textbf{2.（本题 12 分）}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.35em]
+  \item \textbf{全以通货持有（1 分）：}货币供给为 $\mathbf{2000}$ \textbf{万元}。因为货币供给 $=$ 流通中通货 $+$ 活期存款 $= 2000 + 0 = 2000$ 万元。
+  \item \textbf{半数存 100\% 准备金银行（1 分）：}货币供给仍为 $\mathbf{2000}$ \textbf{万元}。公众持有 1000 万元现金加 1000 万元活期存款；100\% 准备金银行不放贷，货币乘数为 1，无法创造额外货币。
+  \item \textbf{25\% 法定准备金且无超额准备金（2 分）：}简单货币乘数 $m = \dfrac{1}{0.25} = \mathbf{4}$，总货币供给 $M = 2000 \times 4 = \mathbf{8000}$ \textbf{万元}。因为每家银行保留 25\% 准备金并将 75\% 贷出，经过银行体系循环吸储与放贷，每 1 元基础货币最终创造 4 元活期存款。
+  \item \textbf{银行新创造货币占比（2 分）：}最初已有 2000 万元基础钞票，银行体系新创造的货币为 $8000 - 2000 = 6000$ 万元，占总货币供给的比例为 $\dfrac{6000}{8000} \times 100\% = \mathbf{75\%}$。
+  \item \textbf{法定准备金率下调至 20\%（2 分）：}新货币乘数 $m' = \dfrac{1}{0.20} = 5$，总货币供给增至 $M' = 2000 \times 5 = \mathbf{10000}$ \textbf{万元}，相比（3）增加了 $10000 - 8000 = \mathbf{2000}$ \textbf{万元}。
+  \item \textbf{比较与机理（2 分）：}法定准备金率越低（$25\% \to 20\%$），商业银行吸收每 1 元存款所需留存的准备金越少、可用于放贷的比例越高（$75\% \to 80\%$），多倍存款创造链条衰减更慢，货币乘数 $m = 1/rr$ 越大（$4 \to 5$），因而同样的 2000 万元基础货币可撑起更高的货币总量。
+  \item \textbf{额外 5\% 超额准备金 $+$ 央行卖债 200 万元（2 分）：}银行实际准备金率回升至 $rr = 20\% + 5\% = 25\%$，货币乘数为 $m = \dfrac{1}{0.25} = 4$；央行卖出 200 万元债券回笼等额准备金，基础货币降至 $B' = 2000 - 200 = 1800$ 万元。最终总货币供给为：
+  \[
+  M_{\text{终}} = 1800 \times 4 = \mathbf{7200}\text{ 万元}
+  \]
+\end{enumerate}
+
+\newpage
+\sect{四、作图分析题详解（共 30 分）}
+
+\textbf{1.（本题 8 分｜支票存款付息立法与流动性偏好货币市场）}
+\begin{center}
+\begin{tikzpicture}[x=0.54cm,y=0.43cm,>=Stealth,font=\scriptsize]
+  \draw[->] (0,0)--(9.5,0) node[below] {货币量 $M$};
+  \draw[->] (0,0)--(0,8.2) node[above] {利率 $r$};
+  \node[below left] at (0,0) {$0$};
+  \draw[thick,cBase] (3.8,0)--(3.8,7.4) node[above] {$M^s_1$};
+  \draw[thick,dashed,cGreen] (6.4,0)--(6.4,7.4) node[above] {$M^s_2$};
+  \draw[thick,cBlue] (1.0,6.8)--(7.6,1.2) node[right] {$M^d_1$};
+  \draw[thick,dashed,cRed] (3.0,7.4)--(9.0,2.3) node[right] {$M^d_2$};
+  \draw[->,cRed] (2.4,5.7)--(3.5,6.5);
+  \draw[->,cGreen] (4.1,6.9)--(6.1,6.9);
+  % MD1: y = -0.8485x + 7.65 -> at x=3.8: y=4.42
+  % MD2: y = -0.85x + 9.95 -> at x=3.8: y=6.72; at x=6.4: y=4.51 (approx 4.42!)
+  \draw[dotted] (0,4.45)--(6.4,4.45);
+  \draw[dotted] (0,6.72)--(3.8,6.72);
+  \fill[cBase] (3.8,4.45) circle(2.2pt) node[below left] {$E_1$};
+  \fill[cRed] (3.8,6.72) circle(2.2pt) node[above right] {$E_2$};
+  \fill[cGreen] (6.4,4.45) circle(2.2pt) node[above right] {$E_3$};
+  \node[left] at (0,4.45) {$r_1 = r_3$};
+  \node[left] at (0,6.72) {$r_2$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.25em]
+  \item \textbf{立法冲击与货币供给不变时的后果（4 分）：}允许银行对支票存款付息提高了支票存款相对于债券等非货币资产的回报，降低了持有货币的机会成本，因而\textbf{增加货币需求}（$M^d_1 \to M^d_2$ 右移）。若央行保持 $M^s_1$ 不变，货币市场均衡由 $E_1$ 移至 $E_2$，\textbf{均衡市场利率由 $r_1$ 上升至 $r_2$}；高利率抑制企业投资与家庭耐用品/住房支出，导致\textbf{总需求减少}（AD 左移）。
+  \item \textbf{央行稳定利率与总需求的货币供给调整（2 分）：}央行必须\textbf{增加货币供给}（图中由 $M^s_1$ 右移至 $M^s_2$），使均衡移至 $E_3$，将市场利率压回原水平 $r_3 = r_1$，从而稳定投资与总需求。
+  \item \textbf{公开市场操作方式（2 分）：}央行应在公开市场上\textbf{买进政府债券}，向银行体系投放基础货币与商业银行准备金，通过多倍存款创造扩大货币供给至 $M^s_2$。
+\end{enumerate}
+
+\medskip\hrule\medskip
+
+\textbf{2.（本题 10 分｜政府基建扩张的 AD--AS 短期变动与黏性价格长期调整）}
+\begin{center}
+\begin{tikzpicture}[x=0.54cm,y=0.43cm,>=Stealth,font=\scriptsize]
+  \draw[->] (0,0)--(9.8,0) node[below] {真实产出 $Y$};
+  \draw[->] (0,0)--(0,8.6) node[above] {物价水平 $P$};
+  \node[below left] at (0,0) {$0$};
+  % LRAS x=5.0; A=(5.0, 3.0); AD1 slope -0.8: y=-0.8x+7.0 -> (1.2,6.04)--(7.6,0.92)
+  % AD2 right: y=-0.8x+9.8 -> (2.2,8.04)--(9.0,2.6)
+  % SRAS1 through A=(5.0,3.0) slope +0.8: y=0.8x-1.0 -> (1.8,0.44)--(8.6,5.88)
+  % B = intersect AD2 & SRAS1: 0.8x-1 = -0.8x+9.8 => 1.6x=10.8 => x=6.75, y=4.4
+  % SRAS2 through C=(5.0, 5.8): y=0.8x+1.8 -> (1.2,2.76)--(7.6,7.88)
+  \draw[very thick,cBase] (5.0,0)--(5.0,8.0) node[above] {$LRAS$};
+  \draw[thick,cBlue] (1.3,5.96)--(7.5,1.0) node[right] {$AD_1$};
+  \draw[thick,dashed,cRed] (2.3,7.96)--(8.9,2.68) node[right] {$AD_2$};
+  \draw[thick,cBase] (1.8,0.44)--(8.4,5.72) node[right] {$SRAS_1$};
+  \draw[thick,dashed,cPurple] (1.2,2.76)--(7.6,7.88) node[right] {$SRAS_2$};
+  \draw[->,cRed] (2.5,5.3)--(3.9,6.4);
+  \draw[->,cPurple] (6.8,4.9)--(5.6,6.0);
+  \draw[dotted] (0,3.0)--(5.0,3.0);
+  \draw[dotted] (0,4.4)--(6.75,4.4)--(6.75,0);
+  \draw[dotted] (0,5.8)--(5.0,5.8);
+  \fill[cBase] (5.0,3.0) circle(2.2pt) node[below left] {$A$};
+  \fill[cRed] (6.75,4.4) circle(2.2pt) node[right=2pt] {$B$};
+  \fill[cPurple] (5.0,5.8) circle(2.2pt) node[left=2pt] {$C$};
+  \node[left] at (0,3.0) {$P_1$};
+  \node[left] at (0,4.4) {$P_2$};
+  \node[left] at (0,5.8) {$P_3$};
+  \node[below] at (5.0,0) {$Y_n$};
+  \node[below] at (6.75,0) {$Y_2$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.25em]
+  \item \textbf{初始长期均衡（2 分）：}如图中 $A$ 点，总需求曲线 $AD_1$、短期总供给曲线 $SRAS_1$ 与垂直的长期总供给曲线 $LRAS$ 交于同一点 $A(Y_n, P_1)$，此时实际物价等于预期物价（$P_1 = EP_1$），产出处于自然产出水平 $Y_n$。
+  \item \textbf{短期变动（4 分）：}政府大幅增加基建支出使政府购买 $G$ 上升，推动总需求曲线由 $AD_1$ 右移至 $AD_2$。短期均衡沿原 $SRAS_1$ 从 $A$ 移至 $B$：\textbf{真实产量由 $Y_n$ 上升至 $Y_2$（过热），物价水平由 $P_1$ 上升至 $P_2$，失业率下降至自然失业率之下}。
+  \item \textbf{黏性价格理论的长期调整与 $EP$ 的作用（4 分）：}在短期中，受菜单成本制约，部分企业按事前预期 $EP_1 = P_1$ 定价未及时涨价，实际物价升至 $P_2$ 使这些企业售价显得相对偏低、订单大增，从而扩产至 $Y_2$。随着时间推移，所有企业看到总体物价上涨并\textbf{上调预期物价水平 $EP$}，在重新定价时纷纷提高售价，导致在任意给定总体物价下企业愿意提供的产量减少，推动\textbf{短期总供给曲线由 $SRAS_1$ 左移至 $SRAS_2$}，经济沿 $AD_2$ 由 $B$ 移至最终长期均衡点 $C$：产量回归自然产出水平 $Y_n$，物价水平永久升至更高的 $P_3$。在此过程中，\textbf{预期物价水平 $EP$ 的上调正是驱动 $SRAS$ 左移、使经济自我修复回 $Y_n$ 的核心引擎}。
+\end{enumerate}
+
+\newpage
+\textbf{3.（本题 12 分｜菲利普斯曲线：过热需求冲击 vs 有利供给冲击）}
+\begin{center}
+\begin{minipage}[t]{0.47\linewidth}\centering
+\begin{tikzpicture}[x=0.52cm,y=0.47cm,>=Stealth,font=\scriptsize]
+  \draw[->] (0,0)--(9.0,0) node[below] {$u$};
+  \draw[->] (0,0)--(0,8.2) node[above] {$\pi$};
+  \node[below left] at (0,0) {$0$};
+  \draw[very thick,cBase] (4.8,0)--(4.8,7.6) node[above] {$LRPC$};
+  \draw[thick,cBlue] (1.4,7.4)--(8.0,1.4) node[right] {$SRPC_1$};
+  % A=(4.8, 4.31), B=(2.8, 6.13)
+  \draw[->,cRed,thick] (4.5,4.6)--(3.1,5.88);
+  \draw[->,cGreen,thick] (3.1,5.65)--(4.45,4.42);
+  \draw[dotted] (0,4.31)--(4.8,4.31);
+  \draw[dotted] (0,6.13)--(2.8,6.13)--(2.8,0);
+  \fill[cBase] (4.8,4.31) circle(2.2pt) node[above right] {$A$};
+  \fill[cRed] (2.8,6.13) circle(2.2pt) node[above right] {$B$};
+  \node[left] at (0,4.31) {$\pi_1$}; \node[left] at (0,6.13) {$\pi_2$};
+  \node[below] at (4.8,0) {$u_n$}; \node[below] at (2.8,0) {$u_2$};
+\end{tikzpicture}\par
+{\small （a）出口过热（$A\to B$）与紧缩货币拉回（$B\to A$）}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+\begin{tikzpicture}[x=0.52cm,y=0.47cm,>=Stealth,font=\scriptsize]
+  \draw[->] (0,0)--(9.0,0) node[below] {$u$};
+  \draw[->] (0,0)--(0,8.2) node[above] {$\pi$};
+  \node[below left] at (0,0) {$0$};
+  \draw[very thick,cBase] (4.8,0)--(4.8,7.6) node[above] {$LRPC$};
+  \draw[thick,cBlue] (2.2,7.4)--(8.4,2.0) node[right] {$SRPC_1$};
+  \draw[thick,dashed,cGreen] (0.8,6.2)--(7.0,0.8) node[right] {$SRPC_2$};
+  \draw[->,cGreen] (6.4,3.6)--(5.2,2.5);
+  % A=(4.8, 5.14); B'=(3.4, 3.93); C1=(4.8, 2.71); C2=(2.0, 5.14)
+  \draw[dotted] (0,5.14)--(4.8,5.14);
+  \draw[dotted] (0,2.71)--(4.8,2.71);
+  \fill[cBase] (4.8,5.14) circle(2.2pt) node[above right] {$A$};
+  \fill[cGreen] (3.4,3.93) circle(2.2pt) node[below left] {$B'$};
+  \fill[cPurple] (4.8,2.71) circle(2.2pt) node[below left] {$C_1$};
+  \fill[cRed] (2.0,5.14) circle(2.2pt) node[above right] {$C_2$};
+  \node[left] at (0,5.14) {$\pi_1$}; \node[left] at (0,2.71) {$\pi_{C_1}$};
+  \node[below] at (4.8,0) {$u_n$};
+\end{tikzpicture}\par
+{\small （b）有利供给冲击（$SRPC_1\to SRPC_2$）与政策选择}
+\end{minipage}
+\end{center}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.25em]
+  \item \textbf{初始图形（2 分）：}如图（a），垂直的 $LRPC$ 位于自然失业率 $u_n$ 处，向右下方倾斜的 $SRPC_1$ 与其相交于初始长期均衡点 $A(u_n, \pi_1)$。
+  \item \textbf{出口过热与紧缩货币应对（4 分）：}出口大涨推动总需求增加，短期内预期通胀未变，经济沿原 $SRPC_1$ 从 $A$ 向左上方滑至 $B$（失业率降至 $u_2 < u_n$，通胀率升至 $\pi_2 > \pi_1$）。\textbf{央行采取紧缩性货币政策可以同时回到原来的通货膨胀率与失业率水平}：因为紧缩货币压低总需求，使经济沿同一条 $SRPC_1$ 从 $B$ 直接退回 $A$ 点。
+  \item \textbf{有利总供给冲击与对比分析（6 分）：}如图（b），能源与原材料降价降低企业成本，推动短期菲利普斯曲线由 $SRPC_1$ \textbf{向左下方移动至 $SRPC_2$}，经济从 $A$ 移至低通胀、低失业的良性短期点 $B'$。
+  \begin{itemize}[leftmargin=1.5em,itemsep=0.15em]
+    \item 若央行\textbf{保持政策不变}且低通胀促使公众下调预期（或冲击持续后回归长期均衡），经济可在 $C_1$ 点实现\textbf{自然失业率 $u_n$ 与更低通胀率 $\pi_{C_1}$ 的长期改进组合}；
+    \item 若央行采取\textbf{扩张性货币政策}以维持原有通胀率 $\pi_1$，短期经济沿 $SRPC_2$ 左上移至 $C_2$ 点（获得暂时极低失业率，但长期通胀预期回升后会再推回 $A$ 点）。
+    \item \textbf{与问题（2）的核心差异：}在问题（2）中，总需求冲击不改变成本与预期，经济始终停留在\textbf{同一条 $SRPC_1$} 上，总需求政策只需反向一推即可精准复原；而在问题（3）中，有利供给冲击直接使\textbf{整条短期菲利普斯曲线下移}，拓宽并改善了通胀--失业的短期权衡边界（同理，不利供给冲击则恶化权衡边界，使需求政策无法复原原状态）。
+  \end{itemize}
+\end{enumerate}
+
+% ============================================================================
+% 高仿模拟试卷 B 卷参考答案
+% ============================================================================
+\parttitle{宏观经济学期末高仿模拟试卷（B 卷）参考答案与详解}{setB}
+
+\sect{答案速查表}
+\textbf{一、判断题（每题 1 分，共 20 分）：}
+\par\smallskip
+\begin{tabularx}{\linewidth}{|*{10}{Y|}}\hline
+  1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\\hline
+  $\times$ & $\surd$ & $\surd$ & $\times$ & $\surd$ & $\times$ & $\surd$ & $\surd$ & $\times$ & $\times$ \\\hline
+\end{tabularx}
+\par\vspace{0.2em}
+\begin{tabularx}{\linewidth}{|*{10}{Y|}}\hline
+  11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\\hline
+  $\times$ & $\surd$ & $\surd$ & $\times$ & $\times$ & $\surd$ & $\surd$ & $\surd$ & $\times$ & $\times$ \\\hline
+\end{tabularx}
+\par\medskip
+\textbf{二、单选题（每题 2 分，共 30 分）：}
+\par\smallskip
+\begin{tabularx}{\linewidth}{|*{8}{Y|}}\hline
+  1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\\hline
+  A & C & B & B & C & A & C & A \\\hline
+\end{tabularx}
+\par\vspace{0.2em}
+\begin{tabularx}{\linewidth}{|*{8}{Y|}}\hline
+  9 & 10 & 11 & 12 & 13 & 14 & 15 & 合计 \\\hline
+  C & D & B & D & B & D & A & 30 分 \\\hline
+\end{tabularx}
+
+\sect{一、判断题详解（每题 1 分，共 20 分）}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=0.42em]
+  \item 如果某国当年生产的所有最终物品与服务的实际产量均不变，而所有商品价格都翻了一番，那么该国的名义 GDP 与真实 GDP 都会翻一番。
+  \ans{\textbf{错误（$\times$）。}名义 GDP 按当年价格计算会翻一番；真实 GDP 按基年不变价格计算，产量不变则真实 GDP 保持不变。}
+
+  \item 衡量本国生产的所有最终物品与服务价格的 GDP 平减指数不直接包含进口消费品，而衡量典型消费者生活费用的 CPI 包含进口消费品。
+  \ans{\textbf{正确（$\surd$）。}这是 GDP 平减指数与 CPI 在商品覆盖范围上的核心差异。}
+
+  \item 在技术水平与其他投入不变的条件下，资本边际收益递减规律意味着随着人均资本存量不断增加，每额外增加一单位资本所带来的产出增量越来越小。
+  \ans{\textbf{正确（$\surd$）。}符合第 25 章资本边际收益递减的定义。}
+
+  \item 在封闭经济的国民收入账户中，国民总储蓄在事后恒等于总投资，因此私人储蓄也必然恒等于总投资。
+  \ans{\textbf{错误（$\times$）。}封闭经济恒等式为 $I = S = S_{\text{私人}} + S_{\text{公共}}$；只有当政府预算平衡（$S_{\text{公共}}=0$）时私人储蓄才等于总投资。}
+
+  \item 摩擦性失业源于劳动者需要时间寻找最匹配自身技能与偏好的工作，因此即使宏观经济处于充分就业状态，摩擦性失业也不会完全消失。
+  \ans{\textbf{正确（$\surd$）。}摩擦性失业与结构性失业共同构成长期自然失业率。}
+
+  \item 当商业银行在法定准备金之外选择持有更多的超额准备金时，银行体系的实际准备金率上升，货币乘数也随之增大。
+  \ans{\textbf{错误（$\times$）。}实际准备金率 $rr$ 上升会减少放贷比例，使货币乘数 $m$ \textbf{减小}。}
+
+  \item 若经济发生未预期到的通货紧缩，长期固定名义利率借款合同的实际偿还负担加重，由此产生的财富再分配有利于债权人、不利于债务人。
+  \ans{\textbf{正确（$\surd$）。}通缩使货币实际购买力上升，固定名义还款额的实际价值提高，债权人获益、债务人受损。}
+
+  \item 弗里德曼法则指出，在理论上温和且完全可预期的通货紧缩（使名义利率接近于零）能够把持有货币的机会成本降为零，从而消除皮鞋成本。
+  \ans{\textbf{正确（$\surd$）。}当 $\pi = -r$ 时 $i = r + \pi = 0$，持有现金不再损失利息收益，皮鞋成本趋零。}
+
+  \item 根据总需求曲线的财富效应，总体物价水平上升会提高家庭持有货币的实际购买力，从而刺激家庭增加消费支出。
+  \ans{\textbf{错误（$\times$）。}物价水平上升会\textbf{降低}实际货币余额 $M/P$，使家庭感到更贫穷并\textbf{减少}消费支出。}
+
+  \item 如果所有企业都能够每天无成本地瞬间调整产品售价，且价格黏性是短期总供给曲线向上倾斜的唯一原因，那么短期总供给曲线将是一条水平线。
+  \ans{\textbf{错误（$\times$）。}价格完全有弹性时，SRAS 将变为一条\textbf{垂直线}（与 LRAS 重合）；只有价格完全刚性不能变动时 SRAS 才是水平的。}
+
+  \item 每当宏观经济因总需求不足陷入衰退时，长期总供给曲线 LRAS 必然随之向左移动。
+  \ans{\textbf{错误（$\times$）。}总需求不足引发的衰退仅使 AD 左移，不改变长期要素与技术决定的 LRAS。}
+
+  \item 在短期分析中，由于假设预期通货膨胀率保持不变，根据费雪方程，名义利率与真实利率近似同方向一对一变动。
+  \ans{\textbf{正确（$\surd$）。}由 $r \approx i - E\pi$，短期固定 $E\pi$ 时 $\Delta r = \Delta i$。}
+
+  \item 在流动性偏好模型中，当国民收入 $Y$ 下降时，公众日常交易所需的货币量减少，货币需求曲线向左移动；若货币供给不变，均衡利率将下降。
+  \ans{\textbf{正确（$\surd$）。}货币需求 $M^d(P, Y, r)$ 关于 $Y$ 单调递增，故 $Y\downarrow \Rightarrow M^d$ 左移 $\Rightarrow r\downarrow$。}
+
+  \item 只要减税总金额相同，仅持续一年的临时性减税与预期为永久性的减税在第一年对居民消费和总需求的刺激作用必然完全相同。
+  \ans{\textbf{错误（$\times$）。}家庭会将临时减税的大部分存起来平滑消费，对永久性减税则会增加更多现期消费，故永久性减税对 AD 刺激远大于临时性减税。}
+
+  \item 平衡预算乘数等于 1 意味着政府在增加 100 亿元政府购买的同时增加 100 亿元定量税收，在不考虑挤出效应时对总需求的净拉动为零。
+  \ans{\textbf{错误（$\times$）。}平衡预算乘数为 1 表示 $\Delta AD = 1 \times \Delta G = +100$ 亿元，而非零。}
+
+  \item 在短期货币市场中，若当前市场利率高于均衡利率，则存在超额货币供给，公众将多余货币用于购买生息债券，进而压低市场利率直至恢复均衡。
+  \ans{\textbf{正确（$\surd$）。}符合凯恩斯流动性偏好理论的短期利率出清机制。}
+
+  \item 短期菲利普斯曲线实质上是短期总供给曲线的另一种等价表现形式，两者反映了经济中相同的短期价格与产出/就业调整机制。
+  \ans{\textbf{正确（$\surd$）。}二者是“同一枚硬币的两面”，结合奥肯定律可以相互推导。}
+
+  \item 牺牲率是指在反通货膨胀过程中，为了使通货膨胀率降低 1 个百分点所必须累计损失的年度 GDP 百分点。
+  \ans{\textbf{正确（$\surd$）。}符合第 35 章牺牲率的定义（经验估算约为 5 个百分点）。}
+
+  \item 如果公众很少相信中央银行降低通货膨胀率的决心，那么央行实施紧缩性货币政策引起的经济衰退反而会有所缓和。
+  \ans{\textbf{错误（$\times$）。}公众不信任央行时预期通胀 $E\pi$ 居高不下、SRPC 不下移，紧缩只能沿高位曲线滑向严重高失业，衰退将\textbf{更加严重}。}
+
+  \item 长期菲利普斯曲线所对应的自然失业率 $u_n$ 之所以被称为“自然”，意味着任何政府劳动力市场政策都绝对无法改变自然失业率的水平。
+  \ans{\textbf{错误（$\times$）。}“自然”仅指它不受货币政策影响，而最低工资、失业保险与职业培训等劳动力市场结构性政策均可以改变 $u_n$。}
+\end{enumerate}
+
+\sect{二、单选题详解（每小题 2 分，共 30 分）}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=0.48em]
+  \item 某国名义 GDP 由 1000 亿元增至 1210 亿元，同期 GDP 平减指数由 100 上升至 110。按精确公式计算，该国当年的真实 GDP 增长率为：
+  \choices{$10\%$}{$11\%$}{$21\%$}{$9.1\%$}
+  \ans{\textbf{A。}初始真实 GDP $= 1000/(100/100) = 1000$ 亿元；次年真实 GDP $= 1210/(110/100) = 1100$ 亿元；增长率 $= (1100-1000)/1000 = 10\%$。}
+
+  \item 某员工 2015 年月薪为 5000 元，2025 年月薪涨至 7500 元。已知 2015 年 CPI 为 100，2025 年 CPI 为 125。按实际购买力衡量，该员工 2025 年的真实工资相比 2015 年：
+  \choices{下降了 $20\%$}{保持不变}{上升了 $20\%$}{上升了 $50\%$}
+  \ans{\textbf{C。}将 2015 年月薪折算为 2025 年物价水平等值金额：$5000 \times (125/100) = 6250$ 元；2025 年实际月薪 7500 元高于 6250 元，真实购买力上升 $(7500-6250)/6250 = 20\%$。}
+
+  \item 在封闭经济的可贷资金市场中，如果政府一方面扩大预算赤字（减少公共储蓄），另一方面推出强有力的企业投资税收抵免（刺激投资需求），那么均衡真实利率与均衡投资量的变动分别为：
+  \verticalchoices{真实利率确定上升，均衡投资量确定上升}{真实利率确定上升，均衡投资量变化不确定}{真实利率变化不确定，均衡投资量确定上升}{真实利率确定下降，均衡投资量变化不确定}
+  \ans{\textbf{B。}赤字扩大使 $S$ 左移（$r\uparrow,\; Q\downarrow$）；投资抵免使 $I$ 右移（$r\uparrow,\; Q\uparrow$）。两者叠加，均衡真实利率确定上升，投资量变化不确定。}
+
+  \item 假设某经济体劳动力总量保持不变，每期就业者失去工作的比例为 $d = 2\%$，失业者找到工作的比例为 $f = 23\%$，则该经济的稳态自然失业率为：
+  \choices{$2\%$}{$8\%$}{$8.7\%$}{$10\%$}
+  \ans{\textbf{B。}$u^* = \dfrac{d}{d+f} = \dfrac{2\%}{2\%+23\%} = \dfrac{2}{25} = 8\%$。}
+
+  \item 以下哪一项最能解释中央银行无法\textbf{完全精确}控制经济中货币供给总量的原因？
+  \verticalchoices{中央银行不能在公开市场上自由买卖政府债券}{中央银行无权调整商业银行的法定存款准备金率}{中央银行无法直接控制公众持有现金与存款的比例，也无法强制商业银行放贷的规模}{商业银行不受中央银行的任何金融监管}
+  \ans{\textbf{C。}公众现金--存款比 $cr$ 与银行超额准备金率（惜贷意愿）均不受央行直接控制，导致货币乘数存在波动。}
+
+  \item 某经济体货币流通速度 $V$ 恒定且真实 GDP 保持不变。若中央银行突然将货币供给量翻倍（增长 $100\%$），根据古典货币数量论，长期中将会出现：
+  \verticalchoices{物价水平翻倍，货币价值减半，真实 GDP 保持不变}{物价水平翻倍，真实 GDP 翻倍，货币价值保持不变}{货币价值翻倍，物价水平减半，真实 GDP 保持不变}{长期真实利率减半，名义利率翻倍}
+  \ans{\textbf{A。}由 $MV = PY$ 与长期货币中性，$M$ 翻倍使 $P$ 翻倍、货币价值 $1/P$ 减半，真实变量 $Y$ 不变。}
+
+  \item 某国政府对储蓄者的\textbf{名义利息收入}征收税率为 $25\%$ 的所得税，长期税前真实利率恒为 $4\%$。若费雪效应成立，当长期通货膨胀率从 $0\%$ 永久上升至 $8\%$ 时，储蓄者的税后真实利率将：
+  \choices{保持在 $3\%$ 不变}{从 $3\%$ 上升至 $5\%$}{从 $3\%$ 下降至 $1\%$}{从 $4\%$ 下降至 $0\%$}
+  \ans{\textbf{C。}$\pi = 0\%$ 时 $i = 4\%$，税后真实利率 $= 4\%\times 0.75 - 0\% = 3\%$；$\pi = 8\%$ 时 $i = 12\%$，税后真实利率 $= 12\%\times 0.75 - 8\% = 9\% - 8\% = 1\%$（税收扭曲成本）。}
+
+  \item 假设经济初始处于长期均衡，随后一场特大自然灾害永久性地摧毁了大量厂房与生产设备，且总需求曲线保持不变。根据 AD--AS 模型，长期中物价水平与总产出相较初始状态将：
+  \verticalchoices{物价水平上升，产出永久低于初始自然产出水平}{物价水平上升，产出最终恢复至初始自然产出水平}{物价水平下降，产出永久低于初始自然产出水平}{物价水平与产出均恢复至初始值不变}
+  \ans{\textbf{A。}资本存量永久受损属于永久性不利总供给冲击，使 LRAS 与 SRAS 同时左移，长期产出永久下降且物价上升。}
+
+  \item 下列哪一事件会同时导致\textbf{总需求曲线 AD 与短期总供给曲线 SRAS 向左移动}？
+  \verticalchoices{家庭担忧经济前景而大幅提高储蓄率、削减消费支出}{国际原油价格大幅上涨推高国内能源成本}{海外高薪就业机会吸引大批本国劳动力移民国外，同时减少了国内劳动供给与消费支出}{中央银行大幅降低法定存款准备金率}
+  \ans{\textbf{C。}劳动力大量外流同时减少国内劳动要素供给（SRAS 与 LRAS 左移）和国内居民消费支出（AD 左移）。}
+
+  \item 根据流动性偏好理论，如果节假日前居民集中增加现金持有以备购物（增加了货币需求），而中央银行维持货币供给不变，短期内市场利率与总需求将：
+  \choices{利率下降，总需求增加}{利率下降，总需求减少}{利率上升，总需求增加}{利率上升，总需求减少}
+  \ans{\textbf{D。}$M^d$ 右移且 $M^s$ 不变 $\Rightarrow$ 均衡利率上升 $\Rightarrow$ 抑制投资与耐用品支出 $\Rightarrow$ 总需求减少。}
+
+  \item 在下列哪一种情形下，扩张性财政政策（增加政府购买）的挤出效应最小、对总需求的净拉动效果最大？
+  \verticalchoices{企业投资对利率的敏感度极高，且中央银行严格固定货币供给}{企业投资对利率的敏感度极低，且中央银行配合保持市场利率不变}{居民的边际消费倾向接近于零}{经济处于长期充分就业的垂直总供给区间}
+  \ans{\textbf{B。}投资对利率不敏感且央行稳住利率时，私人投资几乎不被挤出，财政乘数效应最大化。}
+
+  \item 假设短期物价固定且中央银行维持利率不变（无挤出效应），居民边际消费倾向 $MPC = 0.8$。若政府在增加 $500$ 亿元政府购买的同时增加 $500$ 亿元定量税收（维持预算平衡），总需求曲线将：
+  \choices{不发生移动}{向右移动 $2500$ 亿元}{向右移动 $400$ 亿元}{向右移动 $500$ 亿元}
+  \ans{\textbf{D。}平衡预算乘数 $k_G + k_T = \dfrac{1}{1-0.8} - \dfrac{0.8}{1-0.8} = 5 - 4 = 1$，故 $\Delta AD = 1 \times 500 = +500$ 亿元。}
+
+  \item 当短期名义利率触及零利率下限（ZLB）、经济陷入流动性陷阱时，中央银行通过向市场可信承诺“未来相当长时期内维持超低利率”，借以压低长期利率预期并抬高预期通胀 $E\pi$ 的非传统货币政策称为：
+  \choices{公开市场正回购}{前瞻指引（Forward Guidance）}{提高法定准备金率}{紧缩性财政整顿}
+  \ans{\textbf{B。}符合第 34 章非传统货币政策中前瞻指引的定义。}
+
+  \item 20 世纪 70 年代石油输出国组织（OPEC）大幅提高石油价格，使主要西方国家同时陷入高通货膨胀与高失业（滞胀）。这一冲击在菲利普斯曲线图上表现为：
+  \verticalchoices{经济沿着既定短期菲利普斯曲线向左上方移动}{经济沿着既定短期菲利普斯曲线向右下方移动}{短期菲利普斯曲线整体向左下方移动}{短期菲利普斯曲线整体向右上方移动}
+  \ans{\textbf{D。}不利总供给冲击使 SRAS 左移，同步表现为短期菲利普斯曲线整体向右上方移动。}
+
+  \item 从长期均衡出发，若政府实施扩张性财政政策刺激总需求（且随后不再逆转政策），在菲利普斯曲线框架下，经济的短期结果与长期结果依次为：
+  \verticalchoices{短期失业率下降、通胀率上升；长期失业率回到自然失业率、通胀率稳定在更高水平}{短期与长期失业率均永久维持在自然失业率之下}{短期失业率上升、通胀率下降；长期通胀率回到初始水平}{短期与长期的通胀率与失业率均不发生变化}
+  \ans{\textbf{A。}短期沿原 SRPC 向左上移动（$u\downarrow,\; \pi\uparrow$）；长期预期通胀 $E\pi$ 上调使 SRPC 右上移，失业回归 $u_n$ 而通胀永久停留高位。}
+\end{enumerate}
+
+\newpage
+\sect{三、计算题详解（共 20 分）}
+
+\textbf{1.（本题 8 分）}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.35em]
+  \item \textbf{边际消费倾向与政府购买乘数（2 分）：}由 $C = 150 + 0.75(Y-T)$ 得 $MPC = \mathbf{0.75}$，不考虑挤出效应时政府购买乘数为：
+  \[
+  k_G = \frac{1}{1 - MPC} = \frac{1}{1 - 0.75} = \mathbf{4}
+  \]
+  \item \textbf{短期均衡产出与产出缺口（2 分）：}代入 $Y = C + I + G$：
+  \begin{align*}
+    Y &= 150 + 0.75(Y - 200) + (600 - 60r) + 200 = 0.75Y + 800 - 60r \\
+    &\Longrightarrow\; 0.25Y = 800 - 60r \;\Longrightarrow\; Y = 3200 - 240r
+  \end{align*}
+  代入 $r = 5$ 得 $Y = 3200 - 240 \times 5 = \mathbf{2000}$ \textbf{亿元}。低于充分就业产出 $Y_n = 2600$ 亿元，存在 $\mathbf{600}$ \textbf{亿元的衰退性缺口}。
+  \item \textbf{固定利率下恢复充分就业的政府购买变动（2 分）：}
+  \[
+  \Delta G = \frac{Y_n - Y}{k_G} = \frac{600}{4} = \mathbf{+150}\text{ 亿元}
+  \]
+  即政府购买应\textbf{增加 150 亿元}（由 200 亿元增至 350 亿元）。
+  \item \textbf{财政政策不变时的利率目标（2 分）：}令 $Y = 3200 - 240r = 2600 \Rightarrow 240r = 600 \Rightarrow \mathbf{r = 2.5}$（即央行应将市场利率由 $5\%$ 下调至 $\mathbf{2.5\%}$）。
+\end{enumerate}
+
+\medskip\hrule\medskip
+
+\textbf{2.（本题 12 分）}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.35em]
+  \item \textbf{实际准备金率与初始货币供给（2 分）：}$rr = \dfrac{200}{800} = \mathbf{25\%}$；因公众不持有现金，当前总货币供给 $M = \text{活期存款} = \mathbf{800}$ \textbf{亿元}。
+  \item \textbf{法定与超额准备金（2 分）：}法定准备金 $= 800 \times 20\% = \mathbf{160}$ \textbf{亿元}；超额准备金 $= 200 - 160 = \mathbf{40}$ \textbf{亿元}。
+  \item \textbf{贷出全部超额准备金后的货币总量（2 分）：}当实际准备金率降至 $20\%$ 时，简单货币乘数 $m = \dfrac{1}{0.20} = \mathbf{5}$；总准备金（基础货币）仍为 200 亿元，故最终总货币供给 $M' = 200 \times 5 = \mathbf{1000}$ \textbf{亿元}，相比初始增加了 $1000 - 800 = \mathbf{200}$ \textbf{亿元}（也可由超额准备金 $40 \times 5 = 200$ 亿元直接算得）。
+  \item \textbf{杠杆率与 10\% 坏账冲击（2 分）：}初始杠杆率 $= \dfrac{1000}{80} = \mathbf{12.5}$ \textbf{倍}。贷款坏账 10\% 损失 $700\times 10\% = 70$ 亿元，新总资产 $= 1000 - 70 = \mathbf{930}$ \textbf{亿元}，负债合计 $800 + 120 = 920$ 亿元不变，新所有者权益 $= 930 - 920 = \mathbf{10}$ \textbf{亿元} $> 0$，\textbf{尚未资不抵债（未破产）}。
+  \item \textbf{15\% 坏账冲击与破产阈值（2 分）：}贷款损失 $700 \times 15\% = 105$ 亿元，新总资产 $= 895$ 亿元，新账面所有者权益 $= 895 - 920 = \mathbf{-25}$ \textbf{亿元}（已资不抵债）；相对初始资本变动百分比 $= \dfrac{-25 - 80}{80}\times 100\% = \mathbf{-131.25\%}$。在 12.5 倍杠杆下，总资产下跌超过 $\dfrac{1}{12.5} = \mathbf{8\%}$（即 80 亿元）即会耗尽全部初始资本。
+  \item \textbf{含现金偏好的完整货币乘数（2 分）：}
+  \[
+  m = \frac{1 + cr}{rr + cr} = \frac{1 + 0.25}{0.25 + 0.25} = \frac{1.25}{0.50} = \mathbf{2.5}
+  \]
+  显著小于（3）中的 5，原因有二：① 银行提高实际准备金率（$20\% \to 25\%$），留存准备金增多、可贷资金减少；② 公众提高现金--存款比率（$0 \to 0.25$），更多基础货币以“现金漏损”形式退出银行循环放贷链条，双重削弱了货币创造能力。
+\end{enumerate}
+
+\newpage
+\sect{四、作图分析题详解（共 30 分）}
+
+\textbf{1.（本题 8 分｜无现金数字支付普及与流动性偏好货币市场）}
+\begin{center}
+\begin{tikzpicture}[x=0.58cm,y=0.50cm,>=Stealth,font=\scriptsize]
+  \draw[->] (0,0)--(9.5,0) node[below] {货币量 $M$};
+  \draw[->] (0,0)--(0,8.2) node[above] {利率 $r$};
+  \node[below left] at (0,0) {$0$};
+  \draw[thick,cBase] (6.2,0)--(6.2,7.4) node[above] {$M^s_1$};
+  \draw[thick,dashed,cRed] (3.6,0)--(3.6,7.4) node[above] {$M^s_2$};
+  \draw[thick,cBlue] (2.4,7.6)--(8.8,2.16) node[right] {$M^d_1$};
+  \draw[thick,dashed,cPurple] (0.6,6.9)--(7.0,1.46) node[right] {$M^d_2$};
+  \draw[->,cPurple] (4.8,5.9)--(3.4,4.8);
+  \draw[->,cRed] (5.9,6.8)--(3.9,6.8);
+  % MD1: y = -0.85x + 9.64 -> at 6.2: y=4.37
+  % MD2: y = -0.85x + 7.41 -> at 6.2: y=2.14; at 3.6: y=4.35!
+  \draw[dotted] (0,4.36)--(6.2,4.36);
+  \draw[dotted] (0,2.14)--(6.2,2.14);
+  \fill[cBase] (6.2,4.36) circle(2.2pt) node[above right] {$E_1$};
+  \fill[cPurple] (6.2,2.14) circle(2.2pt) node[below left] {$E_2$};
+  \fill[cRed] (3.6,4.36) circle(2.2pt) node[above right] {$E_3$};
+  \node[left] at (0,4.36) {$r_1 = r_3$};
+  \node[left] at (0,2.14) {$r_2$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.25em]
+  \item \textbf{货币需求减少的影响（4 分）：}无现金数字支付普及减少了公众对货币的交易需求，货币需求曲线由 $M^d_1$ 向左移动至 $M^d_2$。在央行保持 $M^s_1$ 不变时，均衡点由 $E_1$ 移至 $E_2$，\textbf{市场均衡利率由 $r_1$ 下降至 $r_2$}；较低利率刺激企业投资与居民消费，使\textbf{总需求增加}（AD 右移，存在过热与通胀压力）。
+  \item \textbf{央行稳定总需求的对策（2 分）：}为防止过热、将利率维持在初始水平 $r_1$，央行应当\textbf{减少货币供给}，使货币供给曲线由 $M^s_1$ 左移至 $M^s_2$（均衡移至 $E_3$，$r_3 = r_1$），从而稳定总需求。
+  \item \textbf{公开市场操作方式（2 分）：}央行应在公开市场上\textbf{卖出政府债券}，从银行体系与公众手中回笼基础货币和商业银行准备金，经货币乘数收缩总货币供给至 $M^s_2$。
+\end{enumerate}
+
+\medskip\hrule\medskip
+
+\textbf{2.（本题 10 分｜鸽派央行行长预期冲击与 AD--AS 滞胀演进）}
+\begin{center}
+\begin{tikzpicture}[x=0.58cm,y=0.50cm,>=Stealth,font=\scriptsize]
+  \draw[->] (0,0)--(9.8,0) node[below] {真实产出 $Y$};
+  \draw[->] (0,0)--(0,8.6) node[above] {物价水平 $P$};
+  \node[below left] at (0,0) {$0$};
+  % LRAS x=5.4; A=(5.4, 3.6); AD1 slope -0.8: y=-0.8x+7.92 -> (1.4,6.8)--(8.4,1.2)
+  % SRAS1 through A=(5.4,3.6) slope +0.8: y=0.8x-0.72 -> (1.6,0.56)--(8.6,6.16)
+  % SRAS2 left: y=0.8x+1.84 -> (0.8,2.48)--(7.6,7.92)
+  % B = intersect AD1 & SRAS2: 0.8x+1.84 = -0.8x+7.92 => 1.6x=6.08 => x=3.8, y=4.88
+  % C on LRAS & SRAS2: x=5.4, y=6.16; AD2: y=-0.8x+10.48 -> (2.8,8.24)--(9.0,3.28)
+  \draw[very thick,cBase] (5.4,0)--(5.4,8.0) node[above] {$LRAS$};
+  \draw[thick,cBlue] (1.4,6.8)--(8.3,1.28) node[right] {$AD_1$};
+  \draw[thick,dashed,cRed] (2.9,8.16)--(9.0,3.28) node[right] {$AD_2$};
+  \draw[thick,cBase] (1.6,0.56)--(8.5,6.08) node[right] {$SRAS_1$};
+  \draw[thick,dashed,cPurple] (0.9,2.56)--(7.6,7.92) node[right] {$SRAS_2$};
+  \draw[->,cPurple] (6.8,4.9)--(5.6,6.0);
+  \draw[->,cRed] (7.2,2.5)--(8.2,3.5);
+  \draw[dotted] (0,3.6)--(5.4,3.6);
+  \draw[dotted] (0,4.88)--(3.8,4.88)--(3.8,0);
+  \draw[dotted] (0,6.16)--(5.4,6.16);
+  \fill[cBase] (5.4,3.6) circle(2.2pt) node[below right] {$A$};
+  \fill[cPurple] (3.8,4.88) circle(2.2pt) node[above left] {$B$};
+  \fill[cRed] (5.4,6.16) circle(2.2pt) node[right=2pt] {$C$};
+  \node[left] at (0,3.6) {$P_1$};
+  \node[left] at (0,4.88) {$P_2$};
+  \node[left] at (0,6.16) {$P_3$};
+  \node[below] at (5.4,0) {$Y_n$};
+  \node[below] at (3.8,0) {$Y_2$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.25em]
+  \item \textbf{初始状态与预期冲击（3 分）：}初始均衡位于三线交点 $A(Y_n, P_1)$。新任行长轻视反通胀的声誉会使公众普遍预期未来将出现宽松货币与更高物价，即\textbf{预期物价水平 $EP$ 显著上升}；为了保护自身真实购买力，工人在与企业协商新劳动合同时将要求\textbf{更高的名义工资}。
+  \item \textbf{盈利性变化与短期滞胀（4 分）：}在任意给定物价水平 $P$ 下，更高的名义工资直接推高企业用工成本、\textbf{降低生产盈利性}，迫使企业削减供给，推动\textbf{短期总供给曲线由 $SRAS_1$ 向左移动至 $SRAS_2$}。在总需求暂不变（$AD_1$）时，短期均衡从 $A$ 移至 $B$：\textbf{物价水平上升（$P_1 \to P_2$）、总产出下降（$Y_n \to Y_2$）、失业率上升}，经济陷入“滞胀”。
+  \item \textbf{强行扩货币的后果与评价（3 分）：}若新行长随即大幅扩张货币供给使 $AD_1$ 右移至 $AD_2$，虽可将产出从 $Y_2$ 拉回 $Y_n$（图中 $C$ 点），但代价是\textbf{物价水平进一步飙升至 $P_3$}。这说明该任命极不明智：缺乏反通胀公信力的表态本身就会抬高公众通胀预期、制造人为滞胀，后续再靠宽松货币托底更是“火上浇油”，最终既无法永久提高产出，又把社会推向高通胀与高预期脱锚的恶性循环。
+\end{enumerate}
+
+\newpage
+\textbf{3.（本题 12 分｜菲利普斯曲线：反通货膨胀路径、理性预期对比与最低工资上调）}
+\begin{center}
+\begin{minipage}[t]{0.47\linewidth}\centering
+\begin{tikzpicture}[x=0.52cm,y=0.47cm,>=Stealth,font=\scriptsize]
+  \draw[->] (0,0)--(9.0,0) node[below] {$u$};
+  \draw[->] (0,0)--(0,8.4) node[above] {$\pi$};
+  \node[below left] at (0,0) {$0$};
+  % LRPC at x=4.0 (5%); A=(4.0, 6.8) (10%); C=(4.0, 2.8) (4%); B=(6.8, 2.8)
+  \draw[very thick,cBase] (4.0,0)--(4.0,7.8) node[above] {$LRPC(5\%)$};
+  \draw[thick,cRed] (2.8,8.5)--(7.7,1.5) node[right] {$SRPC_1(10\%)$};
+  \draw[thick,dashed,cGreen] (1.3,6.65)--(5.2,1.1) node[below right=-1pt] {$SRPC_2(4\%)$};
+  \draw[->,thick,cBlue] (4.2,6.5)--(6.55,3.15);
+  \draw[->,thick,cGreen] (6.45,2.8)--(4.35,2.8);
+  \draw[->,thick,dashed,cPurple] (4.0,6.5)--(4.0,3.15);
+  \draw[dotted] (0,6.8)--(4.0,6.8);
+  \draw[dotted] (0,2.8)--(6.8,2.8)--(6.8,0);
+  \fill[cRed] (4.0,6.8) circle(2.2pt) node[right=2pt] {$A$};
+  \fill[cBlue] (6.8,2.8) circle(2.2pt) node[above right] {$B$};
+  \fill[cGreen] (4.0,2.8) circle(2.2pt) node[below left] {$C$};
+  \node[left] at (0,6.8) {$10\%$};
+  \node[left] at (0,2.8) {$4\%$};
+  \node[below] at (4.0,0) {$5\%$};
+  \node[below] at (6.8,0) {$u_B$};
+\end{tikzpicture}\par
+{\small （a）反通胀：适应性（$A\to B\to C$）vs 理性（$A\to C$）}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+\begin{tikzpicture}[x=0.52cm,y=0.47cm,>=Stealth,font=\scriptsize]
+  \draw[->] (0,0)--(9.0,0) node[below] {$u$};
+  \draw[->] (0,0)--(0,8.4) node[above] {$\pi$};
+  \node[below left] at (0,0) {$0$};
+  % LRPC1 at x=3.5 (5%), LRPC2 at x=6.0 (6%)
+  \draw[very thick,cBase] (3.5,0)--(3.5,7.8) node[above] {$LRPC_1$};
+  \draw[very thick,dashed,cRed] (6.0,0)--(6.0,7.8) node[above] {$LRPC_2$};
+  \draw[thick,cBlue] (1.1,6.8)--(5.5,2.4) node[below left=-1pt] {$SRPC_1$};
+  \draw[thick,dashed,cRed] (3.6,6.8)--(8.3,2.1) node[right] {$SRPC_2$};
+  \draw[->,cRed] (3.8,7.1)--(5.7,7.1);
+  \draw[->,cRed] (2.4,5.6)--(4.3,5.6);
+  \draw[dotted] (0,4.4)--(6.0,4.4);
+  \fill[cBase] (3.5,4.4) circle(2.2pt) node[below left] {$E_1$};
+  \fill[cRed] (6.0,4.4) circle(2.2pt) node[above right] {$E_2$};
+  \node[left] at (0,4.4) {$E\pi$};
+  \node[below] at (3.5,0) {$5\%$};
+  \node[below] at (6.0,0) {$6\%$};
+\end{tikzpicture}\par
+{\small （b）最低工资上调（$LRPC$ 与 $SRPC$ 同右移）}
+\end{minipage}
+\end{center}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.25em]
+  \item \textbf{初始图形（2 分）：}如图（a），垂直的 $LRPC$ 位于 $u_n = 5\%$ 处，初始短期菲利普斯曲线 $SRPC_1(E\pi=10\%)$ 与之相交于 $A(5\%, 10\%)$。
+  \item \textbf{适应性预期下的反通胀路径与牺牲率（5 分）：}
+  \begin{itemize}[leftmargin=1.5em,itemsep=0.15em]
+    \item \textbf{短期（$A \to B$）：}央行紧缩货币压低总需求，短期内适应性预期使公众预期通胀仍停留在 $10\%$，经济沿着原 $SRPC_1$ 向右下方滑至 $B(u_B, 4\%)$——实际通胀虽降至 $4\%$，但经济陷入衰退，失业率被迫飙升至 $u_B > 5\%$。
+    \item \textbf{长期（$B \to C$）：}随着低通胀持续，公众逐步下调预期通胀率直至 $E\pi = 4\%$，推动短期菲利普斯曲线由 $SRPC_1$ 左下移至 $SRPC_2(E\pi=4\%)$，经济最终收敛至 $C(5\%, 4\%)$，失业回归自然失业率 $5\%$、通胀永久降至 $4\%$。
+    \item \textbf{牺牲率：}指在反通货膨胀过程中，每将通货膨胀率降低 1 个百分点所需累计损失的年度 GDP 百分点（经验估算通常约为 5\%）。
+  \end{itemize}
+  \item \textbf{理性预期对比与最低工资上调的影响（5 分）：}
+  \begin{itemize}[leftmargin=1.5em,itemsep=0.15em]
+    \item \textbf{理性预期路径与支持者判断：}在高度可信的央行承诺下，理性预期使公众立即同步将 $E\pi$ 从 $10\%$ 下调至 $4\%$，$SRPC_1$ 直接下移至 $SRPC_2$，经济可沿图（a）紫色虚线几乎不经历高失业地由 $A$ 直降至 $C$（无代价或极低代价反通胀）。因此，\textbf{相信理性预期的经济学家甲更可能支持迅速实施紧缩反通胀政策}，因为他认为预期快速调整会使反通胀的产出与失业代价小得多。
+    \item \textbf{最低工资大幅提高的影响（图 b）：}约束性最低工资上调加剧低技能劳动力市场的结构性失业，使自然失业率由 $5\%$ 升至 $6\%$，导致\textbf{长期菲利普斯曲线由 $LRPC_1$ 向右移动至 $LRPC_2$}，同时在给定预期通胀 $E\pi$ 下，\textbf{短期菲利普斯曲线也同步向右移动（$SRPC_1 \to SRPC_2$）}。
+  \end{itemize}
+\end{enumerate}
+
+\end{document}
