@@ -1,23 +1,25 @@
 (() => {
   const $ = (selector, parent = document) => parent.querySelector(selector);
-  const $$ = (selector, parent = document) => [
-    ...parent.querySelectorAll(selector),
-  ];
+  const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
   const normalize = (value) =>
     value.normalize("NFKC").toLocaleLowerCase().replace(/\s+/g, " ").trim();
   const header = $(".header");
   const menu = $(".mobile-menu");
-  menu?.addEventListener("click", () => {
+  menu?.addEventListener("click", (event) => {
     const expanded = menu.getAttribute("aria-expanded") !== "true";
     menu.setAttribute("aria-expanded", String(expanded));
     menu.setAttribute("aria-label", expanded ? "收起导航" : "展开导航");
     header.classList.toggle("menu-open", expanded);
+    if (expanded && event.detail === 0) $(".nav a", header).focus();
   });
+  function closeMenuOutside(event) {
+    if (menu?.getAttribute("aria-expanded") === "true" && !header.contains(event.target))
+      menu.click();
+  }
+  document.addEventListener("click", closeMenuOutside);
+  document.addEventListener("focusin", closeMenuOutside);
   document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      menu?.getAttribute("aria-expanded") === "true"
-    ) {
+    if (event.key === "Escape" && menu?.getAttribute("aria-expanded") === "true") {
       menu.click();
       menu.focus();
     }
@@ -55,13 +57,7 @@
   });
   $$("[data-download-md]").forEach((link) =>
     link.addEventListener("click", async (event) => {
-      if (
-        link.dataset.downloadFallback ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey
-      )
-        return;
+      if (link.dataset.downloadFallback || event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
       if (link.getAttribute("aria-busy") === "true") return;
       link.setAttribute("aria-busy", "true");
@@ -103,7 +99,7 @@
       const query = new URLSearchParams(location.search);
       state = {
         q: query.get("q") || "",
-        kind: ["all", "note", "file"].includes(query.get("kind"))
+        kind: tabs.some((tab) => tab.dataset.kindFilter === query.get("kind"))
           ? query.get("kind")
           : "all",
         format: [...format.options].some((o) => o.value === query.get("format"))
@@ -124,15 +120,12 @@
       );
       const pages = Math.max(1, Math.ceil(found.length / 24));
       state.page = Math.min(state.page, pages);
-      const visible = new Set(
-        found.slice((state.page - 1) * 24, state.page * 24),
-      );
+      const visible = new Set(found.slice((state.page - 1) * 24, state.page * 24));
       rows.forEach((row) => {
         row.hidden = !visible.has(row);
       });
       tabs.forEach((tab) => {
         const active = tab.dataset.kindFilter === state.kind;
-        tab.classList.toggle("active", active);
         tab.setAttribute("aria-pressed", String(active));
       });
       $("#result-count").textContent =
@@ -140,15 +133,16 @@
           ? `找到 ${found.length} 份资料`
           : `共 ${found.length} 份资料`;
       $(".empty-state", library).hidden = found.length > 0;
-      pagination.hidden = found.length === 0;
-      $("[data-page-label]", library).textContent =
-        `第 ${state.page} / ${pages} 页`;
+      pagination.hidden = pages === 1;
+      $("[data-clear]", library).hidden =
+        !state.q && state.kind === "all" && state.format === "all";
+      $("[data-page-label]", library).textContent = `第 ${state.page} / ${pages} 页`;
       $("[data-prev]", library).disabled = state.page <= 1;
       $("[data-next]", library).disabled = state.page >= pages;
       if (updateUrl) {
         const url = new URL(location.href);
         for (const [key, value] of Object.entries(state)) {
-          if (!value || value === "all" || (key === "page" && value === 1))
+          if (!value || (key !== "q" && value === "all") || (key === "page" && value === 1))
             url.searchParams.delete(key);
           else url.searchParams.set(key, String(value));
         }
@@ -182,12 +176,24 @@
     tabs.forEach((tab) =>
       tab.addEventListener("click", () => {
         state.kind = tab.dataset.kindFilter;
+        if (
+          state.kind !== "all" &&
+          state.format !== "all" &&
+          !rows.some((r) => r.dataset.kind === state.kind && r.dataset.format === state.format)
+        )
+          format.value = state.format = "all";
         state.page = 1;
         apply();
       }),
     );
     format.addEventListener("change", () => {
       state.format = format.value;
+      if (
+        state.kind !== "all" &&
+        state.format !== "all" &&
+        !rows.some((r) => r.dataset.kind === state.kind && r.dataset.format === state.format)
+      )
+        state.kind = "all";
       state.page = 1;
       apply();
     });
@@ -217,59 +223,156 @@
     apply(false);
   }
 
-  const courseSearch = $("[data-course-search]");
-  if (courseSearch) {
-    const cards = $$(".directory-grid .course-card");
-    const tabs = $$("[data-group-filter]");
-    let group = "all";
-    const apply = () => {
-      const query = normalize(courseSearch.value);
+  const catalogue = $("[data-courses]");
+  if (catalogue) {
+    const input = $("[data-course-search]", catalogue);
+    const cards = $$(".course-card", catalogue);
+    const tabs = $$("[data-group-filter]", catalogue);
+    const initial = catalogue.dataset.courses;
+    const link = $(".section-link", catalogue);
+    const fullIndex = link?.href;
+
+    function showCourses(group, updateUrl = true) {
+      const query = normalize(input?.value || "");
+      catalogue.dataset.courses = group;
       let count = 0;
-      cards.forEach((card) => {
-        card.hidden = !(
-          (group === "all" || card.dataset.group === group) &&
-          card.dataset.search.includes(query)
-        );
+      for (const card of cards) {
+        const inGroup =
+          group === "all" ||
+          card.dataset.group === group ||
+          (group === "featured" && card.hasAttribute("data-featured"));
+        card.hidden = !inGroup || !card.dataset.search.includes(query);
         if (!card.hidden) count++;
-      });
-      $(".course-empty").hidden = count !== 0;
-    };
-    courseSearch.addEventListener("input", apply);
+      }
+      tabs.forEach((tab) =>
+        tab.setAttribute("aria-pressed", String(tab.dataset.groupFilter === group)),
+      );
+      if (link) {
+        link.href = group === initial ? fullIndex : `${fullIndex}?group=${group}`;
+      }
+      if (input) {
+        $(".course-empty", catalogue).hidden = count !== 0;
+      }
+      if (updateUrl) {
+        const url = new URL(location.href);
+        if (group === initial) url.searchParams.delete("group");
+        else url.searchParams.set("group", group);
+        if (input?.value) url.searchParams.set("q", input.value);
+        else url.searchParams.delete("q");
+        history.replaceState(null, "", url);
+      }
+    }
+    function restoreCourses() {
+      const params = new URLSearchParams(location.search);
+      const group = tabs.find((t) => t.dataset.groupFilter === params.get("group"));
+      if (input) input.value = params.get("q") || "";
+      showCourses(group?.dataset.groupFilter || initial, false);
+    }
     tabs.forEach((tab) =>
-      tab.addEventListener("click", () => {
-        group = tab.dataset.groupFilter;
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle("active", active);
-          t.setAttribute("aria-pressed", String(active));
-        });
-        apply();
-      }),
+      tab.addEventListener("click", () => showCourses(tab.dataset.groupFilter)),
     );
+    input?.addEventListener("input", () => showCourses(catalogue.dataset.courses));
+    $("[data-reset-courses]")?.addEventListener("click", () => {
+      input.value = "";
+      showCourses(initial);
+      input.focus();
+    });
+    window.addEventListener("popstate", restoreCourses);
+    restoreCourses();
   }
+
+  // Suggestions reuse the rendered course index. Enter alone always searches all materials.
+  const list = $("#suggestions");
+  if (list) {
+    const input = $("#search-input");
+    const cards = $$(".course-card");
+    let matches = [];
+    let current = -1;
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-controls", list.id);
+    function select(index) {
+      current = index;
+      for (const option of list.children) option.setAttribute("aria-selected", "false");
+      const item = list.children[index];
+      if (item) {
+        input.setAttribute("aria-activedescendant", item.id);
+        item.setAttribute("aria-selected", "true");
+        item.scrollIntoView({ block: "nearest" });
+      } else input.removeAttribute("aria-activedescendant");
+    }
+    function close() {
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      select(-1);
+    }
+    function suggest() {
+      const query = normalize(input.value);
+      matches = query
+        ? cards.filter((card) => normalize($("h3", card).textContent).includes(query)).slice(0, 5)
+        : [];
+      if (!matches.length) return close();
+      list.replaceChildren(
+        ...matches.map((card, i) => {
+          const option = document.createElement("li");
+          option.setAttribute("role", "option");
+          option.id = "course-option-" + i;
+          option.textContent = $("h3", card).textContent;
+          const hint = document.createElement("small");
+          hint.textContent = "进入课程";
+          option.append(hint);
+          option.addEventListener("mousedown", (event) => event.preventDefault());
+          option.addEventListener("click", () => location.assign(card.href));
+          return option;
+        }),
+      );
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      select(-1);
+    }
+    input.addEventListener("input", (event) => {
+      if (!event.isComposing) suggest();
+    });
+    input.addEventListener("compositionstart", close);
+    input.addEventListener("compositionend", suggest);
+    input.addEventListener("focus", suggest);
+    input.addEventListener("blur", close);
+    input.addEventListener("keydown", (event) => {
+      if (event.isComposing || event.keyCode === 229) return;
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        if (list.hidden) suggest();
+        if (list.hidden) return;
+        event.preventDefault();
+        const last = matches.length - 1;
+        if (event.key === "ArrowDown") select(current >= last ? -1 : current + 1);
+        else select(current === -1 ? last : current - 1);
+      } else if (event.key === "Escape" && !list.hidden) {
+        event.preventDefault();
+        close();
+      } else if (event.key === "Enter" && current !== -1) {
+        event.preventDefault();
+        location.assign(matches[current].href);
+      }
+    });
+    close();
+  }
+
   const tocLinks = $$(".toc nav a");
   if (tocLinks.length && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
-          )[0];
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
         if (!visible) return;
         tocLinks.forEach((link) =>
-          link.classList.toggle(
-            "active",
-            link.getAttribute("href") === `#${visible.target.id}`,
-          ),
+          link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`),
         );
       },
       { rootMargin: "-110px 0px -60% 0px" },
     );
     tocLinks.forEach((link) => {
-      const heading = document.getElementById(
-        link.getAttribute("href").slice(1),
-      );
+      const heading = document.getElementById(link.getAttribute("href").slice(1));
       if (heading) observer.observe(heading);
     });
   }

@@ -1,12 +1,15 @@
 # 上财学生资料共享计划
 
 [![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](./CONTRIBUTING.md)
+[![网站发布状态](https://github.com/404NWF3/SUFE_DS/actions/workflows/deploy-pages.yml/badge.svg?branch=main)](https://github.com/404NWF3/SUFE_DS/actions/workflows/deploy-pages.yml)
 
 本项目旨在收纳整理上财数据科学与大数据技术专业学习所需要的部分资料。
 
 资料网站：[上财学习资料库](https://404nwf3.github.io/SUFE_DS/) · [运行与维护](site/README.md) · [产品与技术规格](docs/website-spec.md)
 
 网站支持 Markdown 笔记在线阅读，其他格式提供原文件下载。资料继续保存在本仓库原目录，无需另外复制。
+
+向 `main` 推送资料后，GitHub Actions 会更新网站。可在[发布记录](https://github.com/404NWF3/SUFE_DS/actions/workflows/deploy-pages.yml)查看收录数量和上线检查结果，页脚的版本号对应本次发布的提交。
 
 [公开学习问答](https://404nwf3.github.io/SUFE_DS/ask/)支持同学提问、DeepSeek 查阅笔记后回答，以及其他同学补充讨论。问题和回复公开；发言邀请码由维护者提供。[问答服务维护说明](assistant/README.md)。
 

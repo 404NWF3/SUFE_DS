@@ -17,10 +17,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Check out website and Markdown sources
+      - name: Check out content and file history
         uses: actions/checkout@v6
         with:
+          # The update feed needs Git history, not historical PDFs or videos.
+          fetch-depth: 0
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -37,7 +40,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
         working-directory: site
-      - name: Test Markdown and path handling
+      - name: Test Markdown, paths and file history
         run: npm test
         working-directory: site
       - name: Test public Q&A permissions and agent
@@ -46,19 +49,31 @@ jobs:
       - name: Build and check the website
         run: npm run build && npm run check
         working-directory: site
+      - name: Summarize indexed materials
+        working-directory: site
+        run: |
+          node <<'NODE' >> "$GITHUB_STEP_SUMMARY"
+          const report = require('./.cache/build-report.json');
+          const { courses, notes, resources, downloads, warnings, sourceRef } = report;
+          console.log('## 上财学习资料库');
+          console.log(`构建版本 \`${sourceRef.slice(0, 12)}\``);
+          console.log(`\n${courses} 个课程与专题，${resources} 份资料（${notes} 篇在线笔记、${downloads} 份下载、${resources-notes-downloads} 个外部链接）。`);
+          console.log(`\n原笔记有 ${warnings.length} 条内容提示。可在本地构建后查看 \`site/.cache/build-report.json\`。`);
+          NODE
       - name: Configure Pages
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - name: Upload website
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
           path: site/dist
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
@@ -69,3 +84,30 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify live pages and note index match this push
+        timeout-minutes: 5
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          # Give Pages time to propagate. A successful upload alone is not proof of a live update.
+          for route in "" courses/ resources/ assets/notes-index.json; do
+            expected="<meta name=\"revision\" content=\"${GITHUB_SHA}\">"
+            if [[ "$route" == *.json ]]; then
+              expected="\"revision\":\"${GITHUB_SHA}\""
+            fi
+            for attempt in {1..12}; do
+              url="${PAGE_URL%/}/${route}?revision=${GITHUB_SHA}&attempt=${attempt}"
+              if curl --fail --silent --show-error --location --max-time 20 "$url" -o live-page &&
+                 grep -Fq "$expected" live-page; then
+                echo "Verified ${route:-homepage} at $GITHUB_SHA"
+                break
+              fi
+              if [[ $attempt == 12 ]]; then
+                echo "::error::${route:-homepage} did not serve $GITHUB_SHA"
+                exit 1
+              fi
+              sleep 8
+            done
+          done
+          echo "已核对[线上首页](${PAGE_URL})、课程目录、资料列表和笔记索引，版本为 ${GITHUB_SHA}。" >> "$GITHUB_STEP_SUMMARY"

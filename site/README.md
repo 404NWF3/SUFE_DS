@@ -1,49 +1,65 @@
 # 上财学习资料库网站
 
-一个轻量的静态网站。课程资料继续保存在仓库原目录；构建时读取 Markdown 并生成 HTML，其余文件提供 GitHub 原文件下载链接。图片也引用原仓库，不复制资料进网站目录。
+原生 HTML、CSS 和 JavaScript 的静态站点。构建时将仓库里的 Markdown 渲染为阅读页，其他资料提供原文件下载或原站链接。图片和附件仍从 GitHub 读取。
 
-## 本地运行
+## 发布资料
 
-需要 Node.js 22 或更新版本。从仓库根目录执行：
+把资料放进课程目录，提交到 `main` 再推送到 `origin`。单独上传 PDF、课件等非 Markdown 文件也会触发更新。以新增一份讲义为例，以下命令在仓库根目录运行，文件名替换成实际路径。
+
+```sh
+git add -- "货币银行学/课件/新讲义.pdf"
+git commit -m "补充货币银行学讲义"
+git push origin main
+```
+
+[发布工作流](../.github/workflows/deploy-pages.yml)会测试前端和问答服务、构建、检查链接，再将 `site/dist/` 发布到 GitHub Pages。PR 只检查。在 [Actions](https://github.com/404NWF3/SUFE_DS/actions/workflows/deploy-pages.yml) 可以查看构建摘要和收录数量。工作流在发布后访问首页、课程目录、全部资料和笔记索引，核对四处的提交号。网页底部也有指向该提交的版本号。
+
+如果推送后没看到预期的文件，先在「全部资料」搜索文件名。只有 Git 跟踪的受支持文件会收录。再检查 [Actions 记录](https://github.com/404NWF3/SUFE_DS/actions/workflows/deploy-pages.yml)和页脚版本号。需要重建时，可在该工作流选择 **Run workflow** 并指定 `main`。仓库的 **Settings → Pages → Source** 应保持 **GitHub Actions**。
+
+## 内容收录
+
+- **新课程**　在仓库根目录新建课程文件夹并添加资料。未配置的课程会自动归入「其他课程」。在 [config.mjs](src/config.mjs) 的 `courseDefinitions` 补充学科和简介时，保留原网址的课程 ID。网站和项目目录由 `nonCourseFolders` 排除。
+- **最近更新**　[history.mjs](scripts/history.mjs) 根据 Git 第一父提交历史获取各文件最后一次进入主线或修改的时间，按上海时间展示。首页取最近五门课程，每门展示一项，批量上传不会占据整栏。标题以学号开头时首页显示课程更新数量，原文件名仍保留在资料列表中。只改网站代码不刷新资料日期。
+- **推荐内容**　`featuredCourses` 控制首页推荐，`featuredPaths` 控制精选笔记。课程目录、选择学科后的列表和最近更新均独立生成。
+- **课程说明**　课程根目录的非空 `README.md` 在课程页展开阅读，不计入笔记数量。子目录中的 README 按普通 Markdown 收录。
+- **笔记和附件**　支持公式、常规 Markdown 图片和 Obsidian 双链图片。缺失附件保留文字提示。PDF、Office、音频、代码、Notebook 等提供下载，`.url` 单独归入「外部链接」。下载和图片链接固定到发布提交。
+- **稀疏检出**　CI 获取 Git 历史、网站与问答代码、Markdown 和快捷方式。其他格式通过 Git 索引发现，不需要取回多 GB 的二进制文件。未检出的文件不显示大小。
+
+## 开发和检查
+
+需要 Node.js 22 或更新版本。从仓库根目录执行以下命令，然后打开 [本地预览](http://127.0.0.1:4173/SUFE_DS/)。
 
 ```sh
 npm --prefix site ci
 npm --prefix site run dev
 ```
 
-打开终端打印的 `http://127.0.0.1:4173/SUFE_DS/`。修改代码或内容后重新执行 `npm --prefix site run build` 并刷新浏览器；已运行的预览服务会直接读取新产物。
+修改后重新构建并刷新页面。检查命令如下。
 
 ```sh
 npm --prefix site test
+npm --prefix assistant test
 npm --prefix site run build
 npm --prefix site run check
 ```
 
-`check` 验证内部链接、笔记页面、页面 ID、产物体积，以及是否误复制了原始资料。构建问题记录在 `site/.cache/build-report.json`，不提交到 Git。
+`check` 验证站内链接、笔记页面、版本号、下载地址、页面 ID 和产物体积。首页的 150 KiB 压缩预算包含校门插画和标题字体。原笔记中的链接、附件及公式提示见 `site/.cache/build-report.json`。这些报告与站点产物不提交到 Git。
 
-## 内容维护
+## 界面与素材
 
-- **添加资料**：把文件放进课程目录，提交并推送到 `main`。GitHub Actions 会自动构建和发布，收录范围为 Git 已跟踪的资料。
-- **添加课程**：在仓库根目录新建课程文件夹，放入支持的资料后推送。网站会自动生成课程页，归入「其他课程」。学科和简介可在 `src/config.mjs` 的 `courseDefinitions` 中补充，保留现有课程 URL 标识即可延续链接。
-- **网站与项目目录**：`src/config.mjs` 中的 `nonCourseFolders` 指定不参与资料收录的顶层目录。
-- **设置首页精选**：修改 `featuredPaths` 和 `featuredCourses`；首页书页展示对应首篇精选笔记。
-- **修改页面样式**：`src/style.css`；交互在 `src/app.js`；页面模板在 `scripts/build.mjs`。
-- **课程说明**：课程根目录非空的 `README.md` 显示在课程页的说明中，不重复计为笔记。只有说明和项目链接的课程默认展开说明；子目录里的 README 作为普通 Markdown 收录。
-- **笔记附件**：支持常规 Markdown 图片与 Obsidian 双链图片；缺失附件保留文字提示，不修改原笔记。
-- **文件类型**：Markdown 在线阅读。PDF、Office、音频、代码（含 R 脚本）、notebook 等只下载；`.url` 作为原站链接。
+页面生成见 [build.mjs](scripts/build.mjs)，公共导航和课程封面见 [ui.mjs](scripts/ui.mjs)。[style.css](src/style.css) 管理颜色、排版和响应式布局，[app.js](src/app.js) 管理检索和筛选。按 `/` 可聚焦搜索框。在首页用上下键选中课程后回车可直达课程，直接回车搜索全部资料，Esc 收起建议。
 
-页面 ID 由原始文件路径生成，改标题不会改变链接，重命名文件会改变链接。下载链接固定到本次构建提交，原始内容和站点版本保持一致。浏览器可能直接打开某些原始文件，可通过原文件页面保存。
+首页插画以[国定路校门](https://www.whb.cn/commonDetail/962943)的建筑形态为参考，将校园与上海天际线组合成一幅原创插画。标题使用 [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc) 的本地字形子集，随附 [SIL Open Font License](src/media/OFL.txt)。正文使用系统字体。
 
-## GitHub Pages
+本次改版参考了以下项目的设计方法，没有引入新的前端框架或远程组件运行时。
 
-仓库 Pages 来源使用 **GitHub Actions**。`main` 每次更新会运行 `.github/workflows/deploy-pages.yml`：测试 → 构建 → 链接检查 → 发布 `site/dist`。PR 只检查，不发布。
-
-CI 使用稀疏检出，只取得网站代码、Markdown 和 `.url`；其余文件从 Git 索引枚举，下载时仍从原仓库取得。未检出的文件大小不显示，格式和下载不受影响。
-
-站点基础路径为 `/SUFE_DS/`，配置在 `src/config.mjs`。资料浏览不依赖后台或数据库，也不进行在线文件转换。公开问答使用下述独立后端。
+- [No Slop Design](https://github.com/agshinrajabov/no-slop-design)、[Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)、[Hallmark](https://github.com/Nutlope/hallmark) 用于选择校园意象、字体和配色。
+- [Design Anti-Slop](https://github.com/prathameshagrawal/design-anti-slop)、[Taste](https://github.com/Leonxlnx/taste-skill)、[No Slop UI](https://github.com/LeoStehlik/no-slop-ui) 用于安排首页主次、资料列表和移动端布局。
+- [AffectUI](https://github.com/flohoeller/affectui)、[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)、[Emil Kowalski 的交互设计指南](https://github.com/emilkowalski/skills) 用于检索建议、筛选切换、键盘反馈和减弱动效。
+- [Impeccable](https://github.com/pbakaus/impeccable) 用于复核信息层次、空结果和不同屏幕下的可用性。
 
 ## 公开学习问答
 
-`/ask/` 是公开问答入口，笔记页也可携带当前笔记提问。学习资料浏览仍是静态站点；问答由独立的托管服务保存讨论并调用 DeepSeek。前端不持有 API 密钥。服务源码与运维步骤见 [问答服务说明](../assistant/README.md)，产品范围见 [问答规格](../docs/ai-assistant-spec.md)。
+`/ask/` 是公开问答入口，笔记页也可关联当前笔记提问。问答由独立的托管服务保存讨论并调用 DeepSeek。前端不持有 API 密钥。服务源码与运维步骤见[问答服务说明](../assistant/README.md)，产品范围见[问答规格](../docs/ai-assistant-spec.md)。
 
-构建可用 `AI_API_BASE` 指定后端地址。本地开发使用 `http://127.0.0.1:8787`，生产使用已配置的托管服务地址。`assets/notes-index.json` 仅包含笔记目录、摘要和来源路径，Agent 按需从原 GitHub 仓库读取正文。
+构建时可用 `AI_API_BASE` 指定后端地址。本地开发可使用 `http://127.0.0.1:8787`，生产使用已配置的托管服务地址。`assets/notes-index.json` 包含笔记目录、摘要和来源路径，助教按需从原 GitHub 仓库读取正文。

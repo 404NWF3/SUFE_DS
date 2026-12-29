@@ -2,12 +2,12 @@ export const repository = "404NWF3/SUFE_DS";
 export const base = "/SUFE_DS/";
 export const siteUrl = "https://404nwf3.github.io";
 export const groups = [
-  { id: "math", title: "数学与统计", symbol: "∑", color: "sage" },
-  { id: "computer", title: "计算机与数据科学", symbol: "{ }", color: "blue" },
-  { id: "economy", title: "经济与管理", symbol: "↗", color: "sand" },
-  { id: "general", title: "通识与人文", symbol: "文", color: "rose" },
-  { id: "exam", title: "考试与拓展", symbol: "✳", color: "lilac" },
-  { id: "other", title: "其他课程", symbol: "＋", color: "sage" },
+  { id: "math", title: "数学与统计", short: "数统" },
+  { id: "computer", title: "计算机与数据科学", short: "计算机" },
+  { id: "economy", title: "经济与管理", short: "经管" },
+  { id: "general", title: "通识与人文", short: "通识" },
+  { id: "exam", title: "考试与拓展", short: "拓展" },
+  { id: "other", title: "其他课程", short: "其他" },
 ];
 export const nonCourseFolders = new Set(["assets", "assistant", "docs", "site"]);
 // Course folders are the content source. No materials are copied into this directory.
@@ -72,6 +72,8 @@ export const courseDefinitions = [
     "进一步理解经济行为与市场分析。",
   ],
   ["宏观经济学", "macroeconomics", "economy", "从国民收入到货币政策，理解经济的整体运行。"],
+  // Keep the URL assigned when the folder was first discovered.
+  ["货币银行学", "course-5c0e6aa6eb9a", "economy", "货币供求、银行体系与中央银行的货币政策。"],
   ["金融科技导论", "fintech", "economy", "金融科技案例、课程汇报与实践资料。"],
   ["决策仿真", "decision-simulation", "economy", "离散事件仿真项目与 Simio 建模工具。"],
   [
@@ -115,7 +117,7 @@ export const featuredCourses = [
   "stochastic-processes",
   "high-dimensional-data",
   "macroeconomics",
-  "statistics",
   "algorithms",
-  "fintech",
+  "statistics",
+  "course-5c0e6aa6eb9a",
 ];
