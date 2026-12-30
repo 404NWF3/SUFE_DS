@@ -1,10 +1,10 @@
 /*
  * File: AddCommas.cpp
  * -------------------
- * Name: Ni Weifeng
+ * Name: Anonymous
  * This program adds commas to numeric strings.
  * Data science and Big Data Technology Class 2
- * 2024110089
+ * XXXXXXXXXX
  */
 
 #include <iostream>

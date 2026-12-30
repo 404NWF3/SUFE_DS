@@ -1,10 +1,10 @@
 /*
  * File: FindDNAMatch.cpp
  * ----------------------
- * Name: Ni Weifeng
+ * Name: Anonymous
  * This file solves the DNA matching exercise from the text.
  * Data Science and Big Data Technology Class 2
- * 2024110089
+ * XXXXXXXXXX
  */
 
 #include <iostream>

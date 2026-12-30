@@ -1,10 +1,10 @@
 /*
  * File: AnagramClusters.cpp
  * --------------------
- * Name: Ni Weifeng
+ * Name: Anonymous
  * This file is the starter project for the Anagram Clusters problem
  * on Assignment #2.
- * 2024110089
+ * XXXXXXXXXX
  */
 
 #include <iostream>

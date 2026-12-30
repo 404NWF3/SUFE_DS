@@ -1,11 +1,11 @@
 /*
  * File: NumericConversion.cpp
  * ---------------------------
- * Name: Ni Weifeng
+ * Name: Anonymous
  * This file is the starter project for the numeric-conversion problem
  * in which you implement the functions intToString and stringToInt.
  * Data Science and Big Data Technology Class 2
- * 2024110089
+ * XXXXXXXXXX
  */
 
 #include <iostream>

@@ -1,11 +1,11 @@
 /*
  * File: PerfectNumbers.cpp
  * ------------------------
- * Name: Ni Weifeng
+ * Name: Anonymous
  * This program tests the isPerfect function by generating all the
  * perfect numbers up to some user-specified upper bound.
  * Data Science and Big Data Technology Class 2
- * 2024110089
+ * XXXXXXXXXX
  */
 
 #include <iostream>

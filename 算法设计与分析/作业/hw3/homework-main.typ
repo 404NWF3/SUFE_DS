@@ -5,8 +5,8 @@
 #show: homework_template.with(
   course: [算法设计与分析],
   homework_title: [第 3 次作业],
-  student_name: [倪伟丰],
-  student_id: [2024110089],
+  student_name: [匿名],
+  student_id: [XXXXXXXXXX],
   class_name: [24 大数据 2 班],
   teacher: [韩凯],
   due_date: [2026 年 3 月 19 日],
